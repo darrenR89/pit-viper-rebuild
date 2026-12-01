@@ -191,7 +191,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <p class="role">"Ensure components work naturally within Vue applications while remaining useful as native Web Components in HTML and other server-rendered product surfaces."</p>
 </div>
 <div class="sec-body">
-<p>The role asks for components that work in Vue and as plain Web Components on server-rendered pages. The components already do both. The gap is in the example code Storybook gives a team to copy.</p>
+<p>I copied every Web Component example from Storybook into a plain HTML page, the way a team building a server-rendered screen would. Almost all of them worked. Four didn't, and the reason is small.</p>
 <p>Most Web Component examples (209) write each tag with an opening and a closing tag. Thirteen use a Vue shorthand instead, a tag that closes itself with <code>/&gt;</code>. Storybook runs every example through Vue, so they look fine there. A plain HTML page, such as one built with HTMX, doesn't understand the shorthand. It treats each tag as still open and puts the next element inside it.</p>
 <p>For nine of the 13 that does no harm, because there's only one element. For the other four (pv-action-bar ×2, pv-selectable-card and pv-widget), a developer pastes the example and gets a broken layout, with nothing telling them why.</p>
 <p class="lbl">pv-action-bar, "Show code" today</p>
