@@ -1,6 +1,6 @@
 # Pit Viper rebuild
 
-This repo rebuilds 10 stories from the [Pit Viper Storybook](https://pit-viper-storybook.netlify.app/). It uses only two things: the published npm package (`@turquoisehealth/pit-viper@2.274.0`) and the setup steps Pit Viper documents publicly. It then compares each rebuilt story with the live one, element by element.
+This repo rebuilds every story in the [Pit Viper Storybook](https://pit-viper-storybook.netlify.app/), all 900 of them. It uses only two things: the published npm package (`@turquoisehealth/pit-viper@2.274.0`) and the setup steps Pit Viper documents publicly. It then compares each rebuilt story with the live one, element by element.
 
 The goal is to find where the package, the docs and the Storybook disagree, as a consumer would experience them. The results are in [docs/FINDINGS.md](docs/FINDINGS.md).
 
@@ -20,8 +20,16 @@ The private Notion dev guide linked from both was not available, so it was not u
 npm install
 npm run storybook          # http://localhost:6006
 npm run build-storybook
-npm run compare            # writes out/report.json and one screenshot per story
+npm run compare            # the 10-story pilot: out/report.json and screenshots
+
+# Full rebuild
+npm run generate           # writes src/stories/ from reference/live-stories-all.json
+npm run build-storybook
+npm run snapshot           # renders every story: out/rebuild-snapshot.json
+npm run compare-all        # out/report-all.md and out/report-all.json
 ```
+
+`generate` copies each live story's "Show code" source into a story file and imports every component from the npm package. If a snippet throws because it uses something it doesn't define, the story falls back to the component with its args. The reason is recorded in `parameters.rebuild.fallback`.
 
 `compare` needs Playwright with Chromium installed. It is not a dependency here, so run `npx playwright install chromium` once if you don't have it.
 
@@ -38,7 +46,9 @@ It checks both against `reference/live-storybook.json`, which holds the same mea
 | Path | What it is |
 | --- | --- |
 | `.storybook/` | Storybook 10 (Vue 3 + Vite), configured as the README describes |
-| `src/stories/` | The 10 rebuilt stories. Each one notes the live story id it copies |
+| `src/stories/` | The generated stories, one file per live title. Each story notes the live id it copies |
+| `src/rebuild-helpers.js` | Stand-ins for `WebComponentStory` and `VueComponentStory`, which the package doesn't export |
+| `scripts/generate-stories.mjs`, `snapshot-rebuild.mjs`, `compare-all.mjs` | The full-rebuild pipeline |
 | `reference/` | The live Storybook measurements and story args used for comparison |
 | `scripts/compare.mjs` | Renders the rebuild and diffs it against `reference/` |
 | `scripts/check-docs-instructions.mjs` | Tries the documented import and asset paths |

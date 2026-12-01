@@ -20,6 +20,10 @@ const norm = (h = '') => h
   .replace(/ (d|gradientTransform|x1|y1|x2|y2|transform)="[^"]*"/g, '')
   // Company logos load from static-assets.turquoise.health, which this environment can't reach.
   .replace(/<img src="https:\/\/static[^"]*turquoise\.health[^"]*"[^>]*>/g, '')
+  // Browsers serialise inline colours differently (hex as written vs rgb()).
+  .replace(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/g, (m, r, g, b) => '#' + [r, g, b].map((n) => (+n).toString(16).padStart(2, '0')).join(''))
+  // Attribute order depends on how the element was created, not on what it is.
+  .replace(/<([a-z][\w-]*)((?:\s+[^\s=>\/]+(?:="[^"]*")?)+)\s*(\/?)>/g, (m, tag, attrs, sl) => `<${tag} ${(attrs.match(/[^\s=>\/]+(?:="[^"]*")?/g) || []).sort().join(' ')}${sl}>`)
   .replace(/:\s*0(;|")/g, ': 0px$1')
   .replace(/--[a-z]?[0-9a-f]{8}\b/g, '--v*')
   .replace(/style="([^"]*?);?"/g, (m, v) => `style="${v.replace(/;\s*/g, '; ').trim()}"`)
