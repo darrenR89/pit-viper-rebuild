@@ -4,26 +4,26 @@ I rebuilt every live Storybook story (900 stories across 173 titles) from `@turq
 
 ## Full rebuild: headline
 
-Of the 660 stories I could capture from the live site, **407 match exactly**: 335 directly, plus 72 where the live story only adds a padding wrapper. A further 27 have the same markup with a few style differences, mostly image heights, because image hosts are blocked here.
+Of the 698 stories I could capture from the live site, **434 match exactly**: 361 directly, plus 73 where the live story only adds a padding wrapper. A further 27 have the same markup with a few style differences, mostly image heights, because image hosts are blocked here.
 
 | Outcome | Stories | Vue | Web Components |
 | --- | ---: | ---: | ---: |
-| Exact match | 335 | 187 | 148 |
-| Exact match inside a story wrapper | 72 | 70 | 2 |
+| Exact match | 361 | 199 | 162 |
+| Exact match inside a story wrapper | 73 | 70 | 3 |
 | Same markup, different styles | 27 | 22 | 5 |
-| Different markup | 116 | 108 | 8 |
-| "Show code" refers to code it doesn't show | 102 | 96 | 6 |
+| Different markup | 124 | 116 | 8 |
+| "Show code" refers to code it doesn't show | 103 | 97 | 6 |
 | Component not in the npm package | 7 | 7 | 0 |
-| Renders nothing in either | 1 | 1 | 0 |
-| Live snapshot not captured (site throttled repeated loads) | 240 | 176 | 64 |
+| Renders nothing in either | 3 | 3 | 0 |
+| Live snapshot not captured (site throttled repeated loads) | 202 | 153 | 49 |
 
 Results by title are in [report-all.md](report-all.md). `npm run compare-all` writes the per-story detail to `out/report-all.json`.
 
-**The components themselves are solid.** Web Components match almost everywhere: 150 of 165 captured. Most problems are in the stories' "Show code", not in the package.
+**The components themselves are solid.** Web Components match almost everywhere: 165 of 184 captured. Most problems are in the stories' "Show code", not in the package.
 
 ## What a consumer copying "Show code" runs into
 
-1. **102 snippets (26 titles) use names they never define.** 48 different names are used and never defined. The most common are `defaultOptions` (23 stories), `createMockClientConfig` (18), `createMockServerConfig` (17), `FIXED_DATE` (15) and `renderTurquoiseSite` (8). They live in the story file, outside the snippet, so pasting the snippet throws a `ReferenceError`.
+1. **103 snippets use names they never define.** 48 different names are used and never defined. The most common are `defaultOptions` (23 stories), `createMockClientConfig` (18), `createMockServerConfig` (17), `FIXED_DATE` (15) and `renderTurquoiseSite` (8). They live in the story file, outside the snippet, so pasting the snippet throws a `ReferenceError`.
 2. **Two story helpers aren't published.** Web Component stories are written as `WebComponentStory(`<pv-...>`)` and many Vue stories as `VueComponentStory({...})`. Neither is exported from the package, so every one of those snippets needs a helper the consumer has to guess at. `src/rebuild-helpers.js` has the plainest guess.
 3. **13 Web Component snippets use self-closing custom tags** such as `<pv-checkbox ... />`. HTML has no self-closing custom elements, so pasted into a page the browser nests everything after the tag inside it. They render correctly in Storybook only because they pass through Vue's template compiler. Affected stories include pv-action-bar and pv-checkbox.
 4. **Web Components render unstyled unless the CSS is a `<link>` tag.** The bundle copies global styles into each shadow root only if it finds a `<link>` whose `href` contains `pit-viper-v3`. Importing the CSS through a bundler (`import '.../pit-viper-v3.css'`), which is what most Vite apps do, leaves every Web Component unstyled. The only sign is a console warning, "No global styles found for Pit Viper components". This isn't documented.
@@ -45,8 +45,8 @@ A cheap check would cover findings 1 to 3: render every story from its own "Show
 ## Caveats
 
 - The Inter web font and the company-logo and image hosts are blocked in the environment where the rebuild ran. Heights within 8px are ignored, and logo `<img>` tags are removed before comparing.
-- "Different markup" covers both real differences (items 7) and smaller ones: AG Grid and AG Charts rendering differences, animation frames captured at different moments, and text cut off by the 6,000-character snapshot limit. I haven't sorted all 116 by hand.
-- 240 live stories couldn't be captured because the Netlify site started refusing repeated loads. Retry with `reference/live-snapshot-all.json` entries marked `fail`.
+- "Different markup" covers both real differences (items 7) and smaller ones: AG Grid and AG Charts rendering differences, animation frames captured at different moments, and text cut off by the 6,000-character snapshot limit. I haven't sorted all 124 by hand.
+- 202 live stories couldn't be captured because the Netlify site started refusing repeated loads. Retry with `reference/live-snapshot-all.json` entries marked `fail`.
 
 ## Pilot: 10 hand-built stories
 

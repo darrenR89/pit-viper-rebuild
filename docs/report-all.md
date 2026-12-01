@@ -2,15 +2,15 @@
 
 | Outcome | All (900) | Vue | Web Components |
 | --- | ---: | ---: | ---: |
-| Exact match | 335 | 187 | 148 |
-| Exact match inside a story wrapper | 72 | 70 | 2 |
+| Exact match | 361 | 199 | 162 |
+| Exact match inside a story wrapper | 73 | 70 | 3 |
 | Same markup, different styles | 27 | 22 | 5 |
-| Different markup | 116 | 108 | 8 |
-| "Show code" refers to code it doesn't show | 102 | 96 | 6 |
+| Different markup | 124 | 116 | 8 |
+| "Show code" refers to code it doesn't show | 103 | 97 | 6 |
 | Component not in the npm package | 7 | 7 | 0 |
-| Renders nothing in either | 1 | 1 | 0 |
+| Renders nothing in either | 3 | 3 | 0 |
 | Live story errors | 0 | 0 | 0 |
-| Live snapshot not captured | 240 | 176 | 64 |
+| Live snapshot not captured | 202 | 153 | 49 |
 
 ## Names "Show code" uses but never defines
 
@@ -176,17 +176,17 @@
 | Containers/PvSelectableCard | 6 | 2 | 0 | 4 | 0 | 0 | 0 |
 | Containers/pv-selectable-card | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
 | Containers/PvSplitPane | 6 | 0 | 1 | 0 | 5 | 0 | 0 |
-| Containers/pv-split-pane | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
-| Containers/PvWidget | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
-| Containers/pv-widget | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
-| Navigation/PvAccordion | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
-| Navigation/pv-accordion | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
-| Navigation/PvBreadcrumbs | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
-| Navigation/pv-breadcrumbs | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
-| Navigation/PvHeader | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
-| Navigation/pv-header | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
-| Navigation/PvPagination | 5 | 0 | 0 | 0 | 0 | 0 | 5 |
-| Navigation/pv-pagination | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
+| Containers/pv-split-pane | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| Containers/PvWidget | 3 | 2 | 0 | 0 | 0 | 1 | 0 |
+| Containers/pv-widget | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| Navigation/PvAccordion | 6 | 6 | 0 | 0 | 0 | 0 | 0 |
+| Navigation/pv-accordion | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| Navigation/PvBreadcrumbs | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| Navigation/pv-breadcrumbs | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| Navigation/PvHeader | 4 | 1 | 0 | 0 | 3 | 0 | 0 |
+| Navigation/pv-header | 4 | 4 | 0 | 0 | 0 | 0 | 0 |
+| Navigation/PvPagination | 5 | 0 | 0 | 0 | 5 | 0 | 0 |
+| Navigation/pv-pagination | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
 | Navigation/PvSidebar | 5 | 0 | 0 | 0 | 0 | 0 | 5 |
 | Navigation/pv-sidebar | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
 | Navigation/PvSidebarV2 | 5 | 0 | 0 | 0 | 0 | 0 | 5 |
