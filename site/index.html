@@ -83,6 +83,13 @@ a.card b{color:var(--accent)}
 a.card span{font-size:15px;color:var(--mute)}
 .why,.breakdown{padding:64px 0 0;border-top:1px solid var(--rule)}
 .why h2,.breakdown h2{margin-top:0}
+.close{font-size:19px;line-height:1.55;max-width:64ch;margin:40px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
+.breakdown{margin-top:72px;padding:64px 0 72px;border-top:0;background:var(--color-background-accent,#F9F8F6);box-shadow:0 0 0 100vmax var(--color-background-accent,#F9F8F6);clip-path:inset(0 -100vmax)}
+.cards>[data-pv-card]>*{height:100%;box-sizing:border-box}
+.breakdown .pv-tag,.breakdown [data-pv-tag]{margin-bottom:12px}
+.breakdown h2{margin-top:12px}
+.bd-widget{margin-top:20px}
+@media(max-width:600px){.bd-widget>.pv-card{padding:0;border:0;background:none}}
 .bd{border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff}
 .bd th,.bd td{padding:12px 16px}
 .bd .bar{display:none}
@@ -284,14 +291,15 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <div class="pvc" data-pv-card><h4>I build tools that keep standards in place</h4><p>For this audit I built the rebuild and the <a href="./compare.html">side-by-side viewer</a> (<a href="https://github.com/darrenR89/pit-viper-rebuild">code on GitHub</a>). In the role I'd keep going: checks that run on every change, like the closing-tag lint rule and a token check, so the standards hold without someone having to catch them in review.</p></div>
 <div class="pvc" data-pv-card><h4>I fix things at the right level</h4><p>A lint rule instead of 13 hand edits. Tokens instead of a hex per component. The team's own PVX rules applied to core, instead of new rules.</p></div>
 </div>
-<p>What I couldn't do from outside is the other half of the role: turning a recurring product pattern into a component, and refining a critical workflow. Both need the product, and they're what I'd most like to talk about.</p>
+<p class="close">Everything here came from the public package and Storybook over two days, so it's a first look and a sample of how I work. The other half of the role, turning a recurring product pattern into a component and refining a critical workflow, needs access to the product. That's the part I'd most like to talk about.</p>
 </section>
 
 <section class="breakdown" id="breakdown">
+<span data-pv-tag="Appendix"></span>
 <h2>Full breakdown: the 900 stories</h2>
 <p>Every story in the public Storybook, rebuilt from the npm package and compared with the live version. Open any of them in the <a href="./compare.html">side-by-side viewer</a>.</p>
 
-<div class="scroll"><table class="bd bd-a bd-c">
+<div data-pv-widget class="bd-widget"><div class="scroll"><table class="bd bd-a bd-c">
 <thead><tr><th>Outcome</th><th class="n">Stories</th><th class="n">Share</th><th>What it means</th></tr></thead>
 <tbody>
 <tr><td>Identical to the live story</td><td class="n">446<span class="bar" style="--w:100.0%"></span></td><td class="n">50%</td><td>Same markup and computed styles, from the npm package and the story's own snippet.</td></tr>
@@ -303,7 +311,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <tr><td>Couldn't load from the live site</td><td class="n">202<span class="bar" style="--w:45.3%"></span></td><td class="n">22%</td><td>My snapshot of the live site didn't capture these stories, so there was nothing to compare.</td></tr>
 <tr class="total"><td>Total</td><td class="n">900</td><td class="n">100%</td><td>446 of the 698 comparable stories (64%) are identical.</td></tr>
 </tbody>
-</table></div>
+</table></div></div>
 </section>
 
 <footer>

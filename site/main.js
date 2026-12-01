@@ -1,6 +1,6 @@
 // Mounts Pit Viper Vue components (from the npm package) into the static audit page.
 import { createApp, h } from 'vue';
-import { PvDistributionBar, PvCard, PvSplitPane } from '@turquoisehealth/pit-viper/components';
+import { PvDistributionBar, PvCard, PvSplitPane, PvTag, PvWidget } from '@turquoisehealth/pit-viper/components';
 
 const html = (markup) => () => h('div', { innerHTML: markup });
 
@@ -32,3 +32,8 @@ if (window.matchMedia('(min-width: 861px)').matches) {
     }).mount(el);
   });
 }
+
+document.querySelectorAll('[data-pv-tag]').forEach((el) => {
+  createApp({ render: () => h(PvTag, { label: el.dataset.pvTag, variant: 'secondary' }) }).mount(el); });
+document.querySelectorAll('[data-pv-widget]').forEach((el) => { const markup = el.innerHTML;
+  createApp({ render: () => h(PvWidget, null, { default: html(markup) }) }).mount(el); });
