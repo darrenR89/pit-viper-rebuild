@@ -55,6 +55,52 @@ li{margin-bottom:6px}
 .bd tr.total td{font-weight:600;border-bottom:none}
 .scroll{overflow-x:auto}
 @media(max-width:600px){.bd th:nth-child(3),.bd td:nth-child(3){display:none}}
+.stats{align-items:flex-end}
+.stats .cta{margin:0 0 0 auto}
+.cta{margin:0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
+.big{font-size:21px;line-height:1.5}
+.card{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:20px 22px}
+.card p:last-child{margin-bottom:0}
+.card h4{font-size:16px;margin:0 0 8px}
+.toc ol{margin:0 0 12px;padding-left:20px}
+.toc li{margin-bottom:8px}
+.ship-h{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.sec{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;padding:64px 0;border-top:1px solid var(--rule)}
+.sec:first-of-type{margin-top:56px}
+.sec-side{position:sticky;top:24px;align-self:start}
+.sec-side h2{margin:8px 0 16px}
+.num{display:inline-flex;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;background:var(--color-background-brand,#073A46);color:#fff;font-weight:700;font-size:15px}
+.sec-body>h3:first-child{margin-top:0}
+.ship{background:var(--color-background-highlight,#E4F8F6);border-left:4px solid var(--teal);border-radius:8px;padding:18px 22px;margin:24px 0 8px}
+.ship p:last-child,.ship pre{margin-bottom:0}
+.ship pre{background:#fff;margin-top:10px}
+.cards{display:grid;gap:16px;margin:12px 0 16px}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+a.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);transition:border-color .15s}
+a.card:hover{border-color:var(--teal)}
+a.card b{color:var(--accent)}
+a.card span{font-size:15px;color:var(--mute)}
+.why,.breakdown{padding:64px 0 0;border-top:1px solid var(--rule)}
+.why h2,.breakdown h2{margin-top:0}
+.tabs{display:inline-flex;gap:4px;background:var(--code);border:1px solid var(--rule);border-radius:8px;padding:4px;margin:8px 0 16px}
+.tabs button{font:inherit;font-size:14px;font-weight:500;border:0;background:transparent;color:var(--mute);padding:7px 14px;border-radius:6px;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.bd{border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff}
+.bd th,.bd td{padding:12px 16px}
+.bd .bar{display:none}
+.bd-a thead th{background:var(--color-background-brand,#073A46);color:#fff;border:0}
+.bd-b thead th{background:var(--color-background-highlight,#E4F8F6);color:var(--accent);border-bottom:2px solid var(--teal)}
+.bd-b tbody tr:nth-child(even) td{background:var(--code)}
+.bd-b td{border-bottom:0}
+.bd-c thead th{background:transparent;color:var(--accent);font-size:12px;letter-spacing:.07em;text-transform:uppercase;border-bottom:2px solid var(--color-background-brand,#073A46)}
+.bd-c td.n:nth-child(2){position:relative;min-width:150px;text-align:left}
+.bd-c .bar{display:block;height:6px;border-radius:3px;background:var(--teal);width:var(--w);margin-top:6px;max-width:100%}
+.bd-c tr.total td.n:nth-child(2),.bd-c th.n:nth-child(2){text-align:left}
+.bd tr.total td{background:var(--code)}
+@media(max-width:860px){.split,.sec{grid-template-columns:minmax(0,1fr);gap:24px}.sec-side{position:static}.c3,.c2{grid-template-columns:minmax(0,1fr)}.stats .cta{margin:0;width:100%}}
 footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 @media(max-width:600px){.hero nav{margin-bottom:56px}.hero nav b{width:100%}}
 </style>
@@ -65,16 +111,31 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <p class="eyebrow">Initial audit · Senior Design Engineer role</p>
 <h1>Pit Viper's documentation, rebuilt from npm</h1>
 <p class="lede">I used Pit Viper the way a product team would and rebuilt every public story from the published package, to see where the docs and the code disagree.</p>
-<p class="cta"><a href="#breakdown">See full breakdown</a></p>
-<div class="stats"><div><b>900</b>stories rebuilt</div><div><b>446</b>render identically</div><div><b>3</b>documentation fixes</div></div>
+<div class="stats"><div><b>900</b>stories rebuilt</div><div><b>446</b>render identically</div><div><b>3</b>documentation fixes</div><p class="cta"><a href="#breakdown">See full breakdown</a></p></div>
 </div></header>
 <main>
+<div class="split intro">
+<div>
 <p class="meta">@turquoisehealth/pit-viper 2.274.0 · tested 30 Nov – 1 Dec 2026 · public sources only</p>
-<p>I installed the package from npm into a fresh Storybook, rebuilt all 900 public stories from their "Show code", and compared each with the live version.</p>
+<p class="big">I installed the package from npm into a fresh Storybook, rebuilt all 900 public stories from their "Show code", and compared each with the live version.</p>
 <p>The components hold up well. 446 of the 698 stories I could compare render identically from the published package. Where they differ, it's almost always the documentation around the component, so that's what this audit covers. Each section starts from a line in the job description and ends with what I'd ship.</p>
+</div>
+<aside class="card toc">
+<p class="ship-h">In this audit</p>
+<ol>
+<li><a href="#wc">Web Component docs that work in plain HTML</a></li>
+<li><a href="#standards">Documentation standards for Storybook</a></li>
+<li><a href="#release">Catch it before release, with the PVX rules</a></li>
+</ol>
+<p class="small"><a href="#breakdown">Full breakdown of the 900 stories</a></p>
+</aside>
+</div>
 
-<h2>1. Web Component docs that work in plain HTML</h2>
+<section class="sec" id="wc">
+<div class="sec-side"><span class="num">1</span><h2>Web Component docs that work in plain HTML</h2>
 <p class="role">"Ensure components work naturally within Vue applications while remaining useful as native Web Components in HTML and other server-rendered product surfaces."</p>
+</div>
+<div class="sec-body">
 <p>The components themselves are fine here; this is about the snippets a team copies. 209 Web Component snippets use closing tags. 13 self-close instead, which works in Storybook because the snippet goes through Vue's template compiler. In plain HTML, which is what an HTMX page renders, there's no such thing as a self-closing custom element. The browser reads each <code>/&gt;</code> as an opening tag and nests everything after it inside. Nine of the 13 contain one element, so nothing visible happens. The other four (pv-action-bar ×2, pv-selectable-card, pv-widget) break when pasted.</p>
 <p class="lbl">pv-action-bar, "Show code" today</p>
 <pre><code>&lt;pv-button label="Button" variant="ghost" /&gt;
@@ -88,11 +149,17 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <li>Web Components only get styles from a <code>&lt;link&gt;</code> to <code>pit-viper-v3.css</code>. The README shows a link, but doesn't say it's required. A CSS import from JavaScript styles Vue components and leaves Web Components bare.</li>
 <li>The Web Component script path on the Storybook Introduction page is out of date.</li>
 </ul>
-<p><b>What I'd ship:</b> closing tags in all 13 snippets, a lint rule that rejects <code>&lt;pv-… /&gt;</code> in Web Component stories, and a short "Using Pit Viper in server-rendered HTML" page: link, script, sprite, one working example.</p>
+<div class="ship"><p class="ship-h">What I'd ship</p>
+<p>Closing tags in all 13 snippets, a lint rule that rejects <code>&lt;pv-… /&gt;</code> in Web Component stories, and a short "Using Pit Viper in server-rendered HTML" page: link, script, sprite, one working example.</p>
+</div>
+</div>
+</section>
 
-<h2>2. Documentation standards for Storybook</h2>
+<section class="sec" id="standards">
+<div class="sec-side"><span class="num">2</span><h2>Documentation standards for Storybook</h2>
 <p class="role">"Improve the documentation…" · "Product engineers can ship high-quality experiences more quickly because our design system gives them stronger defaults."</p>
-
+</div>
+<div class="sec-body">
 <h3>A. A Colors page</h3>
 <p>Pit Viper already has 18 color tokens, but Storybook has no page that shows them, so the only way to find them is to read the CSS.</p>
 <p class="lbl">Text</p>
@@ -106,53 +173,91 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <li>Success green on a tag is slightly different from success green on the stepper.</li>
 </ul>
 <p>The stylesheet already uses names like <code>--color-text-success</code> and <code>--color-border-critical</code>. They just aren't defined, so every component falls back to its own hex.</p>
-<p>Others put this page first. <a href="https://cds-storybook.coinbase.com/?path=/story/colors--default">Coinbase</a> shows every token by role. <a href="https://vibe.monday.com/?path=/docs/foundations-colors--colors">monday.com Vibe</a> gives each one a one-line rule for when to use it. <a href="https://workday.github.io/canvas-tokens/?path=/docs/tokens-system-color-foreground--docs">Workday Canvas</a> adds the code to use it.</p>
-<p><b>What I'd ship:</b> a Colors page at the top of Storybook, grouped by role, with a one-line rule per token. Then define the status tokens it shows are missing:</p>
+<p class="lbl">Others put this page first</p>
+<div class="cards c3">
+<a class="card link" href="https://cds-storybook.coinbase.com/?path=/story/colors--default"><b>Coinbase</b><span>Colors is first in the sidebar, with every token grouped by role.</span></a>
+<a class="card link" href="https://vibe.monday.com/?path=/docs/foundations-colors--colors"><b>monday.com Vibe</b><span>Every token gets a one-line rule for when to use it.</span></a>
+<a class="card link" href="https://workday.github.io/canvas-tokens/?path=/docs/tokens-system-color-foreground--docs"><b>Workday Canvas</b><span>A page per role, with the code to use each token.</span></a>
+</div>
+<div class="ship"><p class="ship-h">What I'd ship</p>
+<p>A Colors page at the top of Storybook, grouped by role, with a one-line rule per token. Then define the status tokens it shows are missing:</p>
 <pre><code>--color-text-negative: …;
 --color-border-negative: …;
 --color-background-negative: …;
 <span class="c">/* + warning and positive */</span></code></pre>
-
+</div>
 <h3>B. Component pages that show what you need to build</h3>
 <ul>
 <li><b>Implementation notes.</b> A short block for what the snippet can't show. PvRange's story sits in a 360px wrapper the snippet leaves out, so nothing says the slider fills its container (<a href="./compare.html#display-pvrange--default">example</a>). 17 PvDataTable stories hide <code>createMockServerConfig()</code>, which is the server data shape a team has to build.</li>
 <li><b>One name per size.</b> Vue's <code>size="md"</code> renders the class <code>pv-button-small</code>, and the default size isn't documented.</li>
 <li><b>Mark what isn't released.</b> <code>AskTqChat</code>, <code>PvTableOverlayMenuItemRenderer</code> and <code>PvSelect</code> are in Storybook but not in the package. An Alpha folder, as Coinbase uses, and the package version on each page would make that clear.</li>
 </ul>
+</div>
+</section>
 
-<h2>3. Catch it before release, with the PVX rules</h2>
+<section class="sec" id="release">
+<div class="sec-side"><span class="num">3</span><h2>Catch it before release, with the PVX rules</h2>
 <p class="role">"Accessibility, visual consistency, and interaction issues are caught and resolved before release."</p>
+</div>
+<div class="sec-body">
 <p>Two checks would catch most of this automatically.</p>
-<p><b>Rebuild every story from npm.</b> My rebuild installs the package, renders each story from its own "Show code" and diffs it against the live Storybook (<a href="./compare.html">side-by-side viewer</a>). It's how I found the self-closing tags, the unreleased components, and snippets that can't run as written. For example, PvQuestion's multi-question story uses <code>options</code> without defining it, so a copy renders nothing (<a href="./compare.html#ai-pvquestion--multi-question-flow">example</a>).</p>
-<p><b>Run the PVX rules against core.</b> The 3.0 alpha's PVX checker already sets rules for extensions that product teams build. Core doesn't meet them yet:</p>
+<div class="cards c2">
+<div class="card"><h4>Rebuild every story from npm</h4>
+<p>My rebuild installs the package, renders each story from its own "Show code" and diffs it against the live Storybook (<a href="./compare.html">side-by-side viewer</a>). It's how I found the self-closing tags, the unreleased components, and snippets that can't run as written. For example, PvQuestion's multi-question story uses <code>options</code> without defining it, so a copy renders nothing (<a href="./compare.html#ai-pvquestion--multi-question-flow">example</a>).</p>
+</div>
+<div class="card"><h4>Run the PVX rules against core</h4>
+<p>The 3.0 alpha's PVX checker already sets rules for extensions that product teams build. Core doesn't meet them yet:</p>
 <ul>
 <li><b>Names.</b> Components should be <code>pv-name</code> / <code>PvName</code>. Most are, but AskTqBuddy, TqLoader and "AskTQ Chat" aren't.</li>
 <li><b>Classes.</b> PVX uses <code>name__part</code> and <code>name--variant</code>, while core uses plain hyphens (<code>pv-button-small</code>) for 612 of 621 classes. An extension that graduates would have to rename its classes, or core would end up with two styles.</li>
 <li><b>Color.</b> PVX rejects hex values and any <code>var()</code> that isn't a real token. Core has 946 hex values and reads 27 tokens it never defines.</li>
 </ul>
-<p><b>What I'd ship:</b> one CI job that runs both checks on every release, and a short naming page that makes the PVX conventions the rule for core too.</p>
+</div>
+</div>
+<div class="ship"><p class="ship-h">What I'd ship</p>
+<p>One CI job that runs both checks on every release, and a short naming page that makes the PVX conventions the rule for core too.</p>
+</div>
+</div>
+</section>
 
+<section class="why">
 <h2>Why this is the work I'd want to do</h2>
-<ul>
-<li><b>I start from the consumer.</b> Every finding here came from doing what a product engineer would: installing from npm, pasting a snippet into an HTMX page, looking for the error color.</li>
-<li><b>I build the tool, then use it.</b> The rebuild and the <a href="./compare.html">side-by-side viewer</a> already exist and could run in CI from the first week.</li>
-<li><b>I fix things at the right level.</b> A lint rule instead of 13 hand edits. Tokens instead of a hex per component. The team's own PVX rules applied to core, instead of new rules.</li>
-</ul>
+<div class="cards c3">
+<div class="card"><h4>I start from the consumer</h4><p>Every finding here came from doing what a product engineer would: installing from npm, pasting a snippet into an HTMX page, looking for the error color.</p></div>
+<div class="card"><h4>I build the tool, then use it</h4><p>The rebuild and the <a href="./compare.html">side-by-side viewer</a> already exist and could run in CI from the first week.</p></div>
+<div class="card"><h4>I fix things at the right level</h4><p>A lint rule instead of 13 hand edits. Tokens instead of a hex per component. The team's own PVX rules applied to core, instead of new rules.</p></div>
+</div>
 <p>What I couldn't do from outside is the other half of the role: turning a recurring product pattern into a component, and refining a critical workflow. Both need the product, and they're what I'd most like to talk about.</p>
+</section>
 
-<h2 id="breakdown">Full breakdown: the 900 stories</h2>
+<section class="breakdown" id="breakdown">
+<h2>Full breakdown: the 900 stories</h2>
 <p>Every story in the public Storybook, rebuilt from the npm package and compared with the live version. Open any of them in the <a href="./compare.html">side-by-side viewer</a>.</p>
-<div class="scroll"><table class="bd">
-<tr><th>Outcome</th><th class="n">Stories</th><th class="n">Share</th><th>What it means</th></tr>
-<tr><td>Identical to the live story</td><td class="n">446</td><td class="n">50%</td><td>Same markup and computed styles, from the npm package and the story's own snippet.</td></tr>
-<tr><td>Same markup, small style differences</td><td class="n">27</td><td class="n">3%</td><td>Structure matches; a few computed styles differ.</td></tr>
-<tr><td>Different markup</td><td class="n">112</td><td class="n">12%</td><td>Real documentation gaps mixed with chart and grid rendering noise. Not all reviewed by hand.</td></tr>
-<tr><td>Snippet refers to code outside the snippet</td><td class="n">103</td><td class="n">11%</td><td>The "Show code" uses names defined elsewhere in the story file, so a copy doesn't run as written.</td></tr>
-<tr><td>Not in the package</td><td class="n">7</td><td class="n">1%</td><td>Shown in Storybook, but not exported by 2.274.0.</td></tr>
-<tr><td>Empty in both</td><td class="n">3</td><td class="n">&lt;1%</td><td>Nothing rendered in the live story or the rebuild.</td></tr>
-<tr><td>Couldn't load from the live site</td><td class="n">202</td><td class="n">22%</td><td>My snapshot of the live site didn't capture these stories, so there was nothing to compare.</td></tr>
+<div class="tabs" role="tablist" aria-label="Table style">
+<button role="tab" aria-selected="true" data-s="bd-a">Brand header</button>
+<button role="tab" aria-selected="false" data-s="bd-b">Striped</button>
+<button role="tab" aria-selected="false" data-s="bd-c">With bars</button>
+</div>
+<div class="scroll"><table class="bd bd-a">
+<thead><tr><th>Outcome</th><th class="n">Stories</th><th class="n">Share</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>Identical to the live story</td><td class="n">446<span class="bar" style="--w:100.0%"></span></td><td class="n">50%</td><td>Same markup and computed styles, from the npm package and the story's own snippet.</td></tr>
+<tr><td>Same markup, small style differences</td><td class="n">27<span class="bar" style="--w:6.1%"></span></td><td class="n">3%</td><td>Structure matches; a few computed styles differ.</td></tr>
+<tr><td>Different markup</td><td class="n">112<span class="bar" style="--w:25.1%"></span></td><td class="n">12%</td><td>Real documentation gaps mixed with chart and grid rendering noise. Not all reviewed by hand.</td></tr>
+<tr><td>Snippet refers to code outside the snippet</td><td class="n">103<span class="bar" style="--w:23.1%"></span></td><td class="n">11%</td><td>The "Show code" uses names defined elsewhere in the story file, so a copy doesn't run as written.</td></tr>
+<tr><td>Not in the package</td><td class="n">7<span class="bar" style="--w:1.6%"></span></td><td class="n">1%</td><td>Shown in Storybook, but not exported by 2.274.0.</td></tr>
+<tr><td>Empty in both</td><td class="n">3<span class="bar" style="--w:0.7%"></span></td><td class="n">&lt;1%</td><td>Nothing rendered in the live story or the rebuild.</td></tr>
+<tr><td>Couldn't load from the live site</td><td class="n">202<span class="bar" style="--w:45.3%"></span></td><td class="n">22%</td><td>My snapshot of the live site didn't capture these stories, so there was nothing to compare.</td></tr>
 <tr class="total"><td>Total</td><td class="n">900</td><td class="n">100%</td><td>446 of the 698 comparable stories (64%) are identical.</td></tr>
+</tbody>
 </table></div>
+</section>
+<script>
+(function(){var t=document.querySelector('.bd'),bs=document.querySelectorAll('.tabs button');
+function pick(b){bs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});t.className='bd '+b.dataset.s;try{localStorage.setItem('bd-style',b.dataset.s)}catch(e){}}
+bs.forEach(function(b){b.addEventListener('click',function(){pick(b)})});
+try{var v=localStorage.getItem('bd-style');bs.forEach(function(b){if(b.dataset.s===v)pick(b)})}catch(e){}})();
+</script>
 
 <footer>
 <a href="./storybook.html">The rebuilt Storybook</a> renders every story from the npm package. <a href="./compare.html">Side by side</a> shows each one next to the live story, with its snippet and a highlighted diff. <a href="./coinbase.html">What Pit Viper's Storybook could borrow from Coinbase's</a> is a companion note. Code and data: <a href="https://github.com/darrenR89/pit-viper-rebuild">github.com/darrenR89/pit-viper-rebuild</a>.<br>Only public sources were used. The Inter font and logo images were blocked where I ran it, so small height differences are ignored.
