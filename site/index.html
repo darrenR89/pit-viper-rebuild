@@ -147,6 +147,18 @@ a.card span{font-size:15px;color:var(--mute)}
 .pv-split-host .sec-body{padding-left:40px}
 footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 @media(max-width:600px){.hero nav{margin-bottom:56px}.hero nav b{width:100%}}
+
+.appendix{color:#fff;padding:72px 0 88px}
+.app-in{max-width:1112px;margin:0 auto;padding:0 16px}
+.appendix h2{color:#fff;margin:16px 0 12px}
+.appendix .app-b{margin-top:64px}
+.appendix>.app-in>p{color:rgba(255,255,255,.82)}
+.appendix>.app-in>p a{color:var(--teal)}
+.appendix .method{font-size:14px;margin-top:20px;max-width:72ch}
+.appendix .bd-widget,.appendix .pvc{color:var(--ink)}
+.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.c4{grid-template-columns:minmax(0,1fr)}.appendix{padding:56px 0 64px}}
 </style>
 </head>
 <body>
@@ -298,11 +310,12 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 </div>
 </section>
 
-<section class="breakdown" id="breakdown">
+</main>
+<section class="appendix pv-surface-brand-gradient" id="appendix">
+<div class="app-in">
 <span data-pv-tag="Appendix"></span>
-<h2>Full breakdown: the 900 stories</h2>
+<h2 id="breakdown">A. Full breakdown: the 900 stories</h2>
 <p>Every story in the public Storybook, rebuilt from the npm package and compared with the live version. Open any of them in the <a href="./compare.html">side-by-side viewer</a>.</p>
-
 <div data-pv-widget class="bd-widget"><div class="scroll"><table class="bd bd-a bd-c">
 <thead><tr><th>Outcome</th><th class="n">Stories</th><th class="n">Share</th><th>What it means</th></tr></thead>
 <tbody>
@@ -316,12 +329,18 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <tr class="total"><td>Total</td><td class="n">900</td><td class="n">100%</td><td>446 of the 698 comparable stories (64%) are identical.</td></tr>
 </tbody>
 </table></div></div>
+
+<h2 class="app-b">B. Links and method</h2>
+<div class="cards c4">
+<div class="pvc link" data-pv-card data-href="./storybook.html"><b>Rebuilt Storybook</b><span>Every story rendered from the npm package.</span></div>
+<div class="pvc link" data-pv-card data-href="./compare.html"><b>Side-by-side viewer</b><span>Each story next to the live one, with its snippet and a highlighted diff.</span></div>
+<div class="pvc link" data-pv-card data-href="./coinbase.html"><b>What Pit Viper could borrow from Coinbase</b><span>A companion note on Storybook structure.</span></div>
+<div class="pvc link" data-pv-card data-href="https://github.com/darrenR89/pit-viper-rebuild"><b>Code and data on GitHub</b><span>The rebuild, the comparison scripts and the results.</span></div>
+</div>
+<p class="method">Only public sources were used: the npm package, the public Storybook and the docs site. The Inter font and logo images were blocked where I ran the comparison, so small height differences are ignored.</p>
+</div>
 </section>
 
-<footer>
-<a href="./storybook.html">The rebuilt Storybook</a> renders every story from the npm package. <a href="./compare.html">Side by side</a> shows each one next to the live story, with its snippet and a highlighted diff. <a href="./coinbase.html">What Pit Viper's Storybook could borrow from Coinbase's</a> is a companion note. Code and data: <a href="https://github.com/darrenR89/pit-viper-rebuild">github.com/darrenR89/pit-viper-rebuild</a>.<br>Only public sources were used. The Inter font and logo images were blocked where I ran it, so small height differences are ignored.
-</footer>
-</main>
 <script>
 (function(){
 var hero=document.querySelector('.hero'),wins=[].slice.call(document.querySelectorAll('.win'));
