@@ -118,6 +118,7 @@ a.card span{font-size:15px;color:var(--mute)}
 @media(max-width:700px){.win{width:360px;font-size:12.5px}.w1{top:150px;left:-160px}.w2{top:420px;right:-200px}}
 @media(max-width:600px){.bd th:nth-child(3),.bd td:nth-child(3){display:none}.bd th,.bd td{padding:10px}.bd-c td.n:nth-child(2){min-width:72px}}
 .dist{margin:20px 0 28px}
+.hero-dist{flex-basis:100%;width:100%;max-width:720px;margin:4px auto 0}
 .sw-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:10px;vertical-align:0}
 .pvc{display:block}
 .pvc h4{font-size:16px;margin:0 0 8px}
@@ -156,7 +157,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <p class="eyebrow">Design system audit · Senior Design Engineer role</p>
 <h1>Pit Viper, from the outside in</h1>
 <p class="lede">A first look at how Pit Viper's components, tokens and docs fit together, built and tested from the public package the way a product team would use it.</p>
-<div class="stats"><div class="nums"><div><b>900</b>stories rebuilt</div><div><b>446</b>render identically</div><div><b>3</b>documentation fixes</div></div><p class="cta"><a href="#breakdown">See full breakdown →</a></p></div>
+<div class="stats"><div class="nums"><div><b>900</b>stories rebuilt</div><div><b>446</b>render identically</div><div><b>3</b>documentation fixes</div></div><p class="cta"><a href="#breakdown">See full breakdown →</a></p><div id="pv-dist" class="dist hero-dist" data-values="446,27,112,103,7,3,202" role="img" aria-label="900 stories: 446 identical, 27 style differences, 112 different markup, 103 snippet refers outside, 7 not in the package, 3 empty in both, 202 not loaded"></div></div>
 </div>
 </div></header>
 <main>
@@ -280,17 +281,16 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <h2>Full breakdown: the 900 stories</h2>
 <p>Every story in the public Storybook, rebuilt from the npm package and compared with the live version. Open any of them in the <a href="./compare.html">side-by-side viewer</a>.</p>
 
-<div id="pv-dist" class="dist" data-values="446,27,112,103,7,3,202" role="img" aria-label="900 stories: 446 identical, 27 style differences, 112 different markup, 103 snippet refers outside, 7 not in the package, 3 empty in both, 202 not loaded"></div>
-<div class="scroll"><table class="bd bd-a">
+<div class="scroll"><table class="bd bd-a bd-c">
 <thead><tr><th>Outcome</th><th class="n">Stories</th><th class="n">Share</th><th>What it means</th></tr></thead>
 <tbody>
-<tr><td><i class="sw-dot pv-data-surface-visualization-1"></i>Identical to the live story</td><td class="n">446</td><td class="n">50%</td><td>Same markup and computed styles, from the npm package and the story's own snippet.</td></tr>
-<tr><td><i class="sw-dot pv-data-surface-visualization-2"></i>Same markup, small style differences</td><td class="n">27</td><td class="n">3%</td><td>Structure matches; a few computed styles differ.</td></tr>
-<tr><td><i class="sw-dot pv-data-surface-visualization-3"></i>Different markup</td><td class="n">112</td><td class="n">12%</td><td>Real documentation gaps mixed with chart and grid rendering noise. Not all reviewed by hand.</td></tr>
-<tr><td><i class="sw-dot pv-data-surface-visualization-4"></i>Snippet refers to code outside the snippet</td><td class="n">103</td><td class="n">11%</td><td>The "Show code" uses names defined elsewhere in the story file, so a copy doesn't run as written.</td></tr>
-<tr><td><i class="sw-dot pv-data-surface-visualization-5"></i>Not in the package</td><td class="n">7</td><td class="n">1%</td><td>Shown in Storybook, but not exported by 2.274.0.</td></tr>
-<tr><td><i class="sw-dot pv-data-surface-visualization-6"></i>Empty in both</td><td class="n">3</td><td class="n">&lt;1%</td><td>Nothing rendered in the live story or the rebuild.</td></tr>
-<tr><td><i class="sw-dot pv-data-surface-visualization-7"></i>Couldn't load from the live site</td><td class="n">202</td><td class="n">22%</td><td>My snapshot of the live site didn't capture these stories, so there was nothing to compare.</td></tr>
+<tr><td>Identical to the live story</td><td class="n">446<span class="bar" style="--w:100.0%"></span></td><td class="n">50%</td><td>Same markup and computed styles, from the npm package and the story's own snippet.</td></tr>
+<tr><td>Same markup, small style differences</td><td class="n">27<span class="bar" style="--w:6.1%"></span></td><td class="n">3%</td><td>Structure matches; a few computed styles differ.</td></tr>
+<tr><td>Different markup</td><td class="n">112<span class="bar" style="--w:25.1%"></span></td><td class="n">12%</td><td>Real documentation gaps mixed with chart and grid rendering noise. Not all reviewed by hand.</td></tr>
+<tr><td>Snippet refers to code outside the snippet</td><td class="n">103<span class="bar" style="--w:23.1%"></span></td><td class="n">11%</td><td>The "Show code" uses names defined elsewhere in the story file, so a copy doesn't run as written.</td></tr>
+<tr><td>Not in the package</td><td class="n">7<span class="bar" style="--w:1.6%"></span></td><td class="n">1%</td><td>Shown in Storybook, but not exported by 2.274.0.</td></tr>
+<tr><td>Empty in both</td><td class="n">3<span class="bar" style="--w:0.7%"></span></td><td class="n">&lt;1%</td><td>Nothing rendered in the live story or the rebuild.</td></tr>
+<tr><td>Couldn't load from the live site</td><td class="n">202<span class="bar" style="--w:45.3%"></span></td><td class="n">22%</td><td>My snapshot of the live site didn't capture these stories, so there was nothing to compare.</td></tr>
 <tr class="total"><td>Total</td><td class="n">900</td><td class="n">100%</td><td>446 of the 698 comparable stories (64%) are identical.</td></tr>
 </tbody>
 </table></div>
