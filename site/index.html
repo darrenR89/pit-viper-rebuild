@@ -175,7 +175,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <span class="m">$</span> node scripts/compare-all.mjs
 <span class="ok">✓</span> 446 identical
 <span class="s">~</span> 27 style · 112 markup
-<span class="x">✕</span> 103 snippet refers outside</pre></div>
+<span class="x">✕</span> 103 snippet uses code outside</pre></div>
 <div class="win w4" data-r="-2" data-d="0.9" data-f="1"><div class="bar"><i></i><i></i><i></i><span>pvx check</span></div><pre><span class="x">✕</span> colour literal  <span class="s">#FF471A</span>
 <span class="x">✕</span> unknown token   <span class="a">--color-text-red</span>
 <span class="x">✕</span> name            <span class="t">AskTqBuddy</span>
@@ -186,7 +186,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <p class="eyebrow">Design system audit · Senior Design Engineer role</p>
 <h1>Pit Viper, from the outside in</h1>
 <p class="lede">A first look at how Pit Viper's components, tokens and docs fit together, built and tested from the public package the way a product team would use it.</p>
-<div class="stats"><div class="nums"><div><b>900</b>Storybook stories rebuilt from npm, <code class="ver">@turquoisehealth/pit-viper@2.274.0</code></div></div><div class="hero-dist"><div id="pv-dist" class="dist hero-dist" data-values="446,27,112,103,7,3,202" role="img" aria-label="900 Storybook stories: 446 identical, 27 style differences, 112 different markup, 103 snippet refers outside, 7 not in the package, 3 empty in both, 202 not loaded"></div><ul class="legend" aria-label="How the 900 stories rendered"><li><i class="sw-dot pv-data-surface-visualization-1"></i><b>446</b> identical to the live story</li><li><i class="sw-dot pv-data-surface-visualization-2"></i><b>27</b> small style differences</li><li><i class="sw-dot pv-data-surface-visualization-3"></i><b>112</b> different markup</li><li><i class="sw-dot pv-data-surface-visualization-4"></i><b>103</b> snippet refers outside itself</li><li><i class="sw-dot pv-data-surface-visualization-5"></i><b>7</b> not in the package</li><li><i class="sw-dot pv-data-surface-visualization-6"></i><b>3</b> empty in both</li><li><i class="sw-dot pv-data-surface-visualization-7"></i><b>202</b> couldn't load from the live site</li></ul><p class="cta hero-cta"><a href="#breakdown">Breakdown explained →</a></p></div></div>
+<div class="stats"><div class="nums"><div><b>900</b>Storybook stories rebuilt from npm, <code class="ver">@turquoisehealth/pit-viper@2.274.0</code></div></div><div class="hero-dist"><div id="pv-dist" class="dist hero-dist" data-values="446,27,112,103,7,3,202" role="img" aria-label="900 Storybook stories: 446 identical, 27 style differences, 112 different markup, 103 snippet uses code outside itself, 7 not in the package, 3 empty in both, 202 not loaded"></div><ul class="legend" aria-label="How the 900 stories rendered"><li><i class="sw-dot pv-data-surface-visualization-1"></i><b>446</b> identical to the live story</li><li><i class="sw-dot pv-data-surface-visualization-2"></i><b>27</b> small style differences</li><li><i class="sw-dot pv-data-surface-visualization-3"></i><b>112</b> different markup</li><li><i class="sw-dot pv-data-surface-visualization-4"></i><b>103</b> snippet uses code outside itself</li><li><i class="sw-dot pv-data-surface-visualization-5"></i><b>7</b> not in the package</li><li><i class="sw-dot pv-data-surface-visualization-6"></i><b>3</b> empty in both</li><li><i class="sw-dot pv-data-surface-visualization-7"></i><b>202</b> couldn't load from the live site</li></ul><p class="cta hero-cta"><a href="#breakdown">Breakdown explained →</a></p></div></div>
 </div>
 </div></header>
 <main>
@@ -211,9 +211,9 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <p class="role">"Ensure components work naturally within Vue applications while remaining useful as native Web Components in HTML and other server-rendered product surfaces."</p>
 </div>
 <div class="sec-body">
-<p>I copied every Web Component example from Storybook into a plain HTML page, the way a team building a server-rendered screen would. Almost all of them worked. Four didn't, and the reason is small.</p>
-<p>Most Web Component examples (209) write each tag with an opening and a closing tag. Thirteen use a Vue shorthand instead, a tag that closes itself with <code>/&gt;</code>. Storybook runs every example through Vue, so they look fine there. A plain HTML page, such as one built with HTMX, doesn't understand the shorthand. It treats each tag as still open and puts the next element inside it.</p>
-<p>For nine of the 13 that does no harm, because there's only one element. For the other four (pv-action-bar ×2, pv-selectable-card and pv-widget), a developer pastes the example and gets a broken layout, with nothing telling them why.</p>
+<p>I copied every Web Component snippet from Storybook into a plain HTML page, the way a team building a server-rendered screen would. Almost all of them worked. Four didn't, and the reason is small.</p>
+<p>Most of those snippets (209) write each tag with an opening and a closing tag. Thirteen use a Vue shorthand instead, a tag that closes itself with <code>/&gt;</code>. Storybook runs every snippet through Vue, so they look fine there. A plain HTML page, such as one built with HTMX, doesn't understand the shorthand. It treats each tag as still open and puts the next element inside it.</p>
+<p>For nine of the 13 that does no harm, because there's only one element. For the other four (pv-action-bar ×2, pv-selectable-card and pv-widget), a developer pastes the snippet and gets a broken layout, with nothing telling them why.</p>
 <p class="lbl">pv-action-bar, "Show code" today</p>
 <pre><code>&lt;pv-button label="Button" variant="ghost" /&gt;
 &lt;pv-button label="Button" variant="ghost" /&gt;
@@ -266,7 +266,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <h3>2.2 Component pages that show what you need to build</h3>
 <ul>
 <li><b>Implementation notes.</b> A short block for what the snippet can't show. PvRange's story sits in a 360px wrapper the snippet leaves out, so nothing says the slider fills its container (<a href="./compare.html#display-pvrange--default">example</a>). 17 PvDataTable stories hide <code>createMockServerConfig()</code>, which is where the table gets its data. Without it, a team can't see what their server needs to send back (the response format).</li>
-<li><b>Show how sizes map.</b> Vue components share one size scale (xs to 2x), and PvButton uses md, lg and xl from it. Those render as the CSS sizes small, default and large. That looks deliberate, but nothing on the page connects the two sets of names or says what you get if you leave <code>size</code> unset (lg, 24px).</li>
+<li><b>Show how sizes map.</b> Vue components share one size scale (xs to 2x), and PvButton uses md, lg and xl from it. Those render as the CSS sizes small, default and large. That looks deliberate, but nothing in the docs connects the two sets of names or says what you get if you leave <code>size</code> unset (lg, 24px).</li>
 <li><b>Mark what isn't released.</b> <code>AskTqChat</code>, <code>PvTableOverlayMenuItemRenderer</code> and <code>PvSelect</code> are in Storybook but not in the package. An Alpha folder, as <a href="./coinbase.html">Coinbase uses</a>, and the package version on each page would make that clear.</li>
 </ul>
 </div>
@@ -280,7 +280,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <p>Two checks would catch most of this automatically.</p>
 <div class="cards c2">
 <div class="pvc" data-pv-card><h4>Rebuild every story from npm</h4>
-<p>My rebuild installs the package, renders each story from its own "Show code" and diffs it against the live Storybook (<a href="./compare.html">side-by-side viewer</a>). It's how I found the self-closing tags, the unreleased components, and snippets that can't run as written. For example, PvQuestion's multi-question story uses <code>options</code> without defining it, so a copy renders nothing (<a href="./compare.html#ai-pvquestion--multi-question-flow">example</a>).</p>
+<p>This is the rebuild I made for this audit, run on every release instead of once (<a href="./compare.html">side-by-side viewer</a>). It's how I found the self-closing tags, the unreleased components, and snippets that can't run as written. For example, PvQuestion's multi-question story uses <code>options</code> without defining it, so a copy renders nothing (<a href="./compare.html#ai-pvquestion--multi-question-flow">example</a>).</p>
 </div>
 <div class="pvc" data-pv-card><h4>Run the PVX rules against core</h4>
 <p>The 3.0 alpha's PVX checker already sets rules for extensions that product teams build. Core doesn't meet them yet:</p>
@@ -300,13 +300,13 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <section class="why">
 <h2>Why this is the work I'd want to do</h2>
 <div class="cards c3">
-<div class="pvc" data-pv-card><h4>I start from the consumer</h4><p>Every finding here came from doing what a product engineer would: installing from npm, pasting a snippet into an HTMX page, looking for the error color.</p></div>
-<div class="pvc" data-pv-card><h4>I build tools that keep standards in place</h4><p>For this audit I built the rebuild and the <a href="./compare.html">side-by-side viewer</a> (<a href="https://github.com/darrenR89/pit-viper-rebuild">code on GitHub</a>). In the role I'd keep going: checks that run on every change, like the closing-tag lint rule and a token check, so the standards hold without someone having to catch them in review.</p></div>
+<div class="pvc" data-pv-card><h4>I start from the consumer</h4><p>Every finding here is something a product engineer would run into in their first week with the package.</p></div>
+<div class="pvc" data-pv-card><h4>I build tools that keep standards in place</h4><p>For this audit I made the rebuild and the <a href="./compare.html">side-by-side viewer</a> (<a href="https://github.com/darrenR89/pit-viper-rebuild">code on GitHub</a>). In the role I'd keep going: checks that run on every change, like the closing-tag lint rule and a token check, so the standards hold without someone having to catch them in review.</p></div>
 <div class="pvc" data-pv-card><h4>I fix things at the right level</h4><p>A lint rule instead of 13 hand edits. Tokens instead of a hex per component. The team's own PVX rules applied to core, instead of new rules.</p></div>
 </div>
 <div class="close">
-<p>I think of a design system as a product, and its users are the engineers building on it. So I tested Pit Viper the way they would: installed it from npm and pasted the examples into a plain page. None of what I found is a big deal by itself. But when a pasted example breaks or a token isn't there, people stop trusting the docs and start building their own workarounds.</p>
-<p>That's the job as I read it. Keep Vue and the Web Components working from one source, write docs a team can copy from without guessing, and turn the rules the team already has into checks that run on every change, so product engineers get stronger defaults and ship faster. This audit is a glimpse of that approach, done from the outside over a couple of days.</p>
+<p>I think of a design system as a product, and its users are the engineers building on it. So I tested Pit Viper the way they would. None of what I found is a big deal by itself. But when a pasted example breaks or a token isn't there, people stop trusting the docs and start building their own workarounds.</p>
+<p>That's the job as I read it. Keep Vue and the Web Components working from one source, write docs a team can copy from without guessing, and hold the standards the team already has, so product engineers get stronger defaults and ship faster. This audit is a glimpse of that approach, done from the outside over a couple of days.</p>
 </div>
 </section>
 
@@ -315,14 +315,14 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <div class="app-in">
 <span data-pv-tag="4 · Appendix"></span>
 <h2 id="breakdown">4.1 Full breakdown: the 900 stories</h2>
-<p>Every story in the public Storybook, rebuilt from the npm package and compared with the live version. Open any of them in the <a href="./compare.html">side-by-side viewer</a>.</p>
+<p>How each of the 900 stories compared with the live Storybook. Open any of them in the <a href="./compare.html">side-by-side viewer</a>.</p>
 <div data-pv-widget class="bd-widget"><div class="scroll"><table class="bd bd-a bd-c">
 <thead><tr><th>Outcome</th><th class="n">Stories</th><th class="n">Share</th><th>What it means</th></tr></thead>
 <tbody>
 <tr><td>Identical to the live story</td><td class="n">446<span class="bar" style="--w:100.0%"></span></td><td class="n">50%</td><td>Same markup and computed styles, from the npm package and the story's own snippet.</td></tr>
 <tr><td>Same markup, small style differences</td><td class="n">27<span class="bar" style="--w:6.1%"></span></td><td class="n">3%</td><td>Structure matches; a few computed styles differ.</td></tr>
 <tr><td>Different markup</td><td class="n">112<span class="bar" style="--w:25.1%"></span></td><td class="n">12%</td><td>Real documentation gaps mixed with chart and grid rendering noise. Not all reviewed by hand.</td></tr>
-<tr><td>Snippet refers to code outside the snippet</td><td class="n">103<span class="bar" style="--w:23.1%"></span></td><td class="n">11%</td><td>The "Show code" uses names defined elsewhere in the story file, so a copy doesn't run as written.</td></tr>
+<tr><td>Snippet uses code outside itself</td><td class="n">103<span class="bar" style="--w:23.1%"></span></td><td class="n">11%</td><td>The "Show code" uses names defined elsewhere in the story file, so a copy doesn't run as written.</td></tr>
 <tr><td>Not in the package</td><td class="n">7<span class="bar" style="--w:1.6%"></span></td><td class="n">1%</td><td>Shown in Storybook, but not exported by 2.274.0.</td></tr>
 <tr><td>Empty in both</td><td class="n">3<span class="bar" style="--w:0.7%"></span></td><td class="n">&lt;1%</td><td>Nothing rendered in the live story or the rebuild.</td></tr>
 <tr><td>Couldn't load from the live site</td><td class="n">202<span class="bar" style="--w:45.3%"></span></td><td class="n">22%</td><td>My snapshot of the live site didn't capture these stories, so there was nothing to compare.</td></tr>
