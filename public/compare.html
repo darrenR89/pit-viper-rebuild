@@ -183,6 +183,7 @@ pre.code mark{background:#fde68a;color:#111;border-radius:2px;outline:1px solid 
     list.querySelectorAll('button[data-id]').forEach((b) => b.setAttribute('aria-current', b.dataset.id === id));
     list.querySelector(`button[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'nearest' });
     const notes = [];
+    if (r.sc) notes.push('This snippet self-closes custom elements (<code>&lt;pv-button /&gt;</code>). HTML has no self-closing custom elements, so a browser reads each one as an opening tag and nests everything after it inside it. Live Storybook passes the snippet through Vue\u2019s template compiler, which accepts <code>/&gt;</code>. Written as <code>&lt;pv-button …&gt;&lt;/pv-button&gt;</code> it would work anywhere.');
     if (r.x) notes.push(`Undefined in "Show code": ${r.x.map((n) => `<code>${esc(n)}</code>`).join(', ')}`);
     for (const s of r.s || []) notes.push(`<code>${esc(s)}</code>`);
     const liveUrl = `${LIVE}iframe.html?viewMode=story&id=${encodeURIComponent(r.id)}`;
