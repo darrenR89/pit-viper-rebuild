@@ -83,7 +83,8 @@ a.card b{color:var(--accent)}
 a.card span{font-size:15px;color:var(--mute)}
 .why,.breakdown{padding:64px 0 0;border-top:1px solid var(--rule)}
 .why h2,.breakdown h2{margin-top:0}
-.close{font-size:19px;line-height:1.55;max-width:64ch;margin:40px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
+.close{font-size:19px;line-height:1.55;max-width:66ch;margin:40px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
+.close p:last-child{margin-bottom:0}
 .breakdown{margin-top:72px;padding:64px 0 72px;border-top:0;background:var(--color-background-accent,#F9F8F6);box-shadow:0 0 0 100vmax var(--color-background-accent,#F9F8F6);clip-path:inset(0 -100vmax)}
 .cards>[data-pv-card]>*{height:100%;box-sizing:border-box}
 .breakdown .pv-tag,.breakdown [data-pv-tag]{margin-bottom:12px}
@@ -291,7 +292,10 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <div class="pvc" data-pv-card><h4>I build tools that keep standards in place</h4><p>For this audit I built the rebuild and the <a href="./compare.html">side-by-side viewer</a> (<a href="https://github.com/darrenR89/pit-viper-rebuild">code on GitHub</a>). In the role I'd keep going: checks that run on every change, like the closing-tag lint rule and a token check, so the standards hold without someone having to catch them in review.</p></div>
 <div class="pvc" data-pv-card><h4>I fix things at the right level</h4><p>A lint rule instead of 13 hand edits. Tokens instead of a hex per component. The team's own PVX rules applied to core, instead of new rules.</p></div>
 </div>
-<p class="close">Everything here came from the public package and Storybook over two days, so it's a first look and a sample of how I work. The other half of the role, turning a recurring product pattern into a component and refining a critical workflow, needs access to the product. That's the part I'd most like to talk about.</p>
+<div class="close">
+<p>I think of a design system as a product, and its users are the engineers building on it. So I tested Pit Viper the way they would: installed it from npm, pasted the examples into a plain page, and went looking for the color I'd need. Each issue I found is small on its own. Together they're the moments where a team stops trusting the docs and starts working around the system.</p>
+<p>That's the job as I read it. Keep Vue and the Web Components working from one source, write docs a team can copy from without guessing, and turn the rules the team already has into checks that run on every change, so product engineers get stronger defaults and ship faster. The part I couldn't reach from outside is spotting the pattern product teams keep rebuilding and turning it into a component. That needs time inside the product, and it's where I'd want to start.</p>
+</div>
 </section>
 
 <section class="breakdown" id="breakdown">
