@@ -118,7 +118,14 @@ a.card span{font-size:15px;color:var(--mute)}
 @media(max-width:700px){.win{width:360px;font-size:12.5px}.w1{top:150px;left:-160px}.w2{top:420px;right:-200px}}
 @media(max-width:600px){.bd th:nth-child(3),.bd td:nth-child(3){display:none}.bd th,.bd td{padding:10px}.bd-c td.n:nth-child(2){min-width:72px}}
 .dist{margin:20px 0 28px}
-.hero-dist{flex-basis:100%;width:100%;max-width:720px;margin:4px auto 0}
+.hero-dist{flex-basis:100%;width:100%;max-width:760px;margin:4px auto 0}
+.hero-dist .dist{margin:0 0 16px}
+.stats .nums b .sw-dot{width:14px;height:14px;border-radius:4px;margin-right:10px;vertical-align:.15em}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:14px;color:rgba(255,255,255,.75)}
+.legend li{white-space:nowrap}
+.legend b{color:#fff;font-weight:600;display:inline;font-size:14px;letter-spacing:0}
+.legend .sw-dot{margin-right:7px}
+@media(max-width:600px){.legend{justify-content:flex-start;gap:6px 16px;font-size:13px}}
 .sw-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:10px;vertical-align:0}
 .pvc{display:block}
 .pvc h4{font-size:16px;margin:0 0 8px}
@@ -157,7 +164,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <p class="eyebrow">Design system audit · Senior Design Engineer role</p>
 <h1>Pit Viper, from the outside in</h1>
 <p class="lede">A first look at how Pit Viper's components, tokens and docs fit together, built and tested from the public package the way a product team would use it.</p>
-<div class="stats"><div class="nums"><div><b>900</b>stories rebuilt</div><div><b>446</b>render identically</div><div><b>3</b>documentation fixes</div></div><p class="cta"><a href="#breakdown">See full breakdown →</a></p><div id="pv-dist" class="dist hero-dist" data-values="446,27,112,103,7,3,202" role="img" aria-label="900 stories: 446 identical, 27 style differences, 112 different markup, 103 snippet refers outside, 7 not in the package, 3 empty in both, 202 not loaded"></div></div>
+<div class="stats"><div class="nums"><div><b>900</b>stories rebuilt</div><div><b><i class="sw-dot pv-data-surface-visualization-1"></i>446</b>render identically</div><div><b>3</b>documentation fixes</div></div><p class="cta"><a href="#breakdown">See full breakdown →</a></p><div class="hero-dist"><div id="pv-dist" class="dist hero-dist" data-values="446,27,112,103,7,3,202" role="img" aria-label="900 stories: 446 identical, 27 style differences, 112 different markup, 103 snippet refers outside, 7 not in the package, 3 empty in both, 202 not loaded"></div><ul class="legend" aria-label="The other 454 stories"><li><i class="sw-dot pv-data-surface-visualization-2"></i><b>27</b> small style differences</li><li><i class="sw-dot pv-data-surface-visualization-3"></i><b>112</b> different markup</li><li><i class="sw-dot pv-data-surface-visualization-4"></i><b>103</b> snippet refers outside itself</li><li><i class="sw-dot pv-data-surface-visualization-5"></i><b>7</b> not in the package</li><li><i class="sw-dot pv-data-surface-visualization-6"></i><b>3</b> empty in both</li><li><i class="sw-dot pv-data-surface-visualization-7"></i><b>202</b> couldn't load from the live site</li></ul></div></div>
 </div>
 </div></header>
 <main>
