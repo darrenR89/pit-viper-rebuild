@@ -69,6 +69,9 @@ li{margin-bottom:6px}
 .sec:first-of-type{margin-top:56px}
 .sec-side{position:sticky;top:24px;align-self:start}
 .sec-side h2{margin:8px 0 16px}
+.sec-head{--flex-gap:14px;--flex-align:flex-start;margin:0 0 16px}
+.sec-head .num{flex:none;margin-top:2px}
+.sec-side .sec-head h2{margin:0}
 .num{display:inline-flex;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;background:var(--color-background-brand,#073A46);color:#fff;font-weight:700;font-size:15px}
 .sec-body>h3:first-child{margin-top:0}
 .ship{background:var(--color-background-highlight,#E4F8F6);border-left:4px solid var(--teal);border-radius:8px;padding:18px 22px;margin:24px 0 8px}
@@ -207,7 +210,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 </div>
 
 <section class="sec" data-pv-split id="wc">
-<div class="sec-side"><span class="num">1</span><h2>Web Component docs that work in plain HTML</h2>
+<div class="sec-side"><div class="pv-flex sec-head"><span class="num">1</span><h2>Web Component docs that work in plain HTML</h2></div>
 <p class="role">"Ensure components work naturally within Vue applications while remaining useful as native Web Components in HTML and other server-rendered product surfaces."</p>
 </div>
 <div class="sec-body">
@@ -233,7 +236,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 </section>
 
 <section class="sec" data-pv-split id="standards">
-<div class="sec-side"><span class="num">2</span><h2>Documentation standards for Storybook</h2>
+<div class="sec-side"><div class="pv-flex sec-head"><span class="num">2</span><h2>Documentation standards for Storybook</h2></div>
 <p class="role">"Improve the documentation…" · "Product engineers can ship high-quality experiences more quickly because our design system gives them stronger defaults."</p>
 </div>
 <div class="sec-body">
@@ -273,7 +276,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 </section>
 
 <section class="sec" data-pv-split id="release">
-<div class="sec-side"><span class="num">3</span><h2>Catch it before release, with the PVX rules</h2>
+<div class="sec-side"><div class="pv-flex sec-head"><span class="num">3</span><h2>Catch it before release, with the PVX rules</h2></div>
 <p class="role">"Accessibility, visual consistency, and interaction issues are caught and resolved before release."</p>
 </div>
 <div class="sec-body">
