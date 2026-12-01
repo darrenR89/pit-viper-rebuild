@@ -19,15 +19,24 @@ Of the 698 stories I could capture from the live site, **434 match exactly**: 36
 
 Results by title are in [report-all.md](report-all.md). `npm run compare-all` writes the per-story detail to `out/report-all.json`.
 
-**The components themselves are solid.** Web Components match almost everywhere: 165 of 184 captured. Most problems are in the stories' "Show code", not in the package.
+**The components themselves are solid.** Web Components match almost everywhere: 165 of 184 captured. The problems are mostly in setup and in the reference snippets, not in the components.
 
-## What a consumer copying "Show code" runs into
+## Building from npm: what a consumer runs into
 
-1. **103 snippets use names they never define.** 48 different names are used and never defined. The most common are `defaultOptions` (23 stories), `createMockClientConfig` (18), `createMockServerConfig` (17), `FIXED_DATE` (15) and `renderTurquoiseSite` (8). They live in the story file, outside the snippet, so pasting the snippet throws a `ReferenceError`.
-2. **Two story helpers aren't published.** Web Component stories are written as `WebComponentStory(`<pv-...>`)` and many Vue stories as `VueComponentStory({...})`. Neither is exported from the package, so every one of those snippets needs a helper the consumer has to guess at. `src/rebuild-helpers.js` has the plainest guess.
-3. **13 Web Component snippets use self-closing custom tags** such as `<pv-checkbox ... />`. HTML has no self-closing custom elements, so pasted into a page the browser nests everything after the tag inside it. They render correctly in Storybook only because they pass through Vue's template compiler. Affected stories include pv-action-bar and pv-checkbox.
-4. **Web Components render unstyled unless the CSS is a `<link>` tag.** The bundle copies global styles into each shadow root only if it finds a `<link>` whose `href` contains `pit-viper-v3`. Importing the CSS through a bundler (`import '.../pit-viper-v3.css'`), which is what most Vite apps do, leaves every Web Component unstyled. The only sign is a console warning, "No global styles found for Pit Viper components". This isn't documented.
-5. **Three components shown in Storybook aren't in the package**: `AskTqChat`, `PvTableOverlayMenuItemRenderer` and `PvSelect` (used in a PvWidget story).
+Teams build from the package, and Storybook is their reference. The rebuild worked the same way: every component came from npm. These findings affect anyone building that way.
+
+1. **Web Components render unstyled unless the CSS is a `<link>` tag.** The bundle copies global styles into each shadow root only if it finds a `<link>` whose `href` contains `pit-viper-v3`. Importing the CSS through a bundler (`import '.../pit-viper-v3.css'`), which is what most Vite apps do, leaves every Web Component unstyled. The only sign is a console warning, "No global styles found for Pit Viper components". This isn't documented.
+2. **Three components shown in Storybook aren't in the package**: `AskTqChat`, `PvTableOverlayMenuItemRenderer` and `PvSelect` (used in a PvWidget story).
+
+The setup issues in the pilot below (the import typo, CSS and sprite missing from `exports`, the out-of-date Web Component path) also apply.
+
+## Smaller: the reference snippets
+
+Many design systems accept that story code isn't ready to paste; Polaris and Codex point people elsewhere for code they can use. So these are ways the reference could be sharper, not defects.
+
+3. **103 snippets use names they never define.** 48 different names are used and never defined. The most common are `defaultOptions` (23 stories), `createMockClientConfig` (18), `createMockServerConfig` (17), `FIXED_DATE` (15) and `renderTurquoiseSite` (8). They live in the story file, outside the snippet, so pasting the snippet throws a `ReferenceError`.
+4. **Two story helpers aren't published.** Web Component stories are written as `WebComponentStory(`<pv-...>`)` and many Vue stories as `VueComponentStory({...})`. Neither is exported from the package, so every one of those snippets needs a helper the consumer has to guess at. `src/rebuild-helpers.js` has the plainest guess.
+5. **13 Web Component snippets use self-closing custom tags** such as `<pv-checkbox ... />`. HTML has no self-closing custom elements, so pasted into a page the browser nests everything after the tag inside it. They render correctly in Storybook only because they pass through Vue's template compiler. Affected stories include pv-action-bar and pv-checkbox.
 6. **One snippet has invalid inline CSS.** The multi-select button footer story uses `padding: 8px 12px; 1px solid #e5e7eb`. The second declaration has no property, so the browser drops it.
 7. **Some snippets don't produce the story you see.** PvRange's Default story shows the slider at 50, but its snippet starts at 0. PvExpandableContent's stories render empty text from their args. PvTextArea and PvInput show an "Upper Label" that their snippets don't include. PvTooltip's story shows a trigger button that the snippet doesn't create.
 
@@ -40,12 +49,12 @@ Other design systems have hit the same problem with "Show code". GitLab has an o
 
 Sources are in the project research notes, `how-orgs-use-storybook.md`.
 
-A cheap check would cover findings 1 to 3: render every story from its own "Show code" in CI, as this repo does, and fail when a snippet throws. No source I found describes this exact check; it's my suggestion.
+A cheap check would cover findings 3 to 5: render every story from its own "Show code" in CI, as this repo does, and fail when a snippet throws. No source I found describes this exact check; it's my suggestion.
 
 ## Caveats
 
 - The Inter web font and the company-logo and image hosts are blocked in the environment where the rebuild ran. Heights within 8px are ignored, and logo `<img>` tags are removed before comparing.
-- "Different markup" covers both real differences (items 7) and smaller ones: AG Grid and AG Charts rendering differences, animation frames captured at different moments, and text cut off by the 6,000-character snapshot limit. I haven't sorted all 124 by hand.
+- "Different markup" covers both real differences (item 7) and smaller ones: AG Grid and AG Charts rendering differences, animation frames captured at different moments, and text cut off by the 6,000-character snapshot limit. I haven't sorted all 124 by hand.
 - 202 live stories couldn't be captured because the Netlify site started refusing repeated loads. Retry with `reference/live-snapshot-all.json` entries marked `fail`.
 
 ## Pilot: 10 hand-built stories
