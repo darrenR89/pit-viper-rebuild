@@ -201,8 +201,8 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <li><a href="#wc">Web Component docs that work in plain HTML</a></li>
 <li><a href="#standards">Documentation standards for Storybook</a></li>
 <li><a href="#release">Catch it before release, with the PVX rules</a></li>
+<li><a href="#appendix">Appendix: full breakdown, links and method</a></li>
 </ol>
-<p class="small"><a href="#breakdown">Full breakdown of the 900 stories</a></p>
 </aside>
 </div>
 
@@ -237,7 +237,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <p class="role">"Improve the documentation…" · "Product engineers can ship high-quality experiences more quickly because our design system gives them stronger defaults."</p>
 </div>
 <div class="sec-body">
-<h3>A. A Colors page</h3>
+<h3>2.1 A Colors page</h3>
 <p>Pit Viper already has 18 color tokens, but Storybook has no page that shows them, so the only way to find them is to read the CSS.</p>
 <p class="lbl">Text</p>
 <div class="sw"><div><i style="background:#121313"></i>text-body</div><div><i style="background:#073A46"></i>text-brand</div><div><i style="background:#6E6962"></i>text-tertiary</div><div><i style="background:#928C84"></i>text-quaternary</div><div><i style="background:#36C5BA"></i>text-teal</div><div><i style="background:#FF7A4E"></i>text-orange</div><div><i style="background:#C97AEB"></i>text-purple</div><div><i style="background:#F2AD0D"></i>text-gold</div><div><i style="background:#7C8AF4"></i>text-periwinkle</div><div><i style="background:#95C54C"></i>text-green</div></div>
@@ -263,7 +263,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 --color-background-negative: …;
 <span class="c">/* + warning and positive */</span></code></pre>
 </div>
-<h3>B. Component pages that show what you need to build</h3>
+<h3>2.2 Component pages that show what you need to build</h3>
 <ul>
 <li><b>Implementation notes.</b> A short block for what the snippet can't show. PvRange's story sits in a 360px wrapper the snippet leaves out, so nothing says the slider fills its container (<a href="./compare.html#display-pvrange--default">example</a>). 17 PvDataTable stories hide <code>createMockServerConfig()</code>, which is where the table gets its data. Without it, a team can't see what their server needs to send back (the response format).</li>
 <li><b>Show how sizes map.</b> Vue components share one size scale (xs to 2x), and PvButton uses md, lg and xl from it. Those render as the CSS sizes small, default and large. That looks deliberate, but nothing on the page connects the two sets of names or says what you get if you leave <code>size</code> unset (lg, 24px).</li>
@@ -313,8 +313,8 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 </main>
 <section class="appendix" id="appendix">
 <div class="app-in">
-<span data-pv-tag="Appendix"></span>
-<h2 id="breakdown">A. Full breakdown: the 900 stories</h2>
+<span data-pv-tag="4 · Appendix"></span>
+<h2 id="breakdown">4.1 Full breakdown: the 900 stories</h2>
 <p>Every story in the public Storybook, rebuilt from the npm package and compared with the live version. Open any of them in the <a href="./compare.html">side-by-side viewer</a>.</p>
 <div data-pv-widget class="bd-widget"><div class="scroll"><table class="bd bd-a bd-c">
 <thead><tr><th>Outcome</th><th class="n">Stories</th><th class="n">Share</th><th>What it means</th></tr></thead>
@@ -330,7 +330,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 </tbody>
 </table></div></div>
 
-<h2 class="app-b">B. Links and method</h2>
+<h2 class="app-b">4.2 Links and method</h2>
 <div class="cards c4">
 <div class="pvc link" data-pv-card data-href="./storybook.html"><b>Rebuilt Storybook</b><span>Every story rendered from the npm package.</span></div>
 <div class="pvc link" data-pv-card data-href="./compare.html"><b>Side-by-side viewer</b><span>Each story next to the live one, with its snippet and a highlighted diff.</span></div>
