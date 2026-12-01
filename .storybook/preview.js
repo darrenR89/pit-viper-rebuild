@@ -1,7 +1,8 @@
 // The README says: load pit-viper-v3.css in <head> and inline sprite-v2.svg in <body>.
-// Neither file is in the package "exports" map, so `@turquoisehealth/pit-viper/_site/...`
-// fails to resolve. A relative node_modules path is the only way in.
-import '../node_modules/@turquoisehealth/pit-viper/_site/assets/css/pit-viper-v3.css';
+// The CSS is loaded with a <link> in preview-head.html, not imported here. That matters:
+// the Web Components copy global styles into their shadow roots by looking for
+// <link href*="pit-viper-v3">. A bundler import (which is what `import '...css'` gives you)
+// produces no such link, and every Web Component renders unstyled with only a console warning.
 
 import { setup } from '@storybook/vue3-vite';
 

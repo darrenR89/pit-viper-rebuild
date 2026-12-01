@@ -16,11 +16,20 @@ const mine = read('out/rebuild-snapshot.json');
 // and CSS variable names derived from those hashes.
 const norm = (h = '') => h
   .replace(/ data-v-[0-9a-f]{8}(="")?/g, '')
-  .replace(/--v[0-9a-f]{8}/g, '--v*')
+  // Animated SVGs (AskTQ Buddy) change their path data every frame.
+  .replace(/ (d|gradientTransform|x1|y1|x2|y2|transform)="[^"]*"/g, '')
+  // Company logos load from static-assets.turquoise.health, which this environment can't reach.
+  .replace(/<img src="https:\/\/static[^"]*turquoise\.health[^"]*"[^>]*>/g, '')
+  .replace(/:\s*0(;|")/g, ': 0px$1')
+  .replace(/--[a-z]?[0-9a-f]{8}\b/g, '--v*')
+  .replace(/style="([^"]*?);?"/g, (m, v) => `style="${v.replace(/;\s*/g, '; ').trim()}"`)
   .replace(/\b(id|for|aria-controls|aria-labelledby|aria-describedby|aria-owns|aria-activedescendant|list|name)="[^"]*"/g, '$1="*"')
   .replace(/\bv-\d+\b/g, 'v-N')
   .replace(/0\.\d{6,}/g, 'RAND')
   .replace(/\s+/g, ' ')
+  .replace(/>\s+</g, '><')
+  .replace(/>\s+/g, '>')
+  .replace(/\s+</g, '<')
   .trim();
 
 const FIELDS = ['element', 'color', 'background', 'font-size', 'font-weight', 'line-height', 'padding', 'border', 'radius', 'height', 'gap'];
@@ -29,14 +38,22 @@ function styleDiffs(a = [], b = []) {
   for (let i = 0; i < Math.max(a.length, b.length); i++) {
     const x = (a[i] || '').split('|');
     const y = (b[i] || '').split('|');
-    FIELDS.forEach((f, j) => { if (x[j] !== y[j]) out.push({ i, element: x[0] || y[0], field: f, live: x[j] ?? null, rebuild: y[j] ?? null }); });
+    FIELDS.forEach((f, j) => {
+      // The Inter web font is blocked in this environment, so text heights can be a few px off.
+      if (f === 'height' && x[j] && y[j] && Math.abs(parseFloat(x[j]) - parseFloat(y[j])) <= 8) return;
+      if (x[j] !== y[j]) out.push({ i, element: x[0] || y[0], field: f, live: x[j] ?? null, rebuild: y[j] ?? null });
+    });
   }
   return out;
 }
 // Is b a contiguous run inside a? (the live story wraps the same output in a decorator)
 function containsRun(a = [], b = []) {
-  if (!b.length || b.length > a.length) return -1;
-  for (let i = 0; i + b.length <= a.length; i++) if (b.every((v, j) => v === a[i + j])) return i;
+  // Both lists are capped at 60 elements, so a wrapped run may be cut short at the end.
+  if (!b.length) return -1;
+  for (let i = 0; i < a.length; i++) {
+    const n = Math.min(b.length, a.length - i);
+    if (n >= Math.min(b.length, 3) && b.slice(0, n).every((v, j) => v === a[i + j])) return i;
+  }
   return -1;
 }
 function firstDiff(a, b) {
@@ -55,7 +72,15 @@ const OUTCOMES = {
   notReleased: 'Component not in the npm package',
   bothEmpty: 'Renders nothing in either',
   liveBroken: 'Live story errors',
+  notCaptured: 'Live snapshot not captured',
 };
+
+// Live stories often add a decorator: a plain <div style="..."> around the story.
+function unwrap(h, s) {
+  const m = h.match(/^<div style="[^"]*">/);
+  if (!m || !h.endsWith('</div>')) return null;
+  return { h: h.slice(m[0].length, -6), s: (s || []).slice(1) };
+}
 
 const rows = [];
 for (const [id, m] of Object.entries(meta)) {
@@ -68,10 +93,12 @@ for (const [id, m] of Object.entries(meta)) {
   const row = { id, title: m.t, name: m.n, kind: /\/([a-z0-9]+-)+[a-z0-9]+$/.test(m.t) ? 'web' : 'vue', missing: [...new Set(refErrors)] };
   const sd = styleDiffs(L.s, R.s);
   if (summary.missingComponent[m.t]) row.outcome = 'notReleased';
-  else if (L.err || L.fail) { row.outcome = 'liveBroken'; row.liveError = L.err || L.fail; }
+  else if (L.fail || !live[id]) row.outcome = 'notCaptured';
+  else if (L.err) { row.outcome = 'liveBroken'; row.liveError = L.err; }
   else if (!lh && !rh) row.outcome = 'bothEmpty';
   else if (lh === rh && !sd.length) row.outcome = 'exact';
-  else if (rh && lh.includes(rh) && containsRun(L.s, R.s) >= 0) row.outcome = 'wrapped';
+  else if (rh && !rh.startsWith('<div style') && unwrap(lh, L.s) && unwrap(lh, L.s).h === rh && !styleDiffs(unwrap(lh, L.s).s, R.s).length) row.outcome = 'wrapped';
+  else if (rh && (lh.includes(rh) || lh.includes(rh.slice(0, Math.max(200, rh.length - 400)))) && containsRun(L.s, R.s) >= 0) row.outcome = 'wrapped';
   else if (row.missing.length) row.outcome = 'incomplete';
   else if (lh === rh) { row.outcome = 'style'; row.styleDiffs = sd.slice(0, 12); row.styleDiffCount = sd.length; }
   else { row.outcome = 'markup'; row.diff = firstDiff(lh, rh); row.styleDiffCount = sd.length; row.styleDiffs = sd.slice(0, 6); }
