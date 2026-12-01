@@ -54,7 +54,6 @@ li{margin-bottom:6px}
 .bd th.n{text-align:right}
 .bd tr.total td{font-weight:600;border-bottom:none}
 .scroll{overflow-x:auto}
-@media(max-width:600px){.bd th:nth-child(3),.bd td:nth-child(3){display:none}}
 .stats{align-items:flex-end}
 .stats .cta{margin:0 0 0 auto}
 .cta{margin:0}
@@ -84,18 +83,10 @@ a.card b{color:var(--accent)}
 a.card span{font-size:15px;color:var(--mute)}
 .why,.breakdown{padding:64px 0 0;border-top:1px solid var(--rule)}
 .why h2,.breakdown h2{margin-top:0}
-.tabs{display:inline-flex;gap:4px;background:var(--code);border:1px solid var(--rule);border-radius:8px;padding:4px;margin:8px 0 16px}
-.tabs button{font:inherit;font-size:14px;font-weight:500;border:0;background:transparent;color:var(--mute);padding:7px 14px;border-radius:6px;cursor:pointer}
-.tabs button[aria-selected=true]{background:#fff;color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.tabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .bd{border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff}
 .bd th,.bd td{padding:12px 16px}
 .bd .bar{display:none}
 .bd-a thead th{background:var(--color-background-brand,#073A46);color:#fff;border:0}
-.bd-b thead th{background:var(--color-background-highlight,#E4F8F6);color:var(--accent);border-bottom:2px solid var(--teal)}
-.bd-b tbody tr:nth-child(even) td{background:var(--code)}
-.bd-b td{border-bottom:0}
-.bd-c thead th{background:transparent;color:var(--accent);font-size:12px;letter-spacing:.07em;text-transform:uppercase;border-bottom:2px solid var(--color-background-brand,#073A46)}
 .bd-c td.n:nth-child(2){position:relative;min-width:150px;text-align:left}
 .bd-c .bar{display:block;height:6px;border-radius:3px;background:var(--teal);width:var(--w);margin-top:6px;max-width:100%}
 .bd-c tr.total td.n:nth-child(2),.bd-c th.n:nth-child(2){text-align:left}
@@ -125,6 +116,7 @@ a.card span{font-size:15px;color:var(--mute)}
 .w4{bottom:24px;right:2%;transform:rotate(-2deg)}
 @media(max-width:1100px){.w3,.w4{display:none}}
 @media(max-width:700px){.win{opacity:.25}.w1{top:150px;left:-120px}.w2{top:420px;right:-160px}}
+@media(max-width:600px){.bd th:nth-child(3),.bd td:nth-child(3){display:none}.bd th,.bd td{padding:10px}.bd-c td.n:nth-child(2){min-width:72px}}
 footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 @media(max-width:600px){.hero nav{margin-bottom:56px}.hero nav b{width:100%}}
 </style>
@@ -278,12 +270,8 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <section class="breakdown" id="breakdown">
 <h2>Full breakdown: the 900 stories</h2>
 <p>Every story in the public Storybook, rebuilt from the npm package and compared with the live version. Open any of them in the <a href="./compare.html">side-by-side viewer</a>.</p>
-<div class="tabs" role="tablist" aria-label="Table style">
-<button role="tab" aria-selected="true" data-s="bd-a">Brand header</button>
-<button role="tab" aria-selected="false" data-s="bd-b">Striped</button>
-<button role="tab" aria-selected="false" data-s="bd-c">With bars</button>
-</div>
-<div class="scroll"><table class="bd bd-a">
+
+<div class="scroll"><table class="bd bd-a bd-c">
 <thead><tr><th>Outcome</th><th class="n">Stories</th><th class="n">Share</th><th>What it means</th></tr></thead>
 <tbody>
 <tr><td>Identical to the live story</td><td class="n">446<span class="bar" style="--w:100.0%"></span></td><td class="n">50%</td><td>Same markup and computed styles, from the npm package and the story's own snippet.</td></tr>
@@ -297,12 +285,6 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 </tbody>
 </table></div>
 </section>
-<script>
-(function(){var t=document.querySelector('.bd'),bs=document.querySelectorAll('.tabs button');
-function pick(b){bs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});t.className='bd '+b.dataset.s;try{localStorage.setItem('bd-style',b.dataset.s)}catch(e){}}
-bs.forEach(function(b){b.addEventListener('click',function(){pick(b)})});
-try{var v=localStorage.getItem('bd-style');bs.forEach(function(b){if(b.dataset.s===v)pick(b)})}catch(e){}})();
-</script>
 
 <footer>
 <a href="./storybook.html">The rebuilt Storybook</a> renders every story from the npm package. <a href="./compare.html">Side by side</a> shows each one next to the live story, with its snippet and a highlighted diff. <a href="./coinbase.html">What Pit Viper's Storybook could borrow from Coinbase's</a> is a companion note. Code and data: <a href="https://github.com/darrenR89/pit-viper-rebuild">github.com/darrenR89/pit-viper-rebuild</a>.<br>Only public sources were used. The Inter font and logo images were blocked where I ran it, so small height differences are ignored.
