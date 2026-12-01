@@ -1,0 +1,1 @@
+{"src":"{\n  args: {\n    date: FIXED_DATE,\n    variants: \"time\",\n    size: \"xs\"\n  }\n}","diff":[[" ","<span class=\"pv-text-subdued pv-text-body-xxs\" data-testid=\"pv-date-time\">"],["-","  3:30 AM"],["+","  10:30 AM"],[" ","</span>"]],"same":false,"truncated":false}

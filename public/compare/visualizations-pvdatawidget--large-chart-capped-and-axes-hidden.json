@@ -1,0 +1,1 @@
+{"src":"{\n  args: {\n    chartData: largeWidgetData,\n    colDefs: largeWidgetColumns,\n    dataLimit: 12,\n    chartTypes: [\"column\", \"line\", \"table\"],\n    minHeight: 320,\n    hideAxes: true,\n    title: \"First 12 Months, Axes Hidden\"\n  },\n  render: Default.render\n} satisfies StoryObj<typeof meta>","diff":null,"same":false,"truncated":true}

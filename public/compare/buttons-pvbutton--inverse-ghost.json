@@ -1,0 +1,1 @@
+{"src":"{\n  args: {\n    label: \"Inverse Ghost\",\n    variant: \"ghost\",\n    inverse: true\n  },\n  parameters: {\n    backgrounds: {\n      default: \"dark\"\n    }\n  }\n}","diff":null,"same":true,"truncated":false}

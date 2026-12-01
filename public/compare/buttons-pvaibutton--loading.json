@@ -1,0 +1,1 @@
+{"src":"VueComponentStory({\n  components: {\n    PvAiButton\n  },\n  args: {\n    loading: true\n  },\n  template: `\n    <PvAiButton v-bind=\"args\" />\n  `\n})","diff":null,"same":true,"truncated":false}

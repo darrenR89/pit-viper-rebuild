@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`<pv-range data-json-props=\"rangeValue\" mode=\"dual\" range-value='{\"min\":100,\"max\":48000}' min=\"0\" max=\"240000\" scale=\"log\" data-type=\"currency\" value-decimals=\"0\" input-icon=\"currency-dollar\" label=\"Negotiated rate\" show-bound-labels></pv-range>`)","diff":null,"same":true,"truncated":false}

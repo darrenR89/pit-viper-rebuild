@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <div style=\"width: min(640px, 100%); padding: 16px\">\n    <pv-tool\n      tool-name=\"database_query\"\n      state=\"input-available\"\n      input='{\"query\":\"commercial rates\",\"limit\":10}'\n      data-json-props=\"input\"\n    ></pv-tool>\n  </div>\n`)","diff":null,"same":true,"truncated":false}

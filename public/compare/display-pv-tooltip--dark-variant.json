@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <pv-tooltip variant=\"dark\" tooltip-position=\"top-center\">\n    <div slot=\"label\">\n      Hover me\n    </div>\n    <div slot=\"tooltip-content\">\n      Dark tooltip content\n    </div>\n  </pv-tooltip>\n`)","diff":null,"same":true,"truncated":false}

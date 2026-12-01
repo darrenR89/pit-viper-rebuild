@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <div style=\"width: min(640px, 100%); padding: 16px\">\n    <pv-confirmation\n      state=\"output-available\"\n      approval='{\"id\":\"delete-file\",\"approved\":true}'\n      data-json-props=\"approval\"\n    ></pv-confirmation>\n  </div>\n`)","diff":null,"same":true,"truncated":false}

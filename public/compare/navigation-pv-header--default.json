@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <pv-header title=\"Title\" showAskTqButton>\n    <div slot=\"right\" class=\"pv-flex\">\n      <pv-button label=\"Button\"></pv-button>\n      <pv-button label=\"Button\"></pv-button>\n    </div>\n  </pv-header>\n  `)","diff":null,"same":true,"truncated":false}

@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <pv-counter-badge value=\"150\" max-value=\"99\" size=\"md\"></pv-counter-badge>\n`)","diff":null,"same":true,"truncated":false}

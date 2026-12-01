@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n    <pv-banner\n      icon=\"info\"\n      variant=\"Secondary\"\n      label=\"Secondary Banner\"\n      description=\"A banner using the secondary variant style.\"\n    ></pv-banner>\n  `)","diff":null,"same":true,"truncated":false}

@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <pv-ghost-input variant=\"text-md\" placeholder=\"Hover me\" tooltip-text=\"Click to rename\"></pv-ghost-input>\n`)","diff":null,"same":true,"truncated":false}

@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n    <pv-empty-error-state\n      icon=\"inbox\"\n      header=\"Your inbox is empty\"\n      description=\"New messages will appear here when they arrive.\"\n    ></pv-empty-error-state>\n  `)","diff":null,"same":true,"truncated":false}

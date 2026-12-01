@@ -1,0 +1,1 @@
+{"src":"VueComponentStory({\n  components: {\n    PvAvatar\n  },\n  args: {\n    initials: 'XL',\n    size: '2x',\n    variant: '6'\n  },\n  template: `\n    <PvAvatar v-bind=\"args\" />\n  `\n})","diff":null,"same":true,"truncated":false}

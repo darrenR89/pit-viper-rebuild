@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <pv-header\n    title=\"Title\"\n    showAskTqButton\n    askTqButtonBuddy\n    askTqButtonBuddyAnimated\n    askTqButtonBuddyEmote=\"working\"\n    askTqButtonBuddyVariant=\"outline\"\n  ></pv-header>\n  `)","diff":null,"same":true,"truncated":false}

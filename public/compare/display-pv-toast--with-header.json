@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`<pv-toast label=\"Your session will expire in 5 minutes. Save your work to avoid losing changes.\" variant=\"warning\">\n  <p slot=\"header\" class=\"pv-text-title-sm pv-stack-4\">Session expiring</p>\n</pv-toast>`)","diff":null,"same":true,"truncated":false}

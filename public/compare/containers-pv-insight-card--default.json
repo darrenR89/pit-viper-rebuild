@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <pv-insight-card \n    upper-label=\"Upper Label\"\n    title=\"Title\"\n    description=\"Description\"\n    insight=\"Insight\"\n    style=\"width: 300px\"\n  ></pv-insight-card>\n`)","diff":null,"same":true,"truncated":false}

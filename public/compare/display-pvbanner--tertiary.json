@@ -1,0 +1,1 @@
+{"src":"VueComponentStory({\n  args: {\n    icon: \"info\",\n    label: \"Tertiary Banner\",\n    description: \"A banner using the tertiary variant style.\",\n    variant: \"Tertiary\"\n  },\n  components: {\n    PvBanner\n  },\n  template: `\n    <PvBanner v-bind=\"args\" />\n  `\n})","diff":null,"same":true,"truncated":false}

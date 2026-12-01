@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <pv-accordion header=\"Items\" chevron-position=\"left\" counter=\"5\" style=\"width: 300px\">\n    <div class=\"pv-bordered pv-inset-square-8 pv-text-body-xs\">\n      <p>The counter badge shows the number of items in this section.</p>\n    </div>\n  </pv-accordion>\n`)","diff":null,"same":true,"truncated":false}

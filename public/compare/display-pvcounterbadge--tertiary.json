@@ -1,0 +1,1 @@
+{"src":"VueComponentStory({\n  template: `\n    <PvCounterBadge v-bind=\"args\" />\n  `,\n  components: {\n    PvCounterBadge\n  },\n  args: {\n    value: 12,\n    variant: \"tertiary\",\n    size: \"md\"\n  }\n})","diff":null,"same":true,"truncated":false}

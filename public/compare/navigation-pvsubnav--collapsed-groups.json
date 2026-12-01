@@ -1,0 +1,1 @@
+{"src":"{\n  args: {\n    navItems: navItems.map(item => item.children ? {\n      ...item,\n      defaultOpen: false\n    } : item)\n  }\n}","diff":null,"same":false,"truncated":false}

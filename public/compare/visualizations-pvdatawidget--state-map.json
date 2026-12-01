@@ -1,0 +1,1 @@
+{"src":"{\n  args: {\n    chartData: stateWidgetData,\n    colDefs: stateWidgetColumns,\n    chartTypes: [\"map\", \"column\", \"table\"],\n    chartType: \"map\",\n    minHeight: 360,\n    title: \"Allowed Amount by State\"\n  },\n  render: Default.render\n} satisfies StoryObj<typeof meta>","diff":null,"same":false,"truncated":true}

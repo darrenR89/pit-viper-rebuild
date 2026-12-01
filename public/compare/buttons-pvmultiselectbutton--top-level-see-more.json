@@ -1,0 +1,1 @@
+{"src":"{\n  args: {\n    optionsVariant: \"checkbox\",\n    options: defaultOptions.slice(0, 3),\n    totalOptionCount: defaultOptions.length\n  }\n}","diff":null,"same":true,"truncated":false}

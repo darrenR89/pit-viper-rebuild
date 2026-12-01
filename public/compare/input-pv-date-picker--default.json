@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <pv-date-picker\n    show-icon\n    model-value=\"2025-06-12\"\n    min-date=\"2025-06-01\"\n    max-date=\"2025-06-30\"\n    disabled-dates='[\"2025-06-18\"]'\n  ></pv-date-picker>\n`)","diff":null,"same":true,"truncated":false}

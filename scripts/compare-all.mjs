@@ -2,7 +2,7 @@
 // story into one outcome. Writes out/report-all.json and out/report-all.md.
 //
 // Usage: node scripts/snapshot-rebuild.mjs && node scripts/compare-all.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -126,6 +126,53 @@ const viewer = rows.map((r) => ({
   s: r.outcome !== 'style' ? undefined : (r.styleDiffs || []).slice(0, 4).map((d) => `${d.element} ${d.field}: ${d.live} → ${d.rebuild}`),
 }));
 writeFileSync(join(ROOT, 'public/compare-data.json'), JSON.stringify({ outcomes: OUTCOMES, generated: new Date().toISOString().slice(0, 10), rows: viewer }));
+
+// One file per story for the viewer: the "Show code" source and a line diff of the normalised markup.
+const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+function pretty(h) {
+  const out = []; let depth = 0;
+  for (const tok of h.split(/(?=<)|(?<=>)/).map((t) => t.trim()).filter(Boolean)) {
+    if (tok.startsWith('</')) { depth = Math.max(0, depth - 1); out.push('  '.repeat(depth) + tok); continue; }
+    out.push('  '.repeat(depth) + tok);
+    const tag = tok.match(/^<([a-zA-Z][\w-]*)/)?.[1]?.toLowerCase();
+    if (tag && !VOID.has(tag) && !tok.endsWith('/>')) depth++;
+  }
+  return out;
+}
+function lineDiff(a, b) {
+  // Compare without indentation, so a wrapper element doesn't mark every line inside it as changed.
+  const A = a.map((x) => x.trim()), B = b.map((x) => x.trim());
+  const n = a.length, m = b.length;
+  if (n * m > 4e6) return null;
+  const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const ops = []; let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (A[i] === B[j]) { ops.push([' ', b[j]]); i++; j++; }
+    else if (L[i + 1][j] >= L[i][j + 1]) ops.push(['-', a[i++]]);
+    else ops.push(['+', b[j++]]);
+  }
+  while (i < n) ops.push(['-', a[i++]]);
+  while (j < m) ops.push(['+', b[j++]]);
+  // Keep 3 lines of context around changes.
+  const keep = ops.map((o, k) => o[0] !== ' ' || ops.slice(Math.max(0, k - 3), k + 4).some((x) => x[0] !== ' '));
+  const res = []; let skipped = 0;
+  ops.forEach((o, k) => { if (keep[k]) { if (skipped) res.push(['~', skipped]); skipped = 0; res.push(o); } else skipped++; });
+  if (skipped) res.push(['~', skipped]);
+  return res;
+}
+mkdirSync(join(ROOT, 'public/compare'), { recursive: true });
+for (const r of rows) {
+  const L = live[r.id] || {}; const R = mine[r.id] || {};
+  const lh = norm(L.h), rh = norm(R.h);
+  const diff = lh && rh && lh !== rh ? lineDiff(pretty(lh), pretty(rh)) : null;
+  writeFileSync(join(ROOT, `public/compare/${r.id}.json`), JSON.stringify({
+    src: meta[r.id].src || '',
+    diff,
+    same: !!lh && lh === rh,
+    truncated: (L.h || '').length >= 5990 || (R.h || '').length >= 5990,
+  }));
+}
 
 writeFileSync(join(ROOT, 'out/report-all.json'), JSON.stringify({ totals, missingIds, styleFields, rows }, null, 1));
 

@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <pv-avatar-group max-displayed=\"2\"\n    items='[\n      {\"icon\": true},\n      {\"initials\": \"NA\"},\n      {\"icon\": true},\n      {\"initials\": \"BA\"}\n    ]'\n    data-json-props=\"items\"\n  />`)","diff":null,"same":true,"truncated":false}

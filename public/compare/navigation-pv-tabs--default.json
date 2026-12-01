@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <pv-tabs\n    size=\"lg\"\n    data-json-props=\"tabs\"\n    tabs='[{\"label\":\"Contracts\"},{\"label\":\"Files\"},{\"label\":\"Language\"},{\"label\":\"Bookmarks\"}]'>\n  </pv-tabs>\n`)","diff":null,"same":false,"truncated":false}

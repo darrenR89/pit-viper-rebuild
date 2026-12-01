@@ -1,0 +1,1 @@
+{"src":"{\n  args: {\n    optionsVariant: \"checkbox\",\n    options: defaultOptions.map(option => ({\n      ...option,\n      disabled: true\n    })),\n    modelValue: [defaultOptions[0], defaultOptions[2]],\n    disableSearchInput: true,\n    disableClearIcon: true,\n    menuActionsVariant: null,\n    defaultOpen: true\n  }\n}","diff":null,"same":true,"truncated":true}

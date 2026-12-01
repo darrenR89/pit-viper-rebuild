@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <div style=\"width: min(640px, 100%); padding: 16px\">\n    <pv-tool\n      tool-name=\"warehouse_query\"\n      state=\"output-error\"\n      error-text=\"The data warehouse did not respond before the request timed out.\"\n    ></pv-tool>\n  </div>\n`)","diff":null,"same":true,"truncated":false}

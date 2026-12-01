@@ -1,0 +1,1 @@
+{"src":"{\n  args: {\n    tabs: [{\n      label: \"Contracts\",\n      icon: \"file\"\n    }, {\n      label: \"Files\",\n      icon: \"folder\"\n    }, {\n      label: \"Language\",\n      icon: \"globe\"\n    }, {\n      label: \"Bookmarks\",\n      icon: \"bookmark\"\n    }]\n  }\n}","diff":null,"same":false,"truncated":false}

@@ -1,0 +1,1 @@
+{"src":"VueComponentStory({\n  args: {\n    label: \"Banner Without Icon\",\n    description: \"This banner has no icon, showing only text content.\"\n  },\n  components: {\n    PvBanner\n  },\n  template: `\n    <PvBanner v-bind=\"args\" />\n  `\n})","diff":null,"same":true,"truncated":false}

@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--ink:#111;--mute:#5b625f;--rule:#e4e7e5;--panel:#f6f7f6;--accent:#00875a;--sel:#e8f5ee;--warn:#9a3412}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1211;--ink:#e8ebe9;--mute:#9aa39f;--rule:#252b28;--panel:#171c1a;--accent:#3fcf95;--sel:#13281f;--warn:#fdba74}}
+:root{--del:#fef2f2;--delw:#fecaca;--add:#f0fdf4;--addw:#bbf7d0;--bg:#fff;--ink:#111;--mute:#5b625f;--rule:#e4e7e5;--panel:#f6f7f6;--accent:#00875a;--sel:#e8f5ee;--warn:#9a3412}
+@media (prefers-color-scheme:dark){:root{--del:#2a1414;--delw:#5c2323;--add:#112418;--addw:#1d4d2c;--bg:#0f1211;--ink:#e8ebe9;--mute:#9aa39f;--rule:#252b28;--panel:#171c1a;--accent:#3fcf95;--sel:#13281f;--warn:#fdba74}}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Schibsted Grotesk",system-ui,sans-serif;display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
@@ -41,6 +41,23 @@ main h2{font-size:20px;margin:0 0 4px}
 .pane h3 a{font-weight:400;color:var(--accent)}
 iframe{width:100%;height:560px;border:1px solid var(--rule);border-radius:6px;background:#fff}
 .empty{color:var(--mute);padding:40px 0}
+.sec{margin-top:22px}
+.sec h3{font-size:15px;margin:0 0 4px}
+.sec .hint{color:var(--mute);font-size:13px;margin:0 0 8px}
+pre.code{margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;font:12.5px/1.6 "JetBrains Mono",monospace;font-variant-ligatures:none;white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto}
+pre.code mark{background:#fde68a;color:#111;border-radius:2px;outline:1px solid #f59e0b}
+.diff{border:1px solid var(--rule);border-radius:6px;overflow:auto;max-height:520px;font:12.5px/1.6 "JetBrains Mono",monospace;font-variant-ligatures:none}
+.diff div{white-space:pre-wrap;overflow-wrap:anywhere;padding:0 12px 0 28px;text-indent:-16px}
+.diff .del{background:var(--del)}
+.diff .add{background:var(--add)}
+.diff .gap{color:var(--mute);background:var(--panel);font-style:italic}
+.diff del,.diff ins{text-decoration:none;border-radius:2px}
+.diff del{background:var(--delw)}
+.diff ins{background:var(--addw)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin:0 0 6px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.legend .l1::before{background:var(--delw)}
+.legend .l2::before{background:var(--addw)}
 @media(max-width:820px){
  body{display:block}
  aside{border-right:0;border-bottom:1px solid var(--rule)}
@@ -81,6 +98,63 @@ iframe{width:100%;height:560px;border:1px solid var(--rule);border-radius:6px;ba
   const [data, index] = await Promise.all([fetch('compare-data.json').then((r) => r.json()), fetch('index.json').then((r) => r.json())]);
   const rid = {};
   for (const e of Object.values(index.entries)) if (e.type === 'story') rid[e.importPath + '#' + e.exportName] = e.id;
+
+  const hl = (src, names) => {
+    let h = esc(src);
+    if (names && names.length) h = h.replace(new RegExp('\\b(' + names.map((n) => n.replace(/[$]/g, '\\$')).join('|') + ')\\b', 'g'), '<mark title="Not defined in this snippet">$1</mark>');
+    return h;
+  };
+  const words = (s) => s.match(/\s+|[="<>/;:]|[^\s="<>/;:]+/g) || [];
+  function inline(a0, b0) {
+    // Indentation can differ when one side has a wrapper; keep it out of the highlighting.
+    const ia = a0.match(/^\s*/)[0], ib = b0.match(/^\s*/)[0];
+    const [x0, y0] = inlineWords(a0.slice(ia.length), b0.slice(ib.length));
+    return [ia + x0, ib + y0];
+  }
+  function inlineWords(a, b) {
+    const A = words(a), B = words(b), n = A.length, m = B.length;
+    if (n * m > 250000) return [esc(a), esc(b)];
+    const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    let i = 0, j = 0, x = '', y = '';
+    while (i < n || j < m) {
+      if (i < n && j < m && A[i] === B[j]) { x += esc(A[i]); y += esc(B[j]); i++; j++; }
+      else if (j >= m || (i < n && L[i + 1][j] >= L[i][j + 1])) x += '<del>' + esc(A[i++]) + '</del>';
+      else y += '<ins>' + esc(B[j++]) + '</ins>';
+    }
+    return [x, y];
+  }
+  function diffHtml(ops) {
+    const out = [];
+    for (let k = 0; k < ops.length; k++) {
+      const [t, v] = ops[k];
+      if (t === '~') { out.push(`<div class="gap">  … ${v} unchanged line${v > 1 ? 's' : ''}</div>`); continue; }
+      if (t === ' ') { out.push(`<div>  ${esc(v)}</div>`); continue; }
+      // Pair a run of removals with the run of additions that follows, for word-level highlights.
+      const dels = [], adds = [];
+      while (k < ops.length && ops[k][0] === '-') dels.push(ops[k++][1]);
+      while (k < ops.length && ops[k][0] === '+') adds.push(ops[k++][1]);
+      k--;
+      const pairs = Math.min(dels.length, adds.length), D = [], A = [];
+      dels.forEach((d, i) => { if (i < pairs && similar(d, adds[i])) { const [x, y] = inline(d, adds[i]); D.push(x); A[i] = y; } else D.push(esc(d)); });
+      adds.forEach((a, i) => { if (A[i] === undefined) A[i] = esc(a); });
+      D.forEach((d) => out.push(`<div class="del">− ${d}</div>`));
+      A.forEach((a) => out.push(`<div class="add">+ ${a}</div>`));
+    }
+    return out.join('');
+  }
+  const similar = (a, b) => { const t = (s) => s.trim().match(/^<\/?[\w-]+/)?.[0]; return t(a) && t(a) === t(b); };
+  const detailCache = {};
+  async function details(r) {
+    const d = detailCache[r.id] ||= await fetch(`compare/${encodeURIComponent(r.id)}.json`).then((x) => x.json()).catch(() => null);
+    if (!d || current !== r.id) return;
+    const box = document.getElementById('details');
+    const code = `<section class="sec"><h3>"Show code" for this story</h3><p class="hint">${r.x ? 'Highlighted names are used here but defined elsewhere in the story file, so this snippet can’t run on its own.' : 'Copied from the live Storybook’s "Show code". The rebuild runs this, with the live story\u2019s args.'}</p><pre class="code">${hl(d.src || '(empty)', r.x)}</pre></section>`;
+    let markup = '';
+    if (d.diff && d.diff.length) markup = `<section class="sec"><h3>Rendered markup, live vs rebuilt</h3><p class="hint">After removing ids, Vue hashes and other per-render noise. Unchanged runs are collapsed.${d.truncated ? ' Snapshots stop at 6,000 characters, so the end of a long story can differ only because one side was cut off.' : ''}</p><div class="legend"><span class="l1">Only in live</span><span class="l2">Only in rebuild</span></div><div class="diff">${diffHtml(d.diff)}</div></section>`;
+    else if (d.same) markup = `<section class="sec"><h3>Rendered markup</h3><p class="hint">Identical after normalising ids and per-render noise.${r.o === 'incomplete' ? ' The snippet can\u2019t run as written, so the rebuild fell back to the component with the live story\u2019s args. Those args already hold the data, which is why the result still matches.' : ''}${r.s && r.s.length ? ' Only the computed styles above differ.' : ''}</p></section>`;
+    box.innerHTML = code + markup;
+  }
   const rows = data.rows.map((r) => ({ ...r, rebuildId: rid[r.f + '#' + r.e] }));
   const FILTERS = [
     ['diff', 'Differs', (r) => ['style', 'markup', 'incomplete'].includes(r.o)],
@@ -106,6 +180,7 @@ iframe{width:100%;height:560px;border:1px solid var(--rule);border-radius:6px;ba
     const r = rows.find((x) => x.id === id); if (!r) return;
     current = id; if (push) history.replaceState(null, '', '#' + id);
     list.querySelectorAll('button[data-id]').forEach((b) => b.setAttribute('aria-current', b.dataset.id === id));
+    list.querySelector(`button[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'nearest' });
     const notes = [];
     if (r.x) notes.push(`Undefined in "Show code": ${r.x.map((n) => `<code>${esc(n)}</code>`).join(', ')}`);
     for (const s of r.s || []) notes.push(`<code>${esc(s)}</code>`);
@@ -118,7 +193,9 @@ iframe{width:100%;height:560px;border:1px solid var(--rule);border-radius:6px;ba
       <div class="pair">
         <div class="pane"><h3>Live Storybook <a href="${LIVE}?path=/story/${encodeURIComponent(r.id)}" target="_blank" rel="noopener">Open</a></h3><iframe title="Live story" src="${liveUrl}" loading="lazy"></iframe></div>
         <div class="pane"><h3>Rebuilt from npm ${rebuildUrl ? `<a href="./?path=/story/${encodeURIComponent(r.rebuildId)}" target="_blank" rel="noopener">Open</a>` : ''}</h3>${rebuildUrl ? `<iframe title="Rebuilt story" src="${rebuildUrl}" loading="lazy"></iframe>` : '<p class="empty">Not rebuilt.</p>'}</div>
-      </div>`;
+      </div>
+      <div id="details"></div>`;
+    details(r);
   }
   render();
   const start = decodeURIComponent(location.hash.slice(1));

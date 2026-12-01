@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <pv-breadcrumbs options='[\n    {\n      \"label\": \"Clear Contract\",\n      \"href\": \"#\"\n    },\n    {\n      \"label\": \"Upload Contract\"\n    }\n  ]' data-json-props=\"options\">\n  </pv-breadcrumbs>\n`)","diff":null,"same":true,"truncated":false}

@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <div style=\"width: min(640px, 100%); padding: 16px\">\n    <pv-reasoning default-open duration=\"4\">\n      The claim is above the expected range, so inspect the service line details.\n    </pv-reasoning>\n  </div>\n`)","diff":null,"same":true,"truncated":false}

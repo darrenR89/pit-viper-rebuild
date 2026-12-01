@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`<pv-radio-group id=\"wc-radio-group-disabled\" name=\"example-d\" disabled model-value=\"option1\"></pv-radio-group>`, () => {\n  setTimeout(() => {\n    const el = document.getElementById(\"wc-radio-group-disabled\") as any;\n    if (el) el.options = options;\n  });\n})","diff":null,"same":true,"truncated":false}

@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <div class=\"pv-flow-16\">\n    <pv-date-picker show-icon view=\"month\" date-format=\"mm/yy\" model-value=\"2025-06-12\"></pv-date-picker>\n    <pv-date-picker show-icon view=\"year\" date-format=\"yy\" model-value=\"2025-06-12\"></pv-date-picker>\n  </div>\n`)","diff":null,"same":true,"truncated":false}

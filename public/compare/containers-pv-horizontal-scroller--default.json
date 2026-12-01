@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <div style=\"max-width: 360px\">\n    <pv-horizontal-scroller\n      aria-label=\"Example items\"\n      hide-scrollbar\n      show-fades\n      style=\"--pv-horizontal-scroller-gap: 8px; --pv-horizontal-scroller-padding: 8px 12px\"\n    >\n      ${buttons}\n    </pv-horizontal-scroller>\n  </div>\n`)","diff":null,"same":false,"truncated":false}

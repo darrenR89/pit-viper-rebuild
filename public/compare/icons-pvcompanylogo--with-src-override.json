@@ -1,0 +1,1 @@
+{"src":"VueComponentStory({\n  template: `\n    <PvCompanyLogo v-bind=\"args\" />\n  `,\n  components: {\n    PvCompanyLogo\n  },\n  args: {\n    name: \"Custom\",\n    srcPathOverride: \"https://static-assets.turquoise.health/shared-logos/prd/payers/aetna.svg\"\n  }\n})","diff":null,"same":true,"truncated":false}

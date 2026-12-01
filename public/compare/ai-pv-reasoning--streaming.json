@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <div style=\"width: min(640px, 100%); padding: 16px\">\n    <pv-reasoning is-streaming>\n      Comparing the allowed amount with the contracted rate...\n    </pv-reasoning>\n  </div>\n`)","diff":null,"same":true,"truncated":false}

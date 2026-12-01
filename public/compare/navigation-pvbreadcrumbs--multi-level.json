@@ -1,0 +1,1 @@
+{"src":"{\n  args: {\n    options: [{\n      label: 'Home',\n      href: '#'\n    }, {\n      label: 'Contracts',\n      href: '#'\n    }, {\n      label: 'Rate Sheets',\n      href: '#'\n    }, {\n      label: 'Details'\n    }]\n  }\n}","diff":null,"same":true,"truncated":false}

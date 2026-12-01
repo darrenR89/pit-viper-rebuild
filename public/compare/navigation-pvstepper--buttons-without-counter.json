@@ -1,0 +1,1 @@
+{"src":"{\n  args: {\n    variant: \"buttons\",\n    items: [{\n      label: \"Details\"\n    }, {\n      label: \"Shipping\"\n    }, {\n      label: \"Payment\"\n    }, {\n      label: \"Review\"\n    }],\n    active: 1,\n    clickable: true,\n    showCounter: false\n  }\n}","diff":null,"same":false,"truncated":false}

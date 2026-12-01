@@ -1,0 +1,1 @@
+{"src":"{\n  parameters: {\n    docs: {\n      source: {\n        code: `<script src=\"/dist/web/components/pv-button/pv-button.js\"></script>\n\n<pv-button label=\"Example Button\"></pv-button>`\n      }\n    }\n  },\n  render() {\n    return {\n      template: `<pv-button label=\"Example Button\"></pv-button>`\n    };\n  }\n}","diff":null,"same":true,"truncated":false}

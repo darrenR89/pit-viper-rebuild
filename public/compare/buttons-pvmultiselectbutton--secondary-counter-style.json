@@ -1,0 +1,1 @@
+{"src":"{\n  args: {\n    optionsVariant: \"checkbox\",\n    options: defaultOptions,\n    counterStyle: \"secondary\",\n    modelValue: [defaultOptions[0], defaultOptions[1], defaultOptions[2]]\n  }\n}","diff":null,"same":true,"truncated":true}

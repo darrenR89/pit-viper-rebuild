@@ -1,0 +1,1 @@
+{"src":"VueComponentStory({\n  template: `\n    <PvCompanyLabel v-bind=\"args\" />\n  `,\n  components: {\n    PvCompanyLabel\n  },\n  args: {\n    label: 'Aetna',\n    logo: 'Aetna',\n    size: 'sm'\n  }\n})","diff":null,"same":true,"truncated":false}

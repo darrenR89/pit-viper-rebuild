@@ -1,0 +1,1 @@
+{"src":"VueComponentStory({\n  args: {\n    header: \"No data available\",\n    description: \"There is nothing to show here yet.\"\n  },\n  components: {\n    PvEmptyErrorState\n  },\n  template: `\n  <div class=\"pv-flex\" style=\"--flex-justify: center\">\n    <PvEmptyErrorState v-bind=\"args\" />\n  </div>\n  `\n})","diff":null,"same":true,"truncated":false}

@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`<pv-range data-json-props=\"rangeValue\" mode=\"dual\" range-value='{\"min\":100,\"max\":500}' min=\"0\" max=\"1000\" step=\"50\" size=\"lg\" show-bound-labels></pv-range>`)","diff":null,"same":true,"truncated":false}

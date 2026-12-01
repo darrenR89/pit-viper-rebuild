@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n    <pv-empty-state\n      header=\"No results found\"\n      description=\"Try adjusting your search or filters to find what you're looking for.\"\n      src=\"${IMAGE_SRC}\"\n      alt=\"\"\n      primary-label=\"Reset filters\"\n      secondary-label=\"Cancel\"\n    ></pv-empty-state>\n  `)","diff":null,"same":false,"truncated":false}

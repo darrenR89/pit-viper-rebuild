@@ -1,0 +1,1 @@
+{"src":"{\n  args: {\n    optionsVariant: \"icon\",\n    options: defaultOptions.map(option => ({\n      ...option,\n      icon: \"user\"\n    }))\n  }\n}","diff":null,"same":true,"truncated":true}

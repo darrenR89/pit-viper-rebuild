@@ -1,0 +1,1 @@
+{"src":"{\n  render: (args: typeof meta[\"args\"]) => ({\n    components: {\n      PvTableOfContents\n    },\n    setup() {\n      return {\n        args\n      };\n    },\n    template: `<PvTableOfContents v-bind=\"args\" />`\n  })\n}","diff":null,"same":false,"truncated":false}

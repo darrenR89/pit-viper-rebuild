@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n    <pv-empty-error-state\n      header=\"No data available\"\n      description=\"There is nothing to show here yet.\"\n    ></pv-empty-error-state>\n  `)","diff":null,"same":true,"truncated":false}

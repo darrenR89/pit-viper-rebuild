@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`\n  <div style=\"width: min(640px, 100%); padding: 16px\">\n    <pv-prompt-input submit-pending=\"true\" submit-pending-label=\"Waiting for chart data...\"></pv-prompt-input>\n  </div>\n`)","diff":null,"same":true,"truncated":false}

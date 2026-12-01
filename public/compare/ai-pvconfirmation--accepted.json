@@ -1,0 +1,1 @@
+{"src":"{\n  args: {\n    state: \"output-available\",\n    approval: {\n      id: \"delete-file\",\n      approved: true\n    }\n  }\n}","diff":null,"same":true,"truncated":false}

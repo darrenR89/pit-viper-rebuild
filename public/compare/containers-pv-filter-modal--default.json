@@ -1,0 +1,1 @@
+{"src":"WebComponentStory(`<div class=\"pv-inset-square-16\">\n  <button id=\"pv-filter-modal-trigger\" class=\"pv-button-secondary\">Open filters</button>\n  <pv-filter-modal id=\"pv-filter-modal-web\" header=\"Filters\" filter-model-type=\"advanced\"></pv-filter-modal>\n</div>`, mountDemoProps)","diff":null,"same":false,"truncated":false}

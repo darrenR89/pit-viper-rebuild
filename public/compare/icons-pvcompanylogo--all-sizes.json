@@ -1,0 +1,1 @@
+{"src":"{\n  render: () => ({\n    components: {\n      PvCompanyLogo\n    },\n    template: `\n      <div class=\"pv-cluster-8\" style=\"align-items: center;\">\n        <PvCompanyLogo v-for=\"s in ['xs','sm','md','lg','xl','2x']\" :key=\"s\" name=\"Aetna\" :size=\"s\" />\n      </div>\n    `\n  })\n}","diff":null,"same":true,"truncated":false}
