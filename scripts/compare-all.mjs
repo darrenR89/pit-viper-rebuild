@@ -146,6 +146,7 @@ const viewer = rows.map((r) => ({
   f: storyMap[r.id]?.file, e: storyMap[r.id]?.exportName,
   x: r.missing.length ? r.missing : undefined,
   re: !(mine[r.id]?.h || '').trim() || undefined,
+  err: (mine[r.id]?.pageErrors || []).map((e) => e.match(/^\w*Error: [^\n]*/)?.[0]).find(Boolean),
   le: (live[r.id] && !live[r.id].fail && !(live[r.id].h || '').trim()) || undefined,
   s: r.outcome !== 'style' ? undefined : (r.styleDiffs || []).slice(0, 4).map((d) => `${d.element} ${d.field}: ${d.live} → ${d.rebuild}`),
 }));
