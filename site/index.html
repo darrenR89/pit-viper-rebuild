@@ -101,6 +101,13 @@ a.card span{font-size:15px;color:var(--mute)}
 .bd-c tr.total td.n:nth-child(2),.bd-c th.n:nth-child(2){text-align:left}
 .bd tr.total td{background:var(--code)}
 @media(max-width:860px){.split,.sec{grid-template-columns:minmax(0,1fr);gap:24px}.sec-side{position:static}.c3,.c2{grid-template-columns:minmax(0,1fr)}.stats .cta{margin:0;width:100%}}
+.hero-c{text-align:center}
+.hero-c h1,.hero-c .lede{margin-left:auto;margin-right:auto}
+.hero-c .stats{justify-content:center;align-items:center;flex-direction:column;gap:28px}
+.hero-c .stats .nums{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 64px}
+.hero-c .stats .cta{margin:0}
+.stats .nums>div{opacity:1;color:rgba(255,255,255,.8)}
+@media(max-width:860px){.hero-c .stats .cta{width:auto}}
 footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 @media(max-width:600px){.hero nav{margin-bottom:56px}.hero nav b{width:100%}}
 </style>
@@ -108,10 +115,12 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <body>
 <header class="hero pv-surface-brand-gradient"><div class="hero-in">
 <nav><b>Pit Viper audit</b><a href="./storybook.html">Rebuilt Storybook</a><a href="./compare.html">Side by side</a><a href="./coinbase.html">Coinbase comparison</a><a href="https://github.com/darrenR89/pit-viper-rebuild">GitHub</a></nav>
+<div class="hero-c">
 <p class="eyebrow">Initial audit · Senior Design Engineer role</p>
 <h1>Pit Viper's documentation, rebuilt from npm</h1>
 <p class="lede">I used Pit Viper the way a product team would and rebuilt every public story from the published package, to see where the docs and the code disagree.</p>
-<div class="stats"><div><b>900</b>stories rebuilt</div><div><b>446</b>render identically</div><div><b>3</b>documentation fixes</div><p class="cta"><a href="#breakdown">See full breakdown</a></p></div>
+<div class="stats"><div class="nums"><div><b>900</b>stories rebuilt</div><div><b>446</b>render identically</div><div><b>3</b>documentation fixes</div></div><p class="cta"><a href="#breakdown">See full breakdown</a></p></div>
+</div>
 </div></header>
 <main>
 <div class="split intro">
