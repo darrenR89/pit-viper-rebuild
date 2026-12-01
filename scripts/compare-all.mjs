@@ -24,6 +24,13 @@ const norm = (h = '') => h
   .replace(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/g, (m, r, g, b) => '#' + [r, g, b].map((n) => (+n).toString(16).padStart(2, '0')).join(''))
   // Attribute order depends on how the element was created, not on what it is.
   .replace(/<([a-z][\w-]*)((?:\s+[^\s=>\/]+(?:="[^"]*")?)+)\s*(\/?)>/g, (m, tag, attrs, sl) => `<${tag} ${(attrs.match(/[^\s=>\/]+(?:="[^"]*")?/g) || []).sort().join(' ')}${sl}>`)
+  // Animated SVG shapes (AskTQ Buddy's eyes and body) are caught mid-animation, at a different frame each time.
+  .replace(/<(rect|path|circle|ellipse)\b[^>]*>/g, (t) => t.replace(/ (x|y|width|height|rx|ry|cx|cy|r|stroke-width)="[-0-9.]+"/g, ''))
+  // AG Charts marks its own animation state on the wrapper.
+  .replace(/ data-(animating|update-pending|scene-renders)="[^"]*"/g, '')
+  // Inline images generated at render time (AskTQ Buddy's grain texture) differ on every render.
+  .replace(/(href|src)="data:[^"]*"/g, '$1="data:*"')
+  .replace(/(href|src)="data:[^"]*$/, '$1="data:*"')
   .replace(/:\s*0(;|")/g, ': 0px$1')
   .replace(/--[a-z]?[0-9a-f]{8}\b/g, '--v*')
   .replace(/style="([^"]*?);?"/g, (m, v) => `style="${v.replace(/;\s*/g, '; ').trim()}"`)
@@ -45,6 +52,8 @@ function styleDiffs(a = [], b = []) {
     FIELDS.forEach((f, j) => {
       // The Inter web font is blocked in this environment, so text heights can be a few px off.
       if (f === 'height' && x[j] && y[j] && Math.abs(parseFloat(x[j]) - parseFloat(y[j])) <= 8) return;
+      // SVG shapes in animated illustrations are measured mid-animation.
+      if (f === 'height' && /^(rect|path|circle|ellipse|mask|image)\b/.test(x[0] || '')) return;
       if (x[j] !== y[j]) out.push({ i, element: x[0] || y[0], field: f, live: x[j] ?? null, rebuild: y[j] ?? null });
     });
   }
@@ -65,6 +74,16 @@ function firstDiff(a, b) {
   while (i < a.length && a[i] === b[i]) i++;
   const from = Math.max(0, i - 60);
   return { at: i, live: a.slice(from, i + 140), rebuild: b.slice(from, i + 140) };
+}
+
+// A side that was cut off is only known up to its length, so the other side is compared up to there too.
+// A side that wasn't cut off ended naturally, so it is never shortened.
+function cutToCommon(a, b, aCut, bCut) {
+  const lens = [aCut && a.length, bCut && b.length].filter(Boolean);
+  if (!lens.length || !a || !b) return [a, b];
+  const n = Math.min(...lens);
+  const end = (x) => { if (x.length <= n) return x; const i = x.lastIndexOf('>', n - 1); return i < 0 ? x.slice(0, n) : x.slice(0, i + 1); };
+  return [end(a), end(b)];
 }
 
 const OUTCOMES = {
@@ -90,8 +109,11 @@ const rows = [];
 for (const [id, m] of Object.entries(meta)) {
   const L = live[id] || {};
   const R = mine[id] || {};
-  const lh = norm(L.h);
-  const rh = norm(R.h);
+  let lh = norm(L.h);
+  let rh = norm(R.h);
+  // Snapshots stop at 6,000 characters. When either side was cut off, compare only the part both have,
+  // ending at the last complete tag.
+  [lh, rh] = cutToCommon(lh, rh, (L.h || '').length >= 5990, (R.h || '').length >= 5990);
   const refErrors = (R.pageErrors || []).map((e) => e.match(/(\w+) is not defined/)?.[1]).filter(Boolean);
   if (R.fallback) { const n = R.fallback.match(/(\w+) is not defined/)?.[1]; if (n) refErrors.push(n); }
   const row = { id, title: m.t, name: m.n, kind: /\/([a-z0-9]+-)+[a-z0-9]+$/.test(m.t) ? 'web' : 'vue', missing: [...new Set(refErrors)] };
@@ -164,7 +186,8 @@ function lineDiff(a, b) {
 mkdirSync(join(ROOT, 'public/compare'), { recursive: true });
 for (const r of rows) {
   const L = live[r.id] || {}; const R = mine[r.id] || {};
-  const lh = norm(L.h), rh = norm(R.h);
+  let lh = norm(L.h), rh = norm(R.h);
+  [lh, rh] = cutToCommon(lh, rh, (L.h || '').length >= 5990, (R.h || '').length >= 5990);
   const diff = lh && rh && lh !== rh ? lineDiff(pretty(lh), pretty(rh)) : null;
   writeFileSync(join(ROOT, `public/compare/${r.id}.json`), JSON.stringify({
     src: meta[r.id].src || '',

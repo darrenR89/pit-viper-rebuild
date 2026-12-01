@@ -2,10 +2,10 @@
 
 | Outcome | All (900) | Vue | Web Components |
 | --- | ---: | ---: | ---: |
-| Exact match | 361 | 199 | 162 |
-| Exact match inside a story wrapper | 73 | 70 | 3 |
+| Exact match | 366 | 204 | 162 |
+| Exact match inside a story wrapper | 80 | 77 | 3 |
 | Same markup, different styles | 27 | 22 | 5 |
-| Different markup | 124 | 116 | 8 |
+| Different markup | 112 | 104 | 8 |
 | "Show code" refers to code it doesn't show | 103 | 97 | 6 |
 | Component not in the npm package | 7 | 7 | 0 |
 | Renders nothing in either | 3 | 3 | 0 |
@@ -70,7 +70,7 @@
 | Title | Stories | Exact | Wrapped | Style | Markup | Incomplete | Other |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | AI/AskTQ Chat | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
-| AI/AskTqBuddy | 12 | 1 | 1 | 0 | 10 | 0 | 0 |
+| AI/AskTqBuddy | 12 | 4 | 8 | 0 | 0 | 0 | 0 |
 | AI/ask-tq-buddy | 7 | 7 | 0 | 0 | 0 | 0 | 0 |
 | AI/PvConfirmation | 4 | 4 | 0 | 0 | 0 | 0 | 0 |
 | AI/pv-confirmation | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
@@ -87,7 +87,7 @@
 | Buttons/pv-action-bar | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
 | Buttons/PvActionButton | 4 | 4 | 0 | 0 | 0 | 0 | 0 |
 | Buttons/pv-action-button | 4 | 4 | 0 | 0 | 0 | 0 | 0 |
-| Buttons/PvAiButton | 7 | 5 | 0 | 0 | 2 | 0 | 0 |
+| Buttons/PvAiButton | 7 | 7 | 0 | 0 | 0 | 0 | 0 |
 | Buttons/pv-ai-button | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
 | Buttons/PvButton | 15 | 15 | 0 | 0 | 0 | 0 | 0 |
 | Buttons/pv-button | 8 | 8 | 0 | 0 | 0 | 0 | 0 |

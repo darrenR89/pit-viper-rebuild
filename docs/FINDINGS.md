@@ -4,14 +4,14 @@ I rebuilt every live Storybook story (900 stories across 173 titles) from `@turq
 
 ## Full rebuild: headline
 
-Of the 698 stories I could capture from the live site, **434 match exactly**: 361 directly, plus 73 where the live story only adds a padding wrapper. A further 27 have the same markup with a few style differences, mostly image heights, because image hosts are blocked here.
+Of the 698 stories I could capture from the live site, **446 match exactly**: 366 directly, plus 80 where the live story only adds a padding wrapper. A further 27 have the same markup with a few style differences, mostly image heights, because image hosts are blocked here.
 
 | Outcome | Stories | Vue | Web Components |
 | --- | ---: | ---: | ---: |
-| Exact match | 361 | 199 | 162 |
-| Exact match inside a story wrapper | 73 | 70 | 3 |
+| Exact match | 366 | 204 | 162 |
+| Exact match inside a story wrapper | 80 | 77 | 3 |
 | Same markup, different styles | 27 | 22 | 5 |
-| Different markup | 124 | 116 | 8 |
+| Different markup | 112 | 104 | 8 |
 | "Show code" refers to code it doesn't show | 103 | 97 | 6 |
 | Component not in the npm package | 7 | 7 | 0 |
 | Renders nothing in either | 3 | 3 | 0 |
@@ -54,7 +54,7 @@ A cheap check would cover findings 3 to 5: render every story from its own "Show
 ## Caveats
 
 - The Inter web font and the company-logo and image hosts are blocked in the environment where the rebuild ran. Heights within 8px are ignored, and logo `<img>` tags are removed before comparing.
-- "Different markup" covers both real differences (item 7) and smaller ones: AG Grid and AG Charts rendering differences, animation frames captured at different moments, and text cut off by the 6,000-character snapshot limit. I haven't sorted all 124 by hand.
+- "Different markup" covers both real differences (item 7) and smaller ones: AG Grid and AG Charts rendering differences, animation frames captured at different moments (now normalised for AskTQ Buddy), and text cut off by the 6,000-character snapshot limit. I haven't sorted all 112 by hand.
 - 202 live stories couldn't be captured because the Netlify site started refusing repeated loads. Retry with `reference/live-snapshot-all.json` entries marked `fail`.
 
 ## Pilot: 10 hand-built stories
