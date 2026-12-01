@@ -71,7 +71,7 @@ pre.code mark{background:#fde68a;color:#111;border-radius:2px;outline:1px solid 
 <body>
 <header>
  <h1>Pit Viper: live vs rebuilt from npm</h1>
- <p>Left: the live Pit Viper Storybook. Right: the same story rebuilt from <code>@turquoisehealth/pit-viper@2.274.0</code> and its "Show code". <a href="./">Rebuilt Storybook</a> · <a href="https://github.com/darrenR89/pit-viper-rebuild">Repo</a></p>
+ <p>Left: the live Pit Viper Storybook. Right: the same story rebuilt from <code>@turquoisehealth/pit-viper@2.274.0</code> and its "Show code". <a href="./storybook.html">Rebuilt Storybook</a> · <a href="https://github.com/darrenR89/pit-viper-rebuild">Repo</a></p>
 </header>
 <aside>
  <div class="controls">
@@ -194,7 +194,7 @@ pre.code mark{background:#fde68a;color:#111;border-radius:2px;outline:1px solid 
       ${notes.length ? `<ul class="notes">${notes.map((n) => `<li>${n}</li>`).join('')}</ul>` : ''}
       <div class="pair">
         <div class="pane"><h3>Live Storybook <a href="${LIVE}?path=/story/${encodeURIComponent(r.id)}" target="_blank" rel="noopener">Open</a></h3><iframe title="Live story" src="${liveUrl}" loading="lazy"></iframe></div>
-        <div class="pane"><h3>Rebuilt from npm ${rebuildUrl ? `<a href="./?path=/story/${encodeURIComponent(r.rebuildId)}" target="_blank" rel="noopener">Open</a>` : ''}</h3>${rebuildUrl ? (r.re ? `<p class="blank">The rebuild renders nothing here.${r.x ? ` "Show code" uses ${r.x.map((n) => `<code>${esc(n)}</code>`).join(', ')} without defining ${r.x.length > 1 ? 'them' : 'it'}. The name lives elsewhere in the original story file, so when the copied snippet runs, JavaScript stops at that line and Vue renders nothing. It\u2019s highlighted in the snippet below.` : ' The snippet errors when it runs.'}${r.err ? `<br>Browser error: <code>${esc(r.err)}</code>` : ''}</p>` : '') + `<iframe title="Rebuilt story" src="${rebuildUrl}" loading="lazy"></iframe>` : '<p class="empty">Not rebuilt.</p>'}</div>
+        <div class="pane"><h3>Rebuilt from npm ${rebuildUrl ? `<a href="./storybook.html?path=/story/${encodeURIComponent(r.rebuildId)}" target="_blank" rel="noopener">Open</a>` : ''}</h3>${rebuildUrl ? (r.re ? `<p class="blank">The rebuild renders nothing here.${r.x ? ` "Show code" uses ${r.x.map((n) => `<code>${esc(n)}</code>`).join(', ')} without defining ${r.x.length > 1 ? 'them' : 'it'}. The name lives elsewhere in the original story file, so when the copied snippet runs, JavaScript stops at that line and Vue renders nothing. It\u2019s highlighted in the snippet below.` : ' The snippet errors when it runs.'}${r.err ? `<br>Browser error: <code>${esc(r.err)}</code>` : ''}</p>` : '') + `<iframe title="Rebuilt story" src="${rebuildUrl}" loading="lazy"></iframe>` : '<p class="empty">Not rebuilt.</p>'}</div>
       </div>
       <div id="details"></div>`;
     details(r);

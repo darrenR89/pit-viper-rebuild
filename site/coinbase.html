@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning from Coinbase's Storybook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111;--mute:#5b625f;--rule:#e4e7e5;--code:#f6f7f6;--accent:#00875a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1211;--ink:#e8ebe9;--mute:#9aa39f;--rule:#252b28;--code:#171c1a;--accent:#3fcf95}}
+:root[data-theme="dark"]{--bg:#0f1211;--ink:#e8ebe9;--mute:#9aa39f;--rule:#252b28;--code:#171c1a;--accent:#3fcf95}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:56px 16px 80px}
+h1{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.015em;margin:0 0 8px}
+.meta{color:var(--mute);font-size:14px;margin:0 0 32px}
+h2{font-size:20px;font-weight:700;margin:48px 0 8px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+code{font:14px "JetBrains Mono",monospace;font-variant-ligatures:none}
+pre{background:var(--code);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;margin:0 0 14px;font:13px/1.6 "JetBrains Mono",monospace;font-variant-ligatures:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.lbl{font-size:13px;color:var(--mute);margin:16px 0 6px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:600px){.cols{grid-template-columns:minmax(0,1fr)}}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:8px 0 6px}
+.sw div{display:flex;align-items:center;gap:8px;font:12.5px "JetBrains Mono",monospace}
+.sw i{width:22px;height:22px;border-radius:4px;border:1px solid var(--rule);flex:none}
+.grp{font-size:13px;color:var(--mute);margin:14px 0 2px}
+.small{font-size:14px;color:var(--mute)}
+ul{padding-left:20px;margin:0 0 14px}
+li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{padding:6px 6px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600}
+.mx td:not(:first-child),.mx th:not(:first-child){text-align:center}
+.scroll{overflow-x:auto}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<p style="font-size:14px;margin:-24px 0 36px"><a href="./" style="text-decoration:none;font-weight:600">← Back to the audit</a></p>
+<h1>What Pit Viper's Storybook could borrow from Coinbase's</h1>
+<p class="meta">Both read from their public Storybooks, 30 Nov – 1 Dec 2026</p>
+
+<p>Coinbase's Storybook (833 stories) is a workbench. Its docs live on a separate site. Pit Viper's Storybook (900 stories) is both the workbench and the docs, and it already does things Coinbase's doesn't: Code Connect status, an axe accessibility panel, and a Vue / Web Component switch. Two things in Coinbase's are worth borrowing: how it shows color, and how it's organized.</p>
+
+<h2>Color is a page, and the toolbar speaks the same names</h2>
+<p>The first thing in Coinbase's sidebar is a <b>Colors</b> story. It renders every semantic token as a swatch: 43 names, grouped by role rather than by hue.</p>
+
+<p class="grp">Foreground</p>
+<div class="sw"><div><i style="background:#0a0b0d"></i>fg</div><div><i style="background:#5b616e"></i>fgMuted</div><div><i style="background:#fff"></i>fgInverse</div><div><i style="background:#0052ff"></i>fgPrimary</div><div><i style="background:#c4501d"></i>fgWarning</div><div><i style="background:#3b8357"></i>fgPositive</div><div><i style="background:#c13535"></i>fgNegative</div></div>
+<p class="grp">Background (16 of them, including washes for each status)</p>
+<div class="sw"><div><i style="background:#fff"></i>bg</div><div><i style="background:#eef0f3"></i>bgAlternate</div><div><i style="background:#0a0b0d"></i>bgInverse</div><div><i style="background:#0052ff"></i>bgPrimary</div><div><i style="background:#f5f8ff"></i>bgPrimaryWash</div><div><i style="background:#c13535"></i>bgNegative</div><div><i style="background:#fff5f5"></i>bgNegativeWash</div><div><i style="background:#3b8357"></i>bgPositive</div><div><i style="background:#f5fff9"></i>bgPositiveWash</div></div>
+<p class="small">Then lines (5), elevation (2) and accents (12). Swatch colors are read from a screenshot of the light theme; the names are exact.</p>
+
+<p>The same names drive the toolbar. <b>Background</b> switches between <code>bg</code> and <code>bgAlternate</code>, and <b>Theme</b> switches between Default and Default high contrast. So any component can be checked on the alternate surface and in high contrast without leaving its story.</p>
+
+<h2>Pit Viper has the tokens, they're just not visible</h2>
+<p><code>pit-viper-v3.css</code> defines 18 color tokens, used 218 times in the stylesheet:</p>
+<p class="grp">Text (10)</p>
+<div class="sw"><div><i style="background:#121313"></i>text-body</div><div><i style="background:#073A46"></i>text-brand</div><div><i style="background:#6E6962"></i>text-tertiary</div><div><i style="background:#928C84"></i>text-quaternary</div><div><i style="background:#36C5BA"></i>text-teal</div><div><i style="background:#FF7A4E"></i>text-orange</div><div><i style="background:#C97AEB"></i>text-purple</div><div><i style="background:#F2AD0D"></i>text-gold</div><div><i style="background:#7C8AF4"></i>text-periwinkle</div><div><i style="background:#95C54C"></i>text-green</div></div>
+<p class="grp">Border (2) and background (6)</p>
+<div class="sw"><div><i style="background:#E7E7E7"></i>border</div><div><i style="background:#073A46"></i>border-brand</div><div><i style="background:#FDFDFC"></i>background-body</div><div><i style="background:#F9F8F6"></i>background-accent</div><div><i style="background:#F8F7F1"></i>background-table-hover</div><div><i style="background:#073A46"></i>background-brand</div><div><i style="background:#E4F8F6"></i>background-highlight</div><div><i style="background:#EDEBE7"></i>background-disabled</div></div>
+<p class="small">Names are <code>--color-*</code>, exact values from the package.</p>
+
+<p>There's also <code>pit-viper-a11y-v3.css</code>, which darkens the tertiary and quaternary text. That's the same idea as Coinbase's high-contrast theme. Storybook's toolbar has a token-set switcher, but no page shows the tokens themselves, and three gaps follow:</p>
+<ul>
+<li><b>No status colors.</b> There's no error, warning or success token, so components pick their own. PvInput's error state uses <code>#FF471A</code> for the border and <code>#E85E33</code> for the text: two reds, and the text is 3.4:1 on white.</li>
+<li><b>Stories guess token names.</b> Three stories use <code>var(--pv-color-border, #d9dee0)</code> or <code>var(--pv-color-text-error, #b3261e)</code>. Neither variable exists, so the fallback always wins, and the real token is <code>--color-border</code> (<code>#E7E7E7</code>).</li>
+<li><b>Most color is still hex.</b> The stylesheet has 85 distinct hex values, used 946 times.</li>
+</ul>
+<p>A Colors story at the top of the sidebar would make the tokens something people point at in review, and the missing status tokens would be obvious.</p>
+
+<h2>Organized by family, with foundations and unreleased work set apart</h2>
+<div class="cols">
+<div>
+<p class="lbl">Coinbase</p>
+<pre><code>Colors
+SizeComposition
+COMPONENTS
+  Accordion
+  Buttons/
+    Button · IconButton · ButtonGroup …
+  Inputs/
+    TextInput · HelperText · InputLabel …
+  Chart/
+    AreaChart · Axis · Legend …
+  Alpha/
+    Combobox · DataCard · Select …
+  Recipes/ · Patterns/
+Examples/Layouts</code></pre>
+</div>
+<div>
+<p class="lbl">Pit Viper</p>
+<pre><code>Introduction
+Containers/
+  PvCard
+  PvFilterModal
+  PvMenu
+  PvPopoverMenu
+  …
+  pv-card
+  pv-filter-modal
+  pv-menu
+  …
+Display/
+  PvTooltip …</code></pre>
+</div>
+</div>
+<p>Three differences matter:</p>
+<ul>
+<li><b>Families instead of categories.</b> Coinbase groups by what a component is (every button is under Buttons). Pit Viper groups by role, which leaves you guessing: PvTooltip is under Display, PvPopoverMenu under Containers, and PvFilterModal under Containers rather than Modals.</li>
+<li><b>One entry per component.</b> Pit Viper lists each component twice in the same folder, once for Vue and once as a Web Component, which doubles the sidebar to 173 titles. The page already has a "Go to Web Component" link, so the second entry could move inside the page as a tab.</li>
+<li><b>An Alpha folder.</b> Coinbase keeps unreleased components in <code>Alpha/</code>. That's the fix for the main finding about components shown in Storybook but not yet on npm: put AskTqChat, PvTableOverlayMenuItemRenderer and PvSelect there until they ship.</li>
+</ul>
+
+<h2>What other systems put on a component page</h2>
+<p>One component page in each system. ● on the page, ○ partly or site-wide only, · not there.</p>
+<div class="scroll"><table class="mx">
+<tr><th></th><th>Pit Viper</th><th>Coinbase</th><th>Carbon</th><th>Fluent</th><th>Spectrum</th><th>Workday</th></tr>
+<tr><td>When to use, and what instead</td><td>·</td><td>·</td><td>●</td><td>·</td><td>·</td><td>●</td></tr>
+<tr><td>Keyboard and screen reader notes</td><td>·</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
+<tr><td>Content and writing guidance</td><td>·</td><td>·</td><td>●</td><td>●</td><td>●</td><td>·</td></tr>
+<tr><td>Package version shown</td><td>·</td><td>●</td><td>·</td><td>·</td><td>·</td><td>○</td></tr>
+<tr><td>Related components</td><td>·</td><td>●</td><td>●</td><td>·</td><td>·</td><td>·</td></tr>
+<tr><td>Automated accessibility check</td><td>●</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr>
+</table></div>
+<p class="small">Pit Viper column is its Storybook docs page.</p>
+
+<footer>
+Companion to <a href="./">An initial audit of Pit Viper's documentation</a>. Public sources only.
+</footer>
+</main>
+</body>
+</html>

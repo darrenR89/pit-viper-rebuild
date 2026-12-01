@@ -2,7 +2,7 @@
 
 This repo rebuilds every story in the [Pit Viper Storybook](https://pit-viper-storybook.netlify.app/), all 900 of them. It uses only two things: the published npm package (`@turquoisehealth/pit-viper@2.274.0`) and the setup steps Pit Viper documents publicly. It then compares each rebuilt story with the live one, element by element.
 
-**Live rebuild:** https://pit-viper-rebuild.vercel.app/ (all 900 stories under "Rebuild/").
+**Live site:** https://pit-viper-rebuild.vercel.app/ opens with the documentation audit. The rebuilt Storybook (all 900 stories under "Rebuild/") is at [/storybook.html](https://pit-viper-rebuild.vercel.app/storybook.html), and the side-by-side viewer at [/compare.html](https://pit-viper-rebuild.vercel.app/compare.html). The audit source is in `site/`.
 
 The goal is to find where the package, the docs and the Storybook disagree, as a consumer would experience them. The results are in [docs/FINDINGS.md](docs/FINDINGS.md).
 
