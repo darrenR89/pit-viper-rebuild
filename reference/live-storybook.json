@@ -1,0 +1,88 @@
+{
+ "buttons-pvbutton--default": {
+  "html": "<button type=\"button\" class=\"pv-button-primary\" data-testid=\"pv-button\"><span class=\"\" data-testid=\"pv-button-label\">Example Button</span></button>",
+  "sig": [
+   "button.pv-button-primary|rgb(253, 253, 252)|rgb(7, 58, 70)|12px|500|16px|3px 8px|1px solid rgba(0, 0, 0, 0)|4px|24px|4px",
+   "span|rgb(253, 253, 252)|rgba(0, 0, 0, 0)|12px|500|16px|0px|0px none rgb(253, 253, 252)|0px|16px|normal"
+  ]
+ },
+ "buttons-pvbutton--destructive": {
+  "html": "<button type=\"button\" class=\"pv-button-destructive\" data-testid=\"pv-button\"><span class=\"\" data-testid=\"pv-button-label\">Delete</span></button>",
+  "sig": [
+   "button.pv-button-destructive|rgb(128, 26, 0)|rgb(254, 224, 216)|12px|500|16px|3px 8px|1px solid rgba(0, 0, 0, 0)|4px|24px|4px",
+   "span|rgb(128, 26, 0)|rgba(0, 0, 0, 0)|12px|500|16px|0px|0px none rgb(128, 26, 0)|0px|16px|normal"
+  ]
+ },
+ "buttons-pvbutton--with-icon": {
+  "html": "<button type=\"button\" class=\"pv-button-primary\" data-testid=\"pv-button\"><span class=\"\" data-testid=\"pv-button-label\">Submit</span><svg data-testid=\"pv-button-right-icon\" data-icon=\"check\" aria-hidden=\"true\" class=\"pv-icon\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><g><path></path></g></svg></button>",
+  "sig": [
+   "button.pv-button-primary|rgb(253, 253, 252)|rgb(7, 58, 70)|12px|500|16px|3px 8px|1px solid rgba(0, 0, 0, 0)|4px|24px|4px",
+   "span|rgb(253, 253, 252)|rgba(0, 0, 0, 0)|12px|500|16px|0px|0px none rgb(253, 253, 252)|0px|16px|normal",
+   "svg.pv-icon|rgb(253, 253, 252)|rgba(0, 0, 0, 0)|12px|500|16px|0px|0px none rgb(253, 253, 252)|0px|16px|normal"
+  ]
+ },
+ "tags-pvpill--default": {
+  "html": "<div data-v-6fa226ca=\"\" class=\"pv-tag-tertiary pv-flex\" data-style=\"rounded\" style=\"width: fit-content; --flex-gap: 4px;\"><span data-v-6fa226ca=\"\">Pill Content</span></div>",
+  "sig": [
+   "div.pv-tag-tertiary|rgb(18, 19, 19)|rgb(243, 241, 235)|11px|500|16px|1px 8px|1px solid rgba(0, 0, 0, 0)|32px|20px|4px",
+   "span|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|11px|500|16px|0px|0px none rgb(18, 19, 19)|0px|16px|normal"
+  ]
+ },
+ "tags-pvtag--default": {
+  "html": "<button class=\"pv-tag-tertiary pv-flex\" data-testid=\"pv-tag\" style=\"max-width: 100%; --flex-gap: 4px;\"><svg data-testid=\"pv-tag-icon\" data-icon=\"user\" aria-hidden=\"true\" class=\"pv-icon pv-icon-12\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><g><path></path></g></svg><span class=\"pv-truncate pv-underline-dotted\">Example</span><svg data-testid=\"pv-tag-close-icon\" data-icon=\"close\" aria-hidden=\"true\" class=\"pv-icon pv-icon-12\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><g><path></path></g></svg></button>",
+  "sig": [
+   "button.pv-tag-tertiary|rgb(18, 19, 19)|rgb(243, 241, 235)|11px|500|16px|1px 8px|1px solid rgba(0, 0, 0, 0)|4px|20px|4px",
+   "svg.pv-icon|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|11px|500|16px|0px|0px none rgb(18, 19, 19)|0px|12px|normal",
+   "span.pv-truncate|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|11px|500|16px|0px|0px none rgb(18, 19, 19)|0px|16px|normal",
+   "svg.pv-icon|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|11px|500|16px|0px|0px none rgb(18, 19, 19)|0px|12px|normal"
+  ]
+ },
+ "input-pvcheckbox--default": {
+  "html": "<label class=\"pv-label pv-flex pv-gap-2\"><input class=\"pv-checkbox\" type=\"checkbox\" name=\"checkbox\"> Accept terms </label>",
+  "sig": [
+   "label.pv-label|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|11px|400|16.5px|0px|0px none rgb(18, 19, 19)|0px|16.5px|8px",
+   "input.pv-checkbox|rgb(0, 0, 0)|rgb(253, 253, 252)|11px|400|16.5px|0px|2px solid rgb(231, 226, 217)|2px|16px|normal"
+  ]
+ },
+ "input-pvswitch--default": {
+  "html": "<label for=\"v-0\" class=\"pv-label pv-switch pv-label-hover pv-input-small\"><span>Enable feature</span><input type=\"checkbox\" role=\"switch\" id=\"v-0\"></label>",
+  "sig": [
+   "label.pv-label|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|11px|400|16.5px|0px|0px none rgb(18, 19, 19)|0px|20px|16px",
+   "span|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|11px|400|16.5px|0px|0px none rgb(18, 19, 19)|0px|16.5px|normal",
+   "input|rgb(0, 0, 0)|rgb(216, 210, 202)|11px|400|16.5px|0px|0px none rgba(0, 0, 0, 0)|16px|20px|normal"
+  ]
+ },
+ "input-pvinput--error-state": {
+  "html": "<div style=\"width: 250px;\"><label data-testid=\"pv-input-label\" class=\"pv-label pv-stack-8\" for=\"0.3899043385304396\"> Upper Label </label><div class=\"pv-flex pv-flex-item pv-stack-8\"><div class=\"pv-relative pv-flex-item\"><input data-testid=\"pv-input\" class=\"pv-input-text\" type=\"text\" placeholder=\"Invalid input\" id=\"0.3899043385304396\" data-invalid=\"true\" style=\"width: 100%;\"></div></div><p data-testid=\"pv-input-lower-label\" class=\"pv-text-body-xs pv-text-red\" style=\"margin-left: 12px;\">This field is required</p></div>",
+  "sig": [
+   "div|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|16px|400|24px|0px|0px none rgb(18, 19, 19)|0px|80.5px|normal",
+   "label.pv-label|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|11px|400|16.5px|0px|0px none rgb(18, 19, 19)|0px|16.5px|normal",
+   "div.pv-flex|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|16px|400|24px|0px|0px none rgb(18, 19, 19)|0px|32px|8px",
+   "div.pv-relative|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|16px|400|24px|0px|0px none rgb(18, 19, 19)|0px|32px|normal",
+   "input.pv-input-text|rgb(18, 19, 19)|rgb(253, 253, 252)|12px|400|16px|7px 32px 7px 12px|1px solid rgb(255, 71, 26)|4px|32px|normal",
+   "p.pv-text-body-xs|rgb(232, 94, 51)|rgba(0, 0, 0, 0)|11px|400|16px|0px|0px none rgb(232, 94, 51)|0px|16px|normal"
+  ]
+ },
+ "display-pvbanner--default": {
+  "html": "<div data-testid=\"pv-banner\" class=\"pv-banner-primary pv-flex pv-space-between\"><div class=\"pv-flex\"><svg data-testid=\"pv-banner-icon\" data-icon=\"lightbulb\" aria-hidden=\"true\" class=\"pv-icon pv-text-brand\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><g><path></path></g></svg><div class=\"pv-flex\"><p class=\"pv-text-title-md pv-line-clamp\" title=\"Super Long Banner &lt;b&gt;Label&lt;/b&gt; Text. It should only take 2 lines no more!\" style=\"--lines: 2; font-weight: 500;\">Super Long Banner <b>Label</b> Text. It should only take 2 lines no more!</p><p class=\"pv-text-body-sm pv-line-clamp\" title=\"This is a &lt;b&gt;description&lt;/b&gt; of the banner. It should only take 2 lines no more!\" style=\"--lines: 2;\">This is a <b>description</b> of the banner. It should only take 2 lines no more!</p></div></div><div class=\"pv-flex\"><button type=\"button\" class=\"pv-button-secondary pv-button-small\" data-testid=\"pv-button\"><span class=\"\" data-testid=\"pv-button-label\">Cta</span></button></div></div>",
+  "sig": [
+   "div.pv-banner-primary|rgb(18, 19, 19)|rgb(228, 248, 246)|16px|400|24px|12px 16px|1px solid rgb(176, 232, 228)|4px|46px|8px",
+   "div.pv-flex|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|16px|400|24px|0px|0px none rgb(18, 19, 19)|0px|16px|8px",
+   "svg.pv-icon|rgb(7, 58, 70)|rgba(0, 0, 0, 0)|16px|400|24px|0px|0px none rgb(7, 58, 70)|0px|16px|normal",
+   "div.pv-flex|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|16px|400|24px|0px|0px none rgb(18, 19, 19)|0px|16px|8px",
+   "p.pv-text-title-md|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|12px|500|16px|0px|0px none rgb(18, 19, 19)|0px|16px|normal",
+   "b|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|12px|700|16px|0px|0px none rgb(18, 19, 19)|0px|auto|normal",
+   "p.pv-text-body-sm|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|11px|400|16px|0px|0px none rgb(18, 19, 19)|0px|16px|normal",
+   "b|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|11px|700|16px|0px|0px none rgb(18, 19, 19)|0px|auto|normal",
+   "div.pv-flex|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|16px|400|24px|0px|0px none rgb(18, 19, 19)|0px|20px|8px",
+   "button.pv-button-secondary|rgb(18, 19, 19)|rgb(253, 253, 252)|11px|500|16px|1px 4px|1px solid rgb(231, 231, 231)|4px|20px|4px",
+   "span|rgb(18, 19, 19)|rgba(0, 0, 0, 0)|11px|500|16px|0px|0px none rgb(18, 19, 19)|0px|16px|normal"
+  ]
+ },
+ "display-pvcounterbadge--default": {
+  "html": "<div data-v-455cc5ff=\"\" class=\"pv-inline-block pv-inset-square pv-radius pv-text-center pv-badge-md pv-text-body-md pv-surface-brand-inverse pv-text-inverse\" data-testid=\"pv-counter-badge\">20</div>",
+  "sig": [
+   "div.pv-inline-block|rgb(253, 253, 252)|rgb(13, 82, 86)|12px|500|16px|2px|1px solid rgba(0, 0, 0, 0)|4px|20px|normal"
+  ]
+ }
+}

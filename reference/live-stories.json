@@ -1,0 +1,396 @@
+{
+ "buttons-pvbutton--default": {
+  "title": "Buttons/PvButton",
+  "name": "Default",
+  "args": {
+   "label": "Example Button"
+  },
+  "argTypes": {
+   "label": {
+    "type": "string"
+   },
+   "variant": {
+    "options": [
+     "primary",
+     "secondary",
+     "tertiary",
+     "ghost",
+     "destructive",
+     "link",
+     "link-secondary"
+    ]
+   },
+   "size": {
+    "options": [
+     "md",
+     "lg",
+     "xl"
+    ]
+   },
+   "disabled": {},
+   "loading": {},
+   "leftIcon": {},
+   "rightIcon": {},
+   "inverse": {},
+   "leftCounterBadge": {},
+   "rightCounterBadge": {},
+   "ariaLabel": {}
+  },
+  "src": "{\n  args: {\n    label: \"Example Button\"\n  }\n}",
+  "comp": 0
+ },
+ "buttons-pvbutton--destructive": {
+  "title": "Buttons/PvButton",
+  "name": "Destructive",
+  "args": {
+   "label": "Delete",
+   "variant": "destructive"
+  },
+  "argTypes": {
+   "label": {
+    "type": "string"
+   },
+   "variant": {
+    "type": "string",
+    "options": [
+     "primary",
+     "secondary",
+     "tertiary",
+     "ghost",
+     "destructive",
+     "link",
+     "link-secondary"
+    ]
+   },
+   "size": {
+    "options": [
+     "md",
+     "lg",
+     "xl"
+    ]
+   },
+   "disabled": {},
+   "loading": {},
+   "leftIcon": {},
+   "rightIcon": {},
+   "inverse": {},
+   "leftCounterBadge": {},
+   "rightCounterBadge": {},
+   "ariaLabel": {}
+  },
+  "src": "{\n  args: {\n    label: \"Delete\",\n    variant: \"destructive\"\n  }\n}",
+  "comp": 0
+ },
+ "buttons-pvbutton--with-icon": {
+  "title": "Buttons/PvButton",
+  "name": "With Icon",
+  "args": {
+   "label": "Submit",
+   "rightIcon": "check"
+  },
+  "argTypes": {
+   "label": {
+    "type": "string"
+   },
+   "rightIcon": {
+    "type": "string"
+   },
+   "variant": {
+    "options": [
+     "primary",
+     "secondary",
+     "tertiary",
+     "ghost",
+     "destructive",
+     "link",
+     "link-secondary"
+    ]
+   },
+   "size": {
+    "options": [
+     "md",
+     "lg",
+     "xl"
+    ]
+   },
+   "disabled": {},
+   "loading": {},
+   "leftIcon": {},
+   "inverse": {},
+   "leftCounterBadge": {},
+   "rightCounterBadge": {},
+   "ariaLabel": {}
+  },
+  "src": "{\n  args: {\n    label: \"Submit\",\n    rightIcon: \"check\"\n  }\n}",
+  "comp": 0
+ },
+ "tags-pvpill--default": {
+  "title": "Tags/PvPill",
+  "name": "Default",
+  "args": {
+   "label": "Pill Content",
+   "variant": "default",
+   "size": "md"
+  },
+  "argTypes": {
+   "label": {
+    "type": "string"
+   },
+   "onHandle-click": {
+    "type": "function"
+   },
+   "variant": {
+    "type": "string",
+    "options": [
+     "default",
+     "success",
+     "warning",
+     "critical",
+     "highlight",
+     "purple",
+     "blue"
+    ]
+   },
+   "size": {
+    "type": "string",
+    "options": [
+     "sm",
+     "md",
+     "lg",
+     "xl"
+    ]
+   },
+   "icon": {},
+   "dotVariant": {
+    "options": [
+     "green",
+     "orange",
+     "yellow",
+     "red",
+     "purple",
+     "blue",
+     "grey"
+    ]
+   },
+   "transparent": {}
+  },
+  "src": "{\n  args: {\n    variant: 'default',\n    size: 'md'\n  }\n}",
+  "comp": 0
+ },
+ "tags-pvtag--default": {
+  "title": "Tags/PvTag",
+  "name": "Default",
+  "args": {
+   "icon": "user",
+   "label": "Example",
+   "showClear": true,
+   "spine": true
+  },
+  "argTypes": {
+   "onHandle-click": {
+    "type": "function"
+   },
+   "onHandle-close": {
+    "type": "function"
+   },
+   "icon": {
+    "type": "string"
+   },
+   "label": {
+    "type": "string"
+   },
+   "showClear": {
+    "type": "boolean"
+   },
+   "spine": {
+    "type": "boolean"
+   },
+   "size": {
+    "options": [
+     "sm",
+     "md",
+     "lg",
+     "xl"
+    ]
+   },
+   "variant": {
+    "options": [
+     "primary",
+     "secondary",
+     "tertiary",
+     "transparent"
+    ]
+   },
+   "iconClasses": {},
+   "rounded": {}
+  },
+  "src": "{\n  args: {\n    icon: \"user\",\n    label: \"Example\",\n    showClear: true,\n    spine: true\n  }\n}",
+  "comp": 0
+ },
+ "input-pvcheckbox--default": {
+  "title": "Input/PvCheckbox",
+  "name": "Default",
+  "args": {
+   "disabled": false,
+   "indeterminate": false
+  },
+  "argTypes": {
+   "disabled": {
+    "type": "boolean"
+   },
+   "indeterminate": {
+    "type": "boolean"
+   },
+   "modelValue": {},
+   "ariaLabel": {}
+  },
+  "src": "{\n  render: args => ({\n    components: {\n      PvCheckbox\n    },\n    setup() {\n      const checked = ref(false);\n      return {\n        args,\n        checked\n      };\n    },\n    template: `\n      <label class=\"pv-label pv-flex pv-gap-2\">\n        <PvCheckbox v-model=\"checked\" v-bind=\"args\" />\n        Accept terms\n      </label>\n    `\n  }),\n  args: {\n    disabled: false,\n    indeterminate: false\n  }\n}",
+  "comp": 0
+ },
+ "input-pvswitch--default": {
+  "title": "Input/PvSwitch",
+  "name": "Default",
+  "args": {
+   "label": "Enable feature"
+  },
+  "argTypes": {
+   "label": {
+    "type": "string"
+   },
+   "size": {
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "disabled": {},
+   "hideCheckIcon": {},
+   "ariaLabel": {}
+  },
+  "src": "{\n  args: {\n    label: \"Enable feature\"\n  }\n}",
+  "comp": 0
+ },
+ "input-pvinput--error-state": {
+  "title": "Input/PvInput",
+  "name": "Error State",
+  "args": {
+   "type": "text",
+   "error": true,
+   "placeholder": "Invalid input",
+   "lowerLabel": "This field is required",
+   "variant": "white"
+  },
+  "argTypes": {
+   "type": {
+    "type": "string",
+    "options": [
+     "text",
+     "number",
+     "password"
+    ]
+   },
+   "error": {
+    "type": "boolean"
+   },
+   "placeholder": {
+    "type": "string"
+   },
+   "lowerLabel": {
+    "type": "string"
+   },
+   "variant": {
+    "type": "string",
+    "options": [
+     "white",
+     "grey"
+    ]
+   },
+   "disabled": {},
+   "step": {},
+   "prefixLabel": {},
+   "inputIcon": {}
+  },
+  "src": "{\n  args: {\n    type: \"text\",\n    error: true,\n    placeholder: \"Invalid input\",\n    lowerLabel: \"This field is required\",\n    variant: \"white\"\n  }\n}",
+  "comp": 0
+ },
+ "display-pvbanner--default": {
+  "title": "Display/PvBanner",
+  "name": "Default",
+  "args": {
+   "icon": "lightbulb",
+   "label": "Super Long Banner <b>Label</b> Text. It should only take 2 lines no more!",
+   "description": "This is a <b>description</b> of the banner. It should only take 2 lines no more!"
+  },
+  "argTypes": {
+   "icon": {
+    "type": "string"
+   },
+   "label": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "variant": {
+    "options": [
+     "Primary",
+     "Secondary",
+     "Tertiary",
+     "Universal",
+     "AI",
+     "Marketing"
+    ]
+   },
+   "orientation": {
+    "options": [
+     "Vertical",
+     "Horizontal"
+    ]
+   },
+   "accentColor": {
+    "options": [
+     "Blue",
+     "Purple",
+     "Red",
+     "Yellow",
+     "Green"
+    ]
+   }
+  },
+  "src": "VueComponentStory({\n  args: {\n    icon: \"lightbulb\",\n    label: \"Super Long Banner <b>Label</b> Text. It should only take 2 lines no more!\",\n    description: \"This is a <b>description</b> of the banner. It should only take 2 lines no more!\"\n  },\n  components: {\n    PvBanner,\n    PvButton\n  },\n  template: `\n    <PvBanner\n      v-bind=\"args\"\n    >\n      <template #action>\n        <PvButton variant=\"secondary\" size=\"md\" label=\"Cta\" />\n      </template>\n    </PvBanner>\n  `\n})",
+  "comp": 1
+ },
+ "display-pvcounterbadge--default": {
+  "title": "Display/PvCounterBadge",
+  "name": "Default",
+  "args": {
+   "value": 20,
+   "size": "md"
+  },
+  "argTypes": {
+   "value": {
+    "type": "number"
+   },
+   "size": {
+    "type": "string",
+    "options": [
+     "sm",
+     "md"
+    ]
+   },
+   "prefix": {},
+   "variant": {
+    "options": [
+     "primary",
+     "secondary",
+     "tertiary",
+     "ghost"
+    ]
+   },
+   "maxValue": {}
+  },
+  "src": "VueComponentStory({\n  template: `\n    <PvCounterBadge v-bind=\"args\" />\n  `,\n  components: {\n    PvCounterBadge\n  },\n  args: {\n    value: 20,\n    size: \"md\"\n  }\n})",
+  "comp": 1
+ }
+}
