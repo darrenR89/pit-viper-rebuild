@@ -108,12 +108,48 @@ a.card span{font-size:15px;color:var(--mute)}
 .hero-c .stats .cta{margin:0}
 .stats .nums>div{opacity:1;color:rgba(255,255,255,.8)}
 @media(max-width:860px){.hero-c .stats .cta{width:auto}}
+.hero{position:relative;overflow:hidden}
+.hero-in{position:relative;z-index:1}
+.hero-bg{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 46% 60% at 50% 52%,transparent 0,#000 78%);mask-image:radial-gradient(ellipse 46% 60% at 50% 52%,transparent 0,#000 78%)}
+.win{position:absolute;width:360px;background:rgba(1,38,43,.55);border:1px solid rgba(255,255,255,.1);border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.25);font:12.5px/1.7 "JetBrains Mono",monospace;color:rgba(255,255,255,.55);opacity:.9}
+.win .bar{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.08);font-size:11px;color:rgba(255,255,255,.4)}
+.win .bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18)}
+.win .bar span{margin-left:8px}
+.win pre{margin:0;padding:12px 14px;background:none;border:0;font:inherit;white-space:pre;color:inherit}
+.win .t{color:#7fded5}.win .a{color:#c9b8f5}.win .s{color:#f2c46d}.win .x{color:#ff8a66}.win .ok{color:#95C54C}.win .m{color:rgba(255,255,255,.3)}
+.win .del{display:block;background:rgba(255,71,26,.14);margin:0 -14px;padding:0 14px}
+.win .ins{display:block;background:rgba(54,197,186,.14);margin:0 -14px;padding:0 14px}
+.w1{top:96px;left:-40px;transform:rotate(-3deg)}
+.w2{top:96px;right:-60px;transform:rotate(2.5deg)}
+.w3{bottom:40px;left:3%;transform:rotate(2deg)}
+.w4{bottom:24px;right:2%;transform:rotate(-2deg)}
+@media(max-width:1100px){.w3,.w4{display:none}}
+@media(max-width:700px){.win{opacity:.25}.w1{top:150px;left:-120px}.w2{top:420px;right:-160px}}
 footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 @media(max-width:600px){.hero nav{margin-bottom:56px}.hero nav b{width:100%}}
 </style>
 </head>
 <body>
-<header class="hero pv-surface-brand-gradient"><div class="hero-in">
+<header class="hero pv-surface-brand-gradient">
+<div class="hero-bg" aria-hidden="true">
+<div class="win w1"><div class="bar"><i></i><i></i><i></i><span>pv-action-bar.html</span></div><pre><span class="del">&lt;<span class="t">pv-button</span> <span class="a">label</span>=<span class="s">"Button"</span> <span class="x">/&gt;</span></span><span class="del">&lt;<span class="t">pv-button</span> <span class="a">label</span>=<span class="s">"Button"</span> <span class="x">/&gt;</span></span><span class="ins">&lt;<span class="t">pv-button</span> <span class="a">label</span>=<span class="s">"Button"</span>&gt;&lt;/<span class="t">pv-button</span>&gt;</span><span class="ins">&lt;<span class="t">pv-button</span> <span class="a">label</span>=<span class="s">"Button"</span>&gt;&lt;/<span class="t">pv-button</span>&gt;</span></pre></div>
+<div class="win w2"><div class="bar"><i></i><i></i><i></i><span>pit-viper-v3.css</span></div><pre><span class="m">/* defined */</span>
+<span class="a">--color-text-brand</span>: <span class="s">#073A46</span>;
+<span class="a">--color-border</span>: <span class="s">#E7E7E7</span>;
+<span class="m">/* read, never defined */</span>
+<span class="x">var(--color-text-success, #59762E)</span>
+<span class="x">var(--color-border-critical, #E85E33)</span></pre></div>
+<div class="win w3"><div class="bar"><i></i><i></i><i></i><span>rebuild</span></div><pre><span class="m">$</span> npm i @turquoisehealth/pit-viper
+<span class="m">$</span> node scripts/compare-all.mjs
+<span class="ok">✓</span> 446 identical
+<span class="s">~</span> 27 style · 112 markup
+<span class="x">✕</span> 103 snippet refers outside</pre></div>
+<div class="win w4"><div class="bar"><i></i><i></i><i></i><span>pvx check</span></div><pre><span class="x">✕</span> colour literal  <span class="s">#FF471A</span>
+<span class="x">✕</span> unknown token   <span class="a">--color-text-red</span>
+<span class="x">✕</span> name            <span class="t">AskTqBuddy</span>
+<span class="ok">✓</span> name            <span class="t">pv-action-bar</span></pre></div>
+</div>
+<div class="hero-in">
 <nav><b>Pit Viper audit</b><a href="./storybook.html">Rebuilt Storybook</a><a href="./compare.html">Side by side</a><a href="./coinbase.html">Coinbase comparison</a><a href="https://github.com/darrenR89/pit-viper-rebuild">GitHub</a></nav>
 <div class="hero-c">
 <p class="eyebrow">Initial audit · Senior Design Engineer role</p>
