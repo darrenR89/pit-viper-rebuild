@@ -90,7 +90,7 @@ pre.code mark{background:#fde68a;color:#111;border-radius:2px;outline:1px solid 
     wrapped: 'Identical once the padding wrapper the live story adds is removed.',
     style: 'Same markup; some computed styles differ (listed below). Image heights often differ because image hosts were blocked when this was measured.',
     markup: 'The markup differs. This mixes real gaps with chart and grid rendering noise.',
-    incomplete: '"Show code" uses names it never defines, so the rebuild falls back to the bare component with the live args.',
+    incomplete: '"Show code" uses names it never defines, so it can\u2019t run exactly as written. Depending on where the name is used, the rebuild either falls back to the component with the live args or renders nothing.',
     notReleased: 'The component isn’t in the npm package, so it can’t be rebuilt.',
     bothEmpty: 'Renders nothing in either.',
     notCaptured: 'The live site refused repeated loads while measuring, so this one wasn’t compared. Both sides still render below.',
