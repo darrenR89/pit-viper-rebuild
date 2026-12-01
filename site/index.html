@@ -191,7 +191,9 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <p class="role">"Ensure components work naturally within Vue applications while remaining useful as native Web Components in HTML and other server-rendered product surfaces."</p>
 </div>
 <div class="sec-body">
-<p>The components themselves are fine here; this is about the snippets a team copies. 209 Web Component snippets use closing tags. 13 self-close instead, which works in Storybook because the snippet goes through Vue's template compiler. In plain HTML, which is what an HTMX page renders, there's no such thing as a self-closing custom element. The browser reads each <code>/&gt;</code> as an opening tag and nests everything after it inside. Nine of the 13 contain one element, so nothing visible happens. The other four (pv-action-bar ×2, pv-selectable-card, pv-widget) break when pasted.</p>
+<p>The role asks for components that work in Vue and as plain Web Components on server-rendered pages. The components already do both. The gap is in the example code Storybook gives a team to copy.</p>
+<p>Most Web Component examples (209) write each tag with an opening and a closing tag. Thirteen use a Vue shorthand instead, a tag that closes itself with <code>/&gt;</code>. Storybook runs every example through Vue, so they look fine there. A plain HTML page, such as one built with HTMX, doesn't understand the shorthand. It treats each tag as still open and puts the next element inside it.</p>
+<p>For nine of the 13 that does no harm, because there's only one element. For the other four (pv-action-bar ×2, pv-selectable-card and pv-widget), a developer pastes the example and gets a broken layout, with nothing telling them why.</p>
 <p class="lbl">pv-action-bar, "Show code" today</p>
 <pre><code>&lt;pv-button label="Button" variant="ghost" /&gt;
 &lt;pv-button label="Button" variant="ghost" /&gt;
