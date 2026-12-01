@@ -267,7 +267,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <ul>
 <li><b>Names.</b> Components should be <code>pv-name</code> / <code>PvName</code>. Most are, but AskTqBuddy, TqLoader and "AskTQ Chat" aren't.</li>
 <li><b>Classes.</b> PVX uses <code>name__part</code> and <code>name--variant</code>, while core uses plain hyphens (<code>pv-button-small</code>) for 612 of 621 classes. An extension that graduates would have to rename its classes, or core would end up with two styles.</li>
-<li><b>Color.</b> PVX rejects hex values and any <code>var()</code> that isn't a real token. Core has 946 hex values and reads 27 tokens it never defines.</li>
+<li><b>Color.</b> PVX rejects hex values in component CSS and any <code>var()</code> that isn't a real token. Core's 143 token definitions are fine, since that's where hex belongs. But 139 component rules use a raw hex value, 673 more use one as a <code>var()</code> fallback where PVX expects another token, and 27 tokens are read but never defined.</li>
 </ul>
 </div>
 </div>
