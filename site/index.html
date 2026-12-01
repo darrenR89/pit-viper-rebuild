@@ -24,7 +24,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-
 .stats div{font-size:14px;opacity:.85}
 .stats b{display:block;font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-.02em;color:#fff;opacity:1;line-height:1.1}
 main{max-width:1112px;margin:0 auto;padding:56px 16px 80px}
-main>*{max-width:720px}
 .meta{color:var(--mute);font-size:14px;margin:0 0 32px}
 h3{font-size:18px;font-weight:700;margin:32px 0 8px}
 h2{font-size:26px;line-height:1.25;font-weight:700;margin:64px 0 12px;letter-spacing:-.015em}
@@ -45,6 +44,17 @@ li{margin-bottom:6px}
 .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;margin:4px 0 10px}
 .sw div{display:flex;align-items:center;gap:8px;font:12.5px "JetBrains Mono",monospace}
 .sw i{width:20px;height:20px;border-radius:4px;border:1px solid var(--rule);flex:none}
+.cta{margin:0 0 44px}
+.cta a{display:inline-block;background:#fff;color:var(--color-text-brand,#073A46);font-weight:600;font-size:15px;padding:11px 20px;border-radius:6px;text-decoration:none}
+.cta a:hover{background:var(--color-background-highlight,#E4F8F6)}
+.bd{font-size:15px}
+.bd th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);padding:8px 16px 8px 0;border-bottom:1px solid var(--rule)}
+.bd td{padding:10px 16px 10px 0;vertical-align:top;text-align:left}
+.bd td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bd th.n{text-align:right}
+.bd tr.total td{font-weight:600;border-bottom:none}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.bd th:nth-child(3),.bd td:nth-child(3){display:none}}
 footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 @media(max-width:600px){.hero nav{margin-bottom:56px}.hero nav b{width:100%}}
 </style>
@@ -55,6 +65,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <p class="eyebrow">Initial audit · Senior Design Engineer role</p>
 <h1>Pit Viper's documentation, rebuilt from npm</h1>
 <p class="lede">I used Pit Viper the way a product team would and rebuilt every public story from the published package, to see where the docs and the code disagree.</p>
+<p class="cta"><a href="#breakdown">See full breakdown</a></p>
 <div class="stats"><div><b>900</b>stories rebuilt</div><div><b>446</b>render identically</div><div><b>3</b>documentation fixes</div></div>
 </div></header>
 <main>
@@ -129,16 +140,19 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 </ul>
 <p>What I couldn't do from outside is the other half of the role: turning a recurring product pattern into a component, and refining a critical workflow. Both need the product, and they're what I'd most like to talk about.</p>
 
-<h2>Appendix: the 900 stories</h2>
-<table>
-<tr><td>Identical to the live story</td><td>446</td></tr>
-<tr><td>Same markup, small style differences</td><td>27</td></tr>
-<tr><td>Different markup</td><td>112</td></tr>
-<tr><td>Snippet refers to code outside the snippet</td><td>103</td></tr>
-<tr><td>Not in the package, or empty in both</td><td>10</td></tr>
-<tr><td>Couldn't load from the live site</td><td>202</td></tr>
-</table>
-<p class="small">"Different markup" mixes real gaps with chart and grid rendering noise. I haven't gone through all 112 by hand.</p>
+<h2 id="breakdown">Full breakdown: the 900 stories</h2>
+<p>Every story in the public Storybook, rebuilt from the npm package and compared with the live version. Open any of them in the <a href="./compare.html">side-by-side viewer</a>.</p>
+<div class="scroll"><table class="bd">
+<tr><th>Outcome</th><th class="n">Stories</th><th class="n">Share</th><th>What it means</th></tr>
+<tr><td>Identical to the live story</td><td class="n">446</td><td class="n">50%</td><td>Same markup and computed styles, from the npm package and the story's own snippet.</td></tr>
+<tr><td>Same markup, small style differences</td><td class="n">27</td><td class="n">3%</td><td>Structure matches; a few computed styles differ.</td></tr>
+<tr><td>Different markup</td><td class="n">112</td><td class="n">12%</td><td>Real documentation gaps mixed with chart and grid rendering noise. Not all reviewed by hand.</td></tr>
+<tr><td>Snippet refers to code outside the snippet</td><td class="n">103</td><td class="n">11%</td><td>The "Show code" uses names defined elsewhere in the story file, so a copy doesn't run as written.</td></tr>
+<tr><td>Not in the package</td><td class="n">7</td><td class="n">1%</td><td>Shown in Storybook, but not exported by 2.274.0.</td></tr>
+<tr><td>Empty in both</td><td class="n">3</td><td class="n">&lt;1%</td><td>Nothing rendered in the live story or the rebuild.</td></tr>
+<tr><td>Couldn't load from the live site</td><td class="n">202</td><td class="n">22%</td><td>My snapshot of the live site didn't capture these stories, so there was nothing to compare.</td></tr>
+<tr class="total"><td>Total</td><td class="n">900</td><td class="n">100%</td><td>446 of the 698 comparable stories (64%) are identical.</td></tr>
+</table></div>
 
 <footer>
 <a href="./storybook.html">The rebuilt Storybook</a> renders every story from the npm package. <a href="./compare.html">Side by side</a> shows each one next to the live story, with its snippet and a highlighted diff. <a href="./coinbase.html">What Pit Viper's Storybook could borrow from Coinbase's</a> is a companion note. Code and data: <a href="https://github.com/darrenR89/pit-viper-rebuild">github.com/darrenR89/pit-viper-rebuild</a>.<br>Only public sources were used. The Inter font and logo images were blocked where I ran it, so small height differences are ignored.
