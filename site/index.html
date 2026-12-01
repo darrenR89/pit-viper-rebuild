@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .hero{color:#fff;padding:0 16px}
-.hero-in{max-width:1080px;margin:0 auto;padding:28px 0 72px}
+.hero-in{max-width:1080px;margin:0 auto;padding:120px 0 88px}
 .hero nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;font-size:14px;font-weight:500;margin-bottom:88px}
 .hero nav b{margin-right:auto;font-weight:700;letter-spacing:.02em}
 .hero nav a{color:#fff;opacity:.85;text-decoration:none}
@@ -142,7 +142,6 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <span class="ok">✓</span> name            <span class="t">pv-action-bar</span></pre></div>
 </div>
 <div class="hero-in">
-<nav><b>Pit Viper audit</b><a href="./storybook.html">Rebuilt Storybook</a><a href="./compare.html">Side by side</a><a href="./coinbase.html">Coinbase comparison</a><a href="https://github.com/darrenR89/pit-viper-rebuild">GitHub</a></nav>
 <div class="hero-c">
 <p class="eyebrow">Initial audit · Senior Design Engineer role</p>
 <h1>Pit Viper's documentation, rebuilt from npm</h1>
@@ -154,7 +153,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <div class="split intro">
 <div>
 <p class="meta">@turquoisehealth/pit-viper 2.274.0 · tested 30 Nov – 1 Dec 2026 · public sources only</p>
-<p class="big">I installed the package from npm into a fresh Storybook, rebuilt all 900 public stories from their "Show code", and compared each with the live version.</p>
+<p class="big">I installed the package from npm into a fresh Storybook, rebuilt all 900 public stories from their "Show code", and compared each with the live version. The result is a <a href="./storybook.html">rebuilt Storybook</a> and a <a href="./compare.html">side-by-side viewer</a>.</p>
 <p>The components hold up well. 446 of the 698 stories I could compare render identically from the published package. Where they differ, it's almost always the documentation around the component, so that's what this audit covers. Each section starts from a line in the job description and ends with what I'd ship.</p>
 </div>
 <aside class="card toc">
@@ -227,7 +226,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <ul>
 <li><b>Implementation notes.</b> A short block for what the snippet can't show. PvRange's story sits in a 360px wrapper the snippet leaves out, so nothing says the slider fills its container (<a href="./compare.html#display-pvrange--default">example</a>). 17 PvDataTable stories hide <code>createMockServerConfig()</code>, which is the server data shape a team has to build.</li>
 <li><b>One name per size.</b> Vue's <code>size="md"</code> renders the class <code>pv-button-small</code>, and the default size isn't documented.</li>
-<li><b>Mark what isn't released.</b> <code>AskTqChat</code>, <code>PvTableOverlayMenuItemRenderer</code> and <code>PvSelect</code> are in Storybook but not in the package. An Alpha folder, as Coinbase uses, and the package version on each page would make that clear.</li>
+<li><b>Mark what isn't released.</b> <code>AskTqChat</code>, <code>PvTableOverlayMenuItemRenderer</code> and <code>PvSelect</code> are in Storybook but not in the package. An Alpha folder, as <a href="./coinbase.html">Coinbase uses</a>, and the package version on each page would make that clear.</li>
 </ul>
 </div>
 </section>
@@ -261,7 +260,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <h2>Why this is the work I'd want to do</h2>
 <div class="cards c3">
 <div class="card"><h4>I start from the consumer</h4><p>Every finding here came from doing what a product engineer would: installing from npm, pasting a snippet into an HTMX page, looking for the error color.</p></div>
-<div class="card"><h4>I build the tool, then use it</h4><p>The rebuild and the <a href="./compare.html">side-by-side viewer</a> already exist and could run in CI from the first week.</p></div>
+<div class="card"><h4>I build the tool, then use it</h4><p>The rebuild and the <a href="./compare.html">side-by-side viewer</a> already exist, with the <a href="https://github.com/darrenR89/pit-viper-rebuild">code on GitHub</a>, and could run in CI from the first week.</p></div>
 <div class="card"><h4>I fix things at the right level</h4><p>A lint rule instead of 13 hand edits. Tokens instead of a hex per component. The team's own PVX rules applied to core, instead of new rules.</p></div>
 </div>
 <p>What I couldn't do from outside is the other half of the role: turning a recurring product pattern into a component, and refining a critical workflow. Both need the product, and they're what I'd most like to talk about.</p>
