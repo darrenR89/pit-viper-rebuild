@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pit Viper Design System Audit</title>
-<link rel="stylesheet" href="./pv-css/pit-viper-v3.css">
+<link rel="stylesheet" href="/pv-css/pit-viper-v3.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -117,10 +117,16 @@ a.card span{font-size:15px;color:var(--mute)}
 @media(max-width:1100px){.w3,.w4{display:none}}
 @media(max-width:700px){.win{width:360px;font-size:12.5px}.w1{top:150px;left:-160px}.w2{top:420px;right:-200px}}
 @media(max-width:600px){.bd th:nth-child(3),.bd td:nth-child(3){display:none}.bd th,.bd td{padding:10px}.bd-c td.n:nth-child(2){min-width:72px}}
-.stack{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:20px 0 6px;gap:2px;background:#fff}
-.seg{display:flex;align-items:center;justify-content:center;min-width:3px;color:#073A46;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
-.stack-ax{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin:0 0 24px}
+.dist{margin:20px 0 28px}
 .sw-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:10px;vertical-align:0}
+.pvc{display:block}
+.pvc h4{font-size:16px;margin:0 0 8px}
+.pvc p:last-child{margin-bottom:0}
+.pvc.link b{display:block;color:var(--accent);margin-bottom:6px}
+.pvc.link span{font-size:15px;color:var(--mute)}
+.sec.pv-split-host{display:block}
+.pv-split-host .sec-side{padding-right:32px}
+.pv-split-host .sec-body{padding-left:40px}
 footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 @media(max-width:600px){.hero nav{margin-bottom:56px}.hero nav b{width:100%}}
 </style>
@@ -160,7 +166,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <p class="big">I installed the package from npm into a fresh Storybook, rebuilt all 900 public stories from their "Show code", and compared each with the live version. The result is a <a href="./storybook.html">rebuilt Storybook</a> and a <a href="./compare.html">side-by-side viewer</a>.</p>
 <p>The components hold up well. 446 of the 698 stories I could compare render identically from the published package. Where they differ, it's almost always the documentation around the component, so that's what this audit covers. Each section starts from a line in the job description and ends with what I'd ship.</p>
 </div>
-<aside class="card toc">
+<aside class="toc pvc" data-pv-card>
 <p class="ship-h">In this audit</p>
 <ol>
 <li><a href="#wc">Web Component docs that work in plain HTML</a></li>
@@ -171,7 +177,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 </aside>
 </div>
 
-<section class="sec" id="wc">
+<section class="sec" data-pv-split id="wc">
 <div class="sec-side"><span class="num">1</span><h2>Web Component docs that work in plain HTML</h2>
 <p class="role">"Ensure components work naturally within Vue applications while remaining useful as native Web Components in HTML and other server-rendered product surfaces."</p>
 </div>
@@ -195,7 +201,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 </div>
 </section>
 
-<section class="sec" id="standards">
+<section class="sec" data-pv-split id="standards">
 <div class="sec-side"><span class="num">2</span><h2>Documentation standards for Storybook</h2>
 <p class="role">"Improve the documentation…" · "Product engineers can ship high-quality experiences more quickly because our design system gives them stronger defaults."</p>
 </div>
@@ -215,9 +221,9 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <p>The stylesheet already uses names like <code>--color-text-success</code> and <code>--color-border-critical</code>. They just aren't defined, so every component falls back to its own hex.</p>
 <p class="lbl">Others put this page first</p>
 <div class="cards c3">
-<a class="card link" href="https://cds-storybook.coinbase.com/?path=/story/colors--default"><b>Coinbase</b><span>Colors is first in the sidebar, with every token grouped by role.</span></a>
-<a class="card link" href="https://vibe.monday.com/?path=/docs/foundations-colors--colors"><b>monday.com Vibe</b><span>Every token gets a one-line rule for when to use it.</span></a>
-<a class="card link" href="https://workday.github.io/canvas-tokens/?path=/docs/tokens-system-color-foreground--docs"><b>Workday Canvas</b><span>A page per role, with the code to use each token.</span></a>
+<div class="pvc link" data-pv-card data-href="https://cds-storybook.coinbase.com/?path=/story/colors--default"><b>Coinbase</b><span>Colors is first in the sidebar, with every token grouped by role.</span></div>
+<div class="pvc link" data-pv-card data-href="https://vibe.monday.com/?path=/docs/foundations-colors--colors"><b>monday.com Vibe</b><span>Every token gets a one-line rule for when to use it.</span></div>
+<div class="pvc link" data-pv-card data-href="https://workday.github.io/canvas-tokens/?path=/docs/tokens-system-color-foreground--docs"><b>Workday Canvas</b><span>A page per role, with the code to use each token.</span></div>
 </div>
 <div class="ship"><p class="ship-h">What I'd ship</p>
 <p>A Colors page at the top of Storybook, grouped by role, with a one-line rule per token. Then define the status tokens it shows are missing:</p>
@@ -235,17 +241,17 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 </div>
 </section>
 
-<section class="sec" id="release">
+<section class="sec" data-pv-split id="release">
 <div class="sec-side"><span class="num">3</span><h2>Catch it before release, with the PVX rules</h2>
 <p class="role">"Accessibility, visual consistency, and interaction issues are caught and resolved before release."</p>
 </div>
 <div class="sec-body">
 <p>Two checks would catch most of this automatically.</p>
 <div class="cards c2">
-<div class="card"><h4>Rebuild every story from npm</h4>
+<div class="pvc" data-pv-card><h4>Rebuild every story from npm</h4>
 <p>My rebuild installs the package, renders each story from its own "Show code" and diffs it against the live Storybook (<a href="./compare.html">side-by-side viewer</a>). It's how I found the self-closing tags, the unreleased components, and snippets that can't run as written. For example, PvQuestion's multi-question story uses <code>options</code> without defining it, so a copy renders nothing (<a href="./compare.html#ai-pvquestion--multi-question-flow">example</a>).</p>
 </div>
-<div class="card"><h4>Run the PVX rules against core</h4>
+<div class="pvc" data-pv-card><h4>Run the PVX rules against core</h4>
 <p>The 3.0 alpha's PVX checker already sets rules for extensions that product teams build. Core doesn't meet them yet:</p>
 <ul>
 <li><b>Names.</b> Components should be <code>pv-name</code> / <code>PvName</code>. Most are, but AskTqBuddy, TqLoader and "AskTQ Chat" aren't.</li>
@@ -263,9 +269,9 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <section class="why">
 <h2>Why this is the work I'd want to do</h2>
 <div class="cards c3">
-<div class="card"><h4>I start from the consumer</h4><p>Every finding here came from doing what a product engineer would: installing from npm, pasting a snippet into an HTMX page, looking for the error color.</p></div>
-<div class="card"><h4>I build the tool, then use it</h4><p>The rebuild and the <a href="./compare.html">side-by-side viewer</a> already exist, with the <a href="https://github.com/darrenR89/pit-viper-rebuild">code on GitHub</a>, and could run in CI from the first week.</p></div>
-<div class="card"><h4>I fix things at the right level</h4><p>A lint rule instead of 13 hand edits. Tokens instead of a hex per component. The team's own PVX rules applied to core, instead of new rules.</p></div>
+<div class="pvc" data-pv-card><h4>I start from the consumer</h4><p>Every finding here came from doing what a product engineer would: installing from npm, pasting a snippet into an HTMX page, looking for the error color.</p></div>
+<div class="pvc" data-pv-card><h4>I build the tool, then use it</h4><p>The rebuild and the <a href="./compare.html">side-by-side viewer</a> already exist, with the <a href="https://github.com/darrenR89/pit-viper-rebuild">code on GitHub</a>, and could run in CI from the first week.</p></div>
+<div class="pvc" data-pv-card><h4>I fix things at the right level</h4><p>A lint rule instead of 13 hand edits. Tokens instead of a hex per component. The team's own PVX rules applied to core, instead of new rules.</p></div>
 </div>
 <p>What I couldn't do from outside is the other half of the role: turning a recurring product pattern into a component, and refining a critical workflow. Both need the product, and they're what I'd most like to talk about.</p>
 </section>
@@ -274,18 +280,17 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <h2>Full breakdown: the 900 stories</h2>
 <p>Every story in the public Storybook, rebuilt from the npm package and compared with the live version. Open any of them in the <a href="./compare.html">side-by-side viewer</a>.</p>
 
-<div class="stack" role="img" aria-label="900 stories: 446 identical to the live story, 27 same markup, small style differences, 112 different markup, 103 snippet refers to code outside the snippet, 7 not in the package, 3 empty in both, 202 couldn't load from the live site"><span class="seg" style="flex:446;background:#36C5BA" title="Identical to the live story: 446">446</span><span class="seg" style="flex:27;background:#F2AD0D" title="Same markup, small style differences: 27"></span><span class="seg" style="flex:112;background:#FF7A4E" title="Different markup: 112">112</span><span class="seg" style="flex:103;background:#C97AEB" title="Snippet refers to code outside the snippet: 103">103</span><span class="seg" style="flex:7;background:#7C8AF4" title="Not in the package: 7"></span><span class="seg" style="flex:3;background:#6E6962" title="Empty in both: 3"></span><span class="seg" style="flex:202;background:#D9D5CE" title="Couldn't load from the live site: 202">202</span></div>
-<div class="stack-ax"><span>0</span><span>450</span><span>900 stories</span></div>
+<div id="pv-dist" class="dist" data-values="446,27,112,103,7,3,202" role="img" aria-label="900 stories: 446 identical, 27 style differences, 112 different markup, 103 snippet refers outside, 7 not in the package, 3 empty in both, 202 not loaded"></div>
 <div class="scroll"><table class="bd bd-a">
 <thead><tr><th>Outcome</th><th class="n">Stories</th><th class="n">Share</th><th>What it means</th></tr></thead>
 <tbody>
-<tr><td><i class="sw-dot" style="background:#36C5BA"></i>Identical to the live story</td><td class="n">446</td><td class="n">50%</td><td>Same markup and computed styles, from the npm package and the story's own snippet.</td></tr>
-<tr><td><i class="sw-dot" style="background:#F2AD0D"></i>Same markup, small style differences</td><td class="n">27</td><td class="n">3%</td><td>Structure matches; a few computed styles differ.</td></tr>
-<tr><td><i class="sw-dot" style="background:#FF7A4E"></i>Different markup</td><td class="n">112</td><td class="n">12%</td><td>Real documentation gaps mixed with chart and grid rendering noise. Not all reviewed by hand.</td></tr>
-<tr><td><i class="sw-dot" style="background:#C97AEB"></i>Snippet refers to code outside the snippet</td><td class="n">103</td><td class="n">11%</td><td>The "Show code" uses names defined elsewhere in the story file, so a copy doesn't run as written.</td></tr>
-<tr><td><i class="sw-dot" style="background:#7C8AF4"></i>Not in the package</td><td class="n">7</td><td class="n">1%</td><td>Shown in Storybook, but not exported by 2.274.0.</td></tr>
-<tr><td><i class="sw-dot" style="background:#6E6962"></i>Empty in both</td><td class="n">3</td><td class="n">&lt;1%</td><td>Nothing rendered in the live story or the rebuild.</td></tr>
-<tr><td><i class="sw-dot" style="background:#D9D5CE"></i>Couldn't load from the live site</td><td class="n">202</td><td class="n">22%</td><td>My snapshot of the live site didn't capture these stories, so there was nothing to compare.</td></tr>
+<tr><td><i class="sw-dot pv-data-surface-visualization-1"></i>Identical to the live story</td><td class="n">446</td><td class="n">50%</td><td>Same markup and computed styles, from the npm package and the story's own snippet.</td></tr>
+<tr><td><i class="sw-dot pv-data-surface-visualization-2"></i>Same markup, small style differences</td><td class="n">27</td><td class="n">3%</td><td>Structure matches; a few computed styles differ.</td></tr>
+<tr><td><i class="sw-dot pv-data-surface-visualization-3"></i>Different markup</td><td class="n">112</td><td class="n">12%</td><td>Real documentation gaps mixed with chart and grid rendering noise. Not all reviewed by hand.</td></tr>
+<tr><td><i class="sw-dot pv-data-surface-visualization-4"></i>Snippet refers to code outside the snippet</td><td class="n">103</td><td class="n">11%</td><td>The "Show code" uses names defined elsewhere in the story file, so a copy doesn't run as written.</td></tr>
+<tr><td><i class="sw-dot pv-data-surface-visualization-5"></i>Not in the package</td><td class="n">7</td><td class="n">1%</td><td>Shown in Storybook, but not exported by 2.274.0.</td></tr>
+<tr><td><i class="sw-dot pv-data-surface-visualization-6"></i>Empty in both</td><td class="n">3</td><td class="n">&lt;1%</td><td>Nothing rendered in the live story or the rebuild.</td></tr>
+<tr><td><i class="sw-dot pv-data-surface-visualization-7"></i>Couldn't load from the live site</td><td class="n">202</td><td class="n">22%</td><td>My snapshot of the live site didn't capture these stories, so there was nothing to compare.</td></tr>
 <tr class="total"><td>Total</td><td class="n">900</td><td class="n">100%</td><td>446 of the 698 comparable stories (64%) are identical.</td></tr>
 </tbody>
 </table></div>
@@ -316,5 +321,6 @@ window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimation
 window.addEventListener('resize',run);run();
 })();
 </script>
+<script type="module" src="./main.js"></script>
 </body>
 </html>

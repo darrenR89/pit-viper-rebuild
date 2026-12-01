@@ -7,7 +7,7 @@
   "scripts": {
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o storybook-static",
-    "build-site": "npm run build-storybook && node scripts/cover.mjs",
+    "build-site": "npm run build-storybook && node scripts/build-cover.mjs && node scripts/cover.mjs",
     "compare": "node scripts/compare.mjs",
     "generate": "node scripts/generate-stories.mjs",
     "snapshot": "node scripts/snapshot-rebuild.mjs",
