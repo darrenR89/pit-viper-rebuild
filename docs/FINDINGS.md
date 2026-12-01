@@ -17,7 +17,7 @@ Of the 660 stories I could capture from the live site, **407 match exactly**: 33
 | Renders nothing in either | 1 | 1 | 0 |
 | Live snapshot not captured (site throttled repeated loads) | 240 | 176 | 64 |
 
-Per-story results are in `out/report-all.md` and `out/report-all.json`.
+Results by title are in [report-all.md](report-all.md). `npm run compare-all` writes the per-story detail to `out/report-all.json`.
 
 **The components themselves are solid.** Web Components match almost everywhere: 150 of 165 captured. Most problems are in the stories' "Show code", not in the package.
 

@@ -142,4 +142,5 @@ const md = [
   '',
 ].join('\n');
 writeFileSync(join(ROOT, 'out/report-all.md'), md);
+writeFileSync(join(ROOT, 'docs/report-all.md'), md);
 console.log(totals.all);
