@@ -145,6 +145,8 @@ const viewer = rows.map((r) => ({
   id: r.id, t: r.title, n: r.name, k: r.kind, o: r.outcome,
   f: storyMap[r.id]?.file, e: storyMap[r.id]?.exportName,
   x: r.missing.length ? r.missing : undefined,
+  re: !(mine[r.id]?.h || '').trim() || undefined,
+  le: (live[r.id] && !live[r.id].fail && !(live[r.id].h || '').trim()) || undefined,
   s: r.outcome !== 'style' ? undefined : (r.styleDiffs || []).slice(0, 4).map((d) => `${d.element} ${d.field}: ${d.live} → ${d.rebuild}`),
 }));
 writeFileSync(join(ROOT, 'public/compare-data.json'), JSON.stringify({ outcomes: OUTCOMES, generated: new Date().toISOString().slice(0, 10), rows: viewer }));
