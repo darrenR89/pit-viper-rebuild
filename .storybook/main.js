@@ -10,5 +10,7 @@ export default {
     { from: `${PV}/pv-components/dist/web`, to: '/pv-web' },
     // Served as a file so it can be loaded with <link>; see preview.js.
     { from: `${PV}/_site/assets/css`, to: '/pv-css' },
+    // compare.html: live and rebuilt stories side by side.
+    { from: '../public', to: '/' },
   ],
 };

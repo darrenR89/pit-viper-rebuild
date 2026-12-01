@@ -116,6 +116,17 @@ for (const r of rows) for (const n of r.missing) (missingIds[n] ||= []).push(r.i
 const styleFields = {};
 for (const r of rows) for (const d of r.styleDiffs || []) styleFields[d.field] = (styleFields[d.field] || 0) + 1;
 
+
+// Data for public/compare.html, the side-by-side viewer served with the Storybook build.
+const storyMap = read('reference/story-map.json');
+const viewer = rows.map((r) => ({
+  id: r.id, t: r.title, n: r.name, k: r.kind, o: r.outcome,
+  f: storyMap[r.id]?.file, e: storyMap[r.id]?.exportName,
+  x: r.missing.length ? r.missing : undefined,
+  s: r.outcome !== 'style' ? undefined : (r.styleDiffs || []).slice(0, 4).map((d) => `${d.element} ${d.field}: ${d.live} → ${d.rebuild}`),
+}));
+writeFileSync(join(ROOT, 'public/compare-data.json'), JSON.stringify({ outcomes: OUTCOMES, generated: new Date().toISOString().slice(0, 10), rows: viewer }));
+
 writeFileSync(join(ROOT, 'out/report-all.json'), JSON.stringify({ totals, missingIds, styleFields, rows }, null, 1));
 
 const md = [
