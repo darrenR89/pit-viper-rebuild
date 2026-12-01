@@ -1,0 +1,6 @@
+{
+  "framework": "storybook",
+  "installCommand": "npm install",
+  "buildCommand": "npm run build-storybook",
+  "outputDirectory": "storybook-static"
+}
