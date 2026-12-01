@@ -7,10 +7,18 @@
   "scripts": {
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o storybook-static",
-    "compare": "node scripts/compare.mjs"
+    "compare": "node scripts/compare.mjs",
+    "generate": "node scripts/generate-stories.mjs",
+    "snapshot": "node scripts/snapshot-rebuild.mjs",
+    "compare-all": "node scripts/compare-all.mjs"
   },
   "dependencies": {
     "@turquoisehealth/pit-viper": "2.274.0",
+    "ag-charts-enterprise": "^12.3.1",
+    "ag-charts-vue3": "^12.3.1",
+    "ag-grid-community": "^35.3.1",
+    "ag-grid-enterprise": "^35.3.1",
+    "ag-grid-vue3": "^35.3.1",
     "vue": "^3.5.46"
   },
   "devDependencies": {

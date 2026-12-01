@@ -3,6 +3,13 @@
 // fails to resolve. A relative node_modules path is the only way in.
 import '../node_modules/@turquoisehealth/pit-viper/_site/assets/css/pit-viper-v3.css';
 
+import { setup } from '@storybook/vue3-vite';
+
+// Web Component stories use <pv-*> tags in Vue templates. Tell Vue they are custom elements.
+setup((app) => {
+  app.config.compilerOptions.isCustomElement = (tag) => tag.startsWith('pv-') || tag === 'ask-tq-buddy';
+});
+
 const SPRITE_URL = '/pv-assets/sprite-v2.svg';
 
 async function injectSprite() {
