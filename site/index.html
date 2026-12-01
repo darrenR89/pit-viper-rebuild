@@ -4,50 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pit Viper Docs Audit</title>
+<link rel="stylesheet" href="./pv-css/pit-viper-v3.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--ink:#111;--mute:#5b625f;--rule:#e4e7e5;--code:#f6f7f6;--accent:#00875a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1211;--ink:#e8ebe9;--mute:#9aa39f;--rule:#252b28;--code:#171c1a;--accent:#3fcf95}}
-:root[data-theme="dark"]{--bg:#0f1211;--ink:#e8ebe9;--mute:#9aa39f;--rule:#252b28;--code:#171c1a;--accent:#3fcf95}
+:root{--bg:var(--color-background-body,#FDFDFC);--ink:var(--color-text-body,#121313);--mute:var(--color-text-tertiary,#6E6962);--rule:var(--color-border,#E7E7E7);--code:var(--color-background-accent,#F9F8F6);--accent:var(--color-text-brand,#073A46);--teal:var(--color-text-teal,#36C5BA)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:56px 16px 80px}
-h1{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.015em;margin:0 0 8px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.hero{color:#fff;padding:0 16px}
+.hero-in{max-width:1080px;margin:0 auto;padding:28px 0 72px}
+.hero nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;font-size:14px;font-weight:500;margin-bottom:88px}
+.hero nav b{margin-right:auto;font-weight:700;letter-spacing:.02em}
+.hero nav a{color:#fff;opacity:.85;text-decoration:none}
+.hero nav a:hover{opacity:1;text-decoration:underline}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 20px}
+.hero h1{font-size:clamp(44px,8.4vw,104px);line-height:.98;font-weight:800;letter-spacing:-.035em;margin:0 0 28px;max-width:12ch}
+.hero .lede{font-size:clamp(18px,2vw,21px);line-height:1.55;max-width:44ch;opacity:.88;margin:0 0 44px}
+.stats{display:flex;flex-wrap:wrap;gap:20px 56px;border-top:1px solid rgba(255,255,255,.18);padding-top:28px}
+.stats div{font-size:14px;opacity:.85}
+.stats b{display:block;font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-.02em;color:#fff;opacity:1;line-height:1.1}
+main{max-width:1112px;margin:0 auto;padding:56px 16px 80px}
+main>*{max-width:720px}
 .meta{color:var(--mute);font-size:14px;margin:0 0 32px}
-h3{font-size:17px;font-weight:700;margin:28px 0 8px}
-h2{font-size:20px;font-weight:700;margin:48px 0 8px;letter-spacing:-.01em}
+h3{font-size:18px;font-weight:700;margin:32px 0 8px}
+h2{font-size:26px;line-height:1.25;font-weight:700;margin:64px 0 12px;letter-spacing:-.015em}
 p{margin:0 0 14px}
-a{color:var(--accent)}
+a{color:var(--accent);text-decoration-color:var(--teal);text-underline-offset:2px}
 code{font:14px "JetBrains Mono",monospace;font-variant-ligatures:none}
-pre{background:var(--code);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;margin:0 0 4px;font:13px/1.6 "JetBrains Mono",monospace;font-variant-ligatures:none;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin:0 0 4px;font:13px/1.6 "JetBrains Mono",monospace;font-variant-ligatures:none;white-space:pre-wrap;overflow-wrap:anywhere}
 pre code{font:inherit}
 .lbl{font-size:13px;color:var(--mute);margin:16px 0 6px}
 .c{color:var(--mute)}
 table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 6px}
-td{padding:6px 0;border-bottom:1px solid var(--rule)}
+td{padding:8px 0;border-bottom:1px solid var(--rule)}
 td:last-child{text-align:right;font-variant-numeric:tabular-nums;padding-left:16px}
 .small{font-size:14px;color:var(--mute)}
-.role{font-size:14px;color:var(--mute);border-left:3px solid var(--rule);padding-left:12px;margin:0 0 14px;font-style:italic}
+.role{font-size:14px;color:var(--mute);border-left:3px solid var(--teal);padding-left:12px;margin:0 0 16px;font-style:italic}
 ul{padding-left:20px;margin:0 0 14px}
 li{margin-bottom:6px}
 .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;margin:4px 0 10px}
 .sw div{display:flex;align-items:center;gap:8px;font:12.5px "JetBrains Mono",monospace}
 .sw i{width:20px;height:20px;border-radius:4px;border:1px solid var(--rule);flex:none}
-nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:-24px 0 36px}
-nav.top a{text-decoration:none;font-weight:600}
-nav.top a:hover{text-decoration:underline}
 footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+@media(max-width:600px){.hero nav{margin-bottom:56px}.hero nav b{width:100%}}
 </style>
 </head>
 <body>
+<header class="hero pv-surface-brand-gradient"><div class="hero-in">
+<nav><b>Pit Viper audit</b><a href="./storybook.html">Rebuilt Storybook</a><a href="./compare.html">Side by side</a><a href="./coinbase.html">Coinbase comparison</a><a href="https://github.com/darrenR89/pit-viper-rebuild">GitHub</a></nav>
+<p class="eyebrow">Initial audit · Senior Design Engineer role</p>
+<h1>Pit Viper's documentation, rebuilt from npm</h1>
+<p class="lede">I used Pit Viper the way a product team would and rebuilt every public story from the published package, to see where the docs and the code disagree.</p>
+<div class="stats"><div><b>900</b>stories rebuilt</div><div><b>446</b>render identically</div><div><b>3</b>documentation fixes</div></div>
+</div></header>
 <main>
-<nav class="top"><a href="./storybook.html">Rebuilt Storybook</a><a href="./compare.html">Side by side</a><a href="./coinbase.html">Coinbase comparison</a><a href="https://github.com/darrenR89/pit-viper-rebuild">GitHub</a></nav>
-<h1>An initial audit of Pit Viper's documentation</h1>
-<p class="meta">For the Senior Design Engineer role · @turquoisehealth/pit-viper 2.274.0 · 30 Nov – 1 Dec 2026</p>
-
-<p>I wanted to see Pit Viper the way a product team does, so I used it like one. I installed the package from npm into a fresh Storybook, rebuilt all 900 public stories from their "Show code", and compared each with the live version.</p>
-<p>The components hold up well. 446 of the 698 stories I could compare render identically from the published package. Where they differ, it's almost always the documentation around the component, so that's what this audit covers. It's a first pass from public sources only. Each section starts from a line in the job description and ends with what I'd ship.</p>
+<p class="meta">@turquoisehealth/pit-viper 2.274.0 · tested 30 Nov – 1 Dec 2026 · public sources only</p>
+<p>I installed the package from npm into a fresh Storybook, rebuilt all 900 public stories from their "Show code", and compared each with the live version.</p>
+<p>The components hold up well. 446 of the 698 stories I could compare render identically from the published package. Where they differ, it's almost always the documentation around the component, so that's what this audit covers. Each section starts from a line in the job description and ends with what I'd ship.</p>
 
 <h2>1. Web Component docs that work in plain HTML</h2>
 <p class="role">"Ensure components work naturally within Vue applications while remaining useful as native Web Components in HTML and other server-rendered product surfaces."</p>
