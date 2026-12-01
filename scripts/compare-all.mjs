@@ -188,6 +188,8 @@ for (const r of rows) {
   const L = live[r.id] || {}; const R = mine[r.id] || {};
   let lh = norm(L.h), rh = norm(R.h);
   [lh, rh] = cutToCommon(lh, rh, (L.h || '').length >= 5990, (R.h || '').length >= 5990);
+  // For a wrapped story, show the diff without the live story's padding wrapper.
+  if (r.outcome === 'wrapped') { const u = unwrap(lh, L.s); if (u && rh.startsWith(u.h.slice(0, 50))) lh = u.h; }
   const diff = lh && rh && lh !== rh ? lineDiff(pretty(lh), pretty(rh)) : null;
   writeFileSync(join(ROOT, `public/compare/${r.id}.json`), JSON.stringify({
     src: meta[r.id].src || '',

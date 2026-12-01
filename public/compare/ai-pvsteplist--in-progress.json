@@ -1,1 +1,1 @@
-{"src":"{\n  args: {\n    inProgress: true\n  }\n}","diff":[["-","<div style=\"width: min(640px, 100%); padding: 16px\">"],[" ","<ol class=\"pv-step-list\" role=\"list\">"],[" ","  <li class=\"pv-step\" data-status=\"complete\">"],[" ","    <span aria-hidden=\"true\" class=\"pv-step-marker\">"],["~",51],[" ","    </div>"],[" ","  </li>"],[" ","</ol>"],["-","</div>"]],"same":false,"truncated":false}
+{"src":"{\n  args: {\n    inProgress: true\n  }\n}","diff":null,"same":true,"truncated":false}
