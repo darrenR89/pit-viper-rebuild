@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pit Viper Design System Audit</title>
+<link rel="stylesheet" href="/pv-css/pit-viper-v3.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:var(--color-background-body);--ink:var(--color-text-body);--mute:var(--color-text-tertiary);--rule:var(--color-border);--code:var(--color-background-accent);--accent:var(--color-text-brand);--teal:var(--color-text-teal)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.hero{color:var(--color-background-body);padding:0 16px}
+.hero-in{max-width:1080px;margin:0 auto;padding:120px 0 104px}
+.hero nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;font-size:14px;font-weight:500;margin-bottom:88px}
+.hero nav b{margin-right:auto;font-weight:700;letter-spacing:.02em}
+.hero nav a{color:var(--color-background-body);opacity:.85;text-decoration:none}
+.hero nav a:hover{opacity:1;text-decoration:underline}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 20px}
+.hero h1{font-size:clamp(44px,8.4vw,104px);line-height:.98;font-weight:800;letter-spacing:-.035em;margin:0 0 28px;max-width:12ch}
+.hero .lede{font-size:clamp(18px,2vw,21px);line-height:1.55;max-width:44ch;opacity:.88;margin:0 0 44px}
+.stats{display:flex;flex-wrap:wrap;gap:20px 56px;border-top:1px solid rgba(255,255,255,.18);padding-top:28px}
+.stats div{font-size:14px;opacity:.85}
+.stats b{display:block;font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-.02em;color:var(--color-background-body);opacity:1;line-height:1.1}
+main{max-width:1112px;margin:0 auto;padding:56px 16px 80px}
+.meta{color:var(--mute);font-size:14px;margin:0 0 32px}
+h3{font-size:18px;font-weight:700;margin:32px 0 8px}
+h2{font-size:26px;line-height:1.25;font-weight:700;margin:64px 0 12px;letter-spacing:-.015em}
+p{margin:0 0 14px}
+a{color:var(--accent);text-decoration-color:var(--teal);text-underline-offset:2px}
+code{font:14px "JetBrains Mono",monospace;font-variant-ligatures:none}
+pre{background:var(--code);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin:0 0 4px;font:13px/1.6 "JetBrains Mono",monospace;font-variant-ligatures:none;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{font:inherit}pre.scroll{white-space:pre;overflow-wrap:normal;overflow-x:auto}
+.lbl{font-size:13px;color:var(--mute);margin:16px 0 6px}
+.c{color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 6px}
+td{padding:8px 0;border-bottom:1px solid var(--rule)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;padding-left:16px}
+.small{font-size:14px;color:var(--mute)}
+.role{font-size:14px;color:var(--mute);border-left:3px solid var(--teal);padding-left:12px;margin:0 0 16px;font-style:italic}
+ul{padding-left:20px;margin:0 0 14px}
+li{margin-bottom:6px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;margin:4px 0 10px}
+.sw-item{display:inline-flex;align-items:center;gap:8px;font:12.5px "JetBrains Mono",monospace;cursor:default}
+.sw i{width:20px;height:20px;border-radius:4px;border:1px solid var(--rule);flex:none}
+.cta{margin:0 0 44px}
+.cta a{color:var(--teal);font-weight:600;font-size:16px;text-decoration:underline;text-decoration-color:rgba(54,197,186,.5);text-underline-offset:4px}
+.cta a:hover{color:var(--color-background-body);text-decoration-color:var(--color-background-body)}
+.bd td{vertical-align:top}.bd td:last-child,.bd th:last-child{text-align:left}
+.bd td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bd th.n{text-align:right}
+.bd tr.total td{font-weight:600;border-bottom:none}
+.scroll{overflow-x:auto}
+.stats{align-items:flex-end}
+.stats .cta{margin:0 0 0 auto}
+.cta{margin:0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
+.big{font-size:21px;line-height:1.5}
+.card{background:var(--color-background-body);border:1px solid var(--rule);border-radius:10px;padding:20px 22px}
+.card p:last-child{margin-bottom:0}
+.card h4{font-size:16px;margin:0 0 8px}
+.toc ol{margin:0 0 12px;padding-left:20px}
+.toc li{margin-bottom:8px}
+.ship-h{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.sec{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;padding:64px 0;border-top:1px solid var(--rule)}
+.sec:first-of-type{margin-top:56px}
+.sec-side{position:sticky;top:76px;align-self:start}
+.sec-side h2{margin:8px 0 16px}
+.sec-head{--flex-gap:14px;--flex-align:flex-start;margin:0 0 16px}
+.sec-head .num{flex:none;margin-top:2px}
+.sec-side .sec-head h2{margin:0}
+.num{display:inline-flex}
+.sec-body>h3:first-child{margin-top:0}
+.ship{background:var(--color-background-highlight);border-left:4px solid var(--teal);border-radius:8px;padding:18px 22px;margin:24px 0 8px}
+.ship p:last-child,.ship pre{margin-bottom:0}
+.ship pre{background:var(--color-background-body);margin-top:10px}
+.cards{display:grid;gap:16px;margin:12px 0 16px}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.span-all{grid-column:1/-1}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+a.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);transition:border-color .15s}
+a.card:hover{border-color:var(--teal)}
+a.card b{color:var(--accent)}
+a.card span{font-size:15px;color:var(--mute)}
+.why,.breakdown{padding:64px 0 0;border-top:1px solid var(--rule)}
+.why h2,.breakdown h2{margin-top:0}
+.close{font-size:19px;line-height:1.55;max-width:none;margin:40px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
+.close p:last-child{margin-bottom:0}
+.breakdown{margin-top:72px;padding:64px 0 72px;border-top:0;background:var(--color-background-accent);box-shadow:0 0 0 100vmax var(--color-background-accent);clip-path:inset(0 -100vmax)}
+.cards>[data-pv-card],.cards>[data-pv-widget]{display:flex}
+.breakdown .pv-tag,.breakdown [data-pv-tag]{margin-bottom:12px}
+.breakdown h2{margin-top:12px}
+.bd-widget{margin-top:20px}
+.sw-widget{margin:16px 0 20px}
+@media(max-width:600px){.bd-widget>.pv-card{padding:0;border:0;background:none}}
+.bd .bar{display:none}
+.bd-c td.n:nth-child(2){position:relative;min-width:150px;text-align:left}
+.bd-c .bar{display:block;height:6px;border-radius:3px;background:var(--teal);width:var(--w);margin-top:6px;max-width:100%}
+.bd-c tr.total td.n:nth-child(2),.bd-c th.n:nth-child(2){text-align:left}
+@media(max-width:1024px){.split,.sec{grid-template-columns:minmax(0,1fr);gap:24px}.sec-side{position:static}.c3,.c2{grid-template-columns:minmax(0,1fr)}.stats .cta{margin:0;width:100%}}
+.hero-c{text-align:center}
+.hero-c h1,.hero-c .lede{margin-left:auto;margin-right:auto}
+.hero-c .stats{justify-content:center;align-items:center;flex-direction:row;flex-wrap:wrap;gap:24px 64px}
+.hero-c .stats .nums{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 64px}
+.hero-c .stats .cta{margin:0}
+.stats .nums>div{opacity:1;color:rgba(255,255,255,.8)}
+@media(max-width:1024px){.hero-c .stats .cta{width:auto}}
+.hero{position:relative;overflow:hidden}
+.hero-in{position:relative;z-index:1}
+.hero-bg{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 46% 60% at 50% 52%,transparent 0,#000 78%);mask-image:radial-gradient(ellipse 46% 60% at 50% 52%,transparent 0,#000 78%)}
+.win{will-change:transform,opacity,filter;position:absolute;width:480px;background:rgba(1,38,43,.55);border:1px solid rgba(255,255,255,.1);border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.25);font:15.5px/1.7 "JetBrains Mono",monospace;color:rgba(255,255,255,.55);opacity:.9}
+.win .bar{display:flex;gap:6px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;color:rgba(255,255,255,.4)}
+.win .bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18)}
+.win .bar span{margin-left:8px}
+.win pre{margin:0;padding:14px 18px;background:none;border:0;font:inherit;white-space:pre;color:inherit}
+.win .t{color:var(--color-text-teal)}.win .a{color:var(--color-text-purple)}.win .s{color:var(--color-text-gold)}.win .x{color:var(--color-text-orange)}.win .ok{color:var(--color-text-green)}.win .m{color:rgba(255,255,255,.3)}
+.win .del{display:block;background:rgba(255,71,26,.14);margin:0 -14px;padding:0 14px}
+.win .ins{display:block;background:rgba(54,197,186,.14);margin:0 -14px;padding:0 14px}
+.w1{top:88px;left:-50px}
+.w2{top:88px;right:-80px}
+.w3{bottom:30px;left:-60px}
+.w4{bottom:20px;right:-70px}
+@media(max-width:1100px){.w3,.w4{display:none}}
+@media(max-width:700px){.win{width:360px;font-size:12.5px}.w1{top:150px;left:-160px}.w2{top:420px;right:-200px}}
+@media(max-width:600px){.bd th:nth-child(3),.bd td:nth-child(3){display:none}.bd-c td.n:nth-child(2){min-width:72px}}
+.dist{margin:20px 0 28px}
+.hero-dist{flex-basis:100%;width:100%;max-width:880px;margin:4px auto 0}
+.hero-dist .dist{margin:0 0 16px}
+.stats .nums b .sw-dot{width:14px;height:14px;border-radius:4px;margin-right:10px;vertical-align:.15em}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:14px;color:rgba(255,255,255,.75)}
+.legend li{white-space:nowrap}
+.hero-c .stats .hero-cta{margin:24px 0 0;text-align:center}
+.stats .ver{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--teal);background:rgba(255,255,255,.06);padding:2px 6px;border-radius:4px;white-space:nowrap;display:inline-block}
+.legend b{color:var(--color-background-body);font-weight:600;display:inline;font-size:14px;letter-spacing:0}
+.legend .sw-dot{margin-right:7px}
+@media(max-width:600px){.legend{justify-content:flex-start;gap:6px 16px;font-size:13px}}
+.sw-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:10px;vertical-align:0}
+.pvc{display:block}
+.pvc h4{font-size:16px;margin:0 0 8px}
+.pvc p:last-child{margin-bottom:0}
+.pvc.link b{display:block;color:var(--accent);margin-bottom:6px}
+.pvc.link span{font-size:15px;color:var(--mute)}
+.sec.pv-split-host{display:block}
+.pv-split-host .sec-side{padding-right:32px}
+.pv-split-host .sec-body{padding-left:40px}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+@media(max-width:600px){.hero nav{margin-bottom:56px}.hero nav b{width:100%}}
+
+.appendix{color:var(--ink);background:var(--color-background-highlight);border-top:4px solid var(--teal);padding:64px 0 80px}
+.app-in{max-width:1112px;margin:0 auto;padding:0 16px}
+.appendix h2{color:var(--color-text-brand);margin:16px 0 12px}
+.appendix .app-b{margin-top:64px}
+.appendix>.app-in>p{color:var(--ink)}
+
+.appendix .method{font-size:14px;color:var(--mute)!important;margin-top:20px;max-width:none}
+.appendix .bd-widget,.appendix .pvc{color:var(--ink)}
+.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1024px){.c4{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.c4{grid-template-columns:minmax(0,1fr)}.appendix{padding:56px 0 64px}}
+
+.strip{background:var(--color-background-body);border-bottom:1px solid var(--rule)}
+.strip-in{max-width:1112px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:12px 24px;font-size:14px}
+.strip-in p{margin:0;white-space:nowrap}
+.strip-t b,.strip-k b{font-weight:700;color:var(--color-text-brand)}
+.strip .ver{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--color-text-brand);background:var(--color-background-highlight);padding:2px 6px;border-radius:4px;margin-left:4px}
+.strip-bar{flex:1;min-width:160px;position:relative}
+.dist-tips{position:absolute;inset:-8px 0;align-items:stretch}
+.dist-hit{display:block;width:100%;height:24px;cursor:default}
+.dist-hit:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
+.strip-k .sw-dot{margin-right:6px}
+.strip-a{font-weight:600;white-space:nowrap}
+@media(max-width:1024px){.strip-in{flex-wrap:wrap;justify-content:center;text-align:center}.strip-t{flex-basis:100%;white-space:normal!important}.strip-bar{flex-basis:100%}.strip-a{margin:0 auto}}
+
+.hero{min-height:max(92vh,760px);display:flex;align-items:center}
+.hero>.hero-in{flex:1;padding:96px 0}
+@media(max-width:700px){.hero{min-height:max(86vh,620px)}.hero>.hero-in{padding:72px 0}}
+
+.topbar{position:sticky;top:0;z-index:50;background:var(--color-background-body);border-bottom:1px solid var(--rule)}
+.topbar-in{--flex-justify:space-between;--flex-gap:16px;max-width:1112px;margin:0 auto;padding:10px 16px;font-size:14px}
+.tb-who{color:var(--color-text-brand);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-who span{color:var(--mute)}
+.tb-act{--flex-gap:14px}.tb-act>*+*{border-left:1px solid var(--color-border);padding-left:14px}@media(max-width:600px){.tb-act{--flex-gap:10px}.tb-act>*+*{padding-left:10px}}
+.tb-mail,.tb-link{white-space:nowrap}
+body{height:auto;min-height:100%}
+[id]{scroll-margin-top:64px}
+@media(max-width:1024px){.tb-who span,.tb-mail{display:none}}
+.acc{margin:12px 0;--accordion-summary-font-size:15px;--accordion-summary-line-height:1.5;--accordion-arrow-right-summary-padding:8px 32px 8px 8px;--accordion-content-padding:4px 8px 12px}.acc .cards{margin-top:12px}.acc pre{margin-bottom:0}.sugg{margin:24px 0 8px}.why .close{margin-top:0;border-top:0;padding-top:0}
+</style>
+<script src="/pv-web/pv-components.iife.js"></script><script type="importmap">{"imports":{"vue":"/pv-web/vue.runtime.esm-browser.prod.js"}}</script><script type="module" src="/pv-web/components/pv-tooltip-v2/pv-tooltip-v2.js"></script></head>
+<body>
+<div class="topbar" role="banner">
+<div class="topbar-in pv-flex">
+<a class="tb-who" href="https://darren-russell.com"><b>Darren Russell</b><span> · Product Designer &amp; Design Engineer</span></a>
+<div class="pv-flex tb-act">
+<a class="tb-link" href="https://www.linkedin.com/in/darren-russell-design">LinkedIn</a>
+<a class="tb-link" href="https://github.com/darrenR89">GitHub</a>
+<a class="tb-mail" href="mailto:darren@darren-russell.com">darren@darren-russell.com</a>
+<span><pv-button label="Copy email" variant="secondary" left-icon="copy" data-copy="darren@darren-russell.com"></pv-button></span>
+</div>
+</div>
+</div>
+<header class="hero pv-surface-brand-gradient">
+<div class="hero-bg" aria-hidden="true">
+<div class="win w1" data-r="-3" data-d="1.0" data-f="0"><div class="bar"><i></i><i></i><i></i><span>pv-action-bar.html</span></div><pre><span class="del">&lt;<span class="t">pv-button</span> <span class="a">label</span>=<span class="s">"Button"</span> <span class="x">/&gt;</span></span><span class="del">&lt;<span class="t">pv-button</span> <span class="a">label</span>=<span class="s">"Button"</span> <span class="x">/&gt;</span></span><span class="ins">&lt;<span class="t">pv-button</span> <span class="a">label</span>=<span class="s">"Button"</span>&gt;&lt;/<span class="t">pv-button</span>&gt;</span><span class="ins">&lt;<span class="t">pv-button</span> <span class="a">label</span>=<span class="s">"Button"</span>&gt;&lt;/<span class="t">pv-button</span>&gt;</span></pre></div>
+<div class="win w2" data-r="2.5" data-d="0.7" data-f="0"><div class="bar"><i></i><i></i><i></i><span>pit-viper-v3.css</span></div><pre><span class="m">/* defined */</span>
+<span class="a">--color-text-brand</span>: <span class="s">#073A46</span>;
+<span class="a">--color-border</span>: <span class="s">#E7E7E7</span>;
+<span class="m">/* read, never defined */</span>
+<span class="x">var(--color-text-success, #59762E)</span>
+<span class="x">var(--color-border-critical, #E85E33)</span></pre></div>
+<div class="win w3" data-r="2" data-d="1.3" data-f="1"><div class="bar"><i></i><i></i><i></i><span>rebuild</span></div><pre><span class="m">$</span> npm i @turquoisehealth/pit-viper
+<span class="m">$</span> node scripts/compare-all.mjs
+<span class="ok">✓</span> 446 match
+<span class="s">~</span> 27 style · 112 markup
+<span class="x">✕</span> 103 snippet uses code outside</pre></div>
+<div class="win w4" data-r="-2" data-d="0.9" data-f="1"><div class="bar"><i></i><i></i><i></i><span>pvx check</span></div><pre><span class="x">✕</span> colour literal  <span class="s">#FF471A</span>
+<span class="x">✕</span> unknown token   <span class="a">--color-text-red</span>
+<span class="x">✕</span> name            <span class="t">AskTqBuddy</span>
+<span class="ok">✓</span> name            <span class="t">pv-action-bar</span></pre></div>
+</div>
+<div class="hero-in">
+<div class="hero-c">
+<p class="eyebrow">Design system audit · Senior Design Engineer role</p>
+<h1>Pit Viper, from the outside in</h1>
+<p class="lede">A first look at how Pit Viper's components, tokens and docs fit together, built and tested from the public package the way a product team would use it.</p>
+</div>
+</div></header>
+<section class="strip" aria-label="Rebuild summary">
+<div class="strip-in">
+<p class="strip-t"><b>900</b> Storybook stories rebuilt from npm <code class="ver">@turquoisehealth/pit-viper@2.274.0</code></p>
+<div id="pv-dist" class="strip-bar" role="group" aria-label="900 Storybook stories: 366 match, 80 match inside a padding wrapper, 27 style differences, 112 different markup, 103 snippet uses code outside itself, 7 not in the package, 3 empty in both, 202 couldn't load"><pv-distribution-bar size="xs" data-values="366,80,27,112,103,7,3,202"></pv-distribution-bar><div class="pv-flex dist-tips" style="--flex-gap:4px"><pv-tooltip-v2 description="366 match the live story" position="top-center" disable-interactive="" style="width:40.666666666666664%;height:100%"><span slot="trigger" class="dist-hit" role="img" tabindex="0" aria-label="366 match the live story"></span></pv-tooltip-v2><pv-tooltip-v2 description="80 match inside the live story's padding wrapper" position="top-center" disable-interactive="" style="width:8.88888888888889%;height:100%"><span slot="trigger" class="dist-hit" role="img" tabindex="0" aria-label="80 match inside the live story's padding wrapper"></span></pv-tooltip-v2><pv-tooltip-v2 description="27 small style differences" position="top-center" disable-interactive="" style="width:3%;height:100%"><span slot="trigger" class="dist-hit" role="img" tabindex="0" aria-label="27 small style differences"></span></pv-tooltip-v2><pv-tooltip-v2 description="112 different markup" position="top-center" disable-interactive="" style="width:12.444444444444445%;height:100%"><span slot="trigger" class="dist-hit" role="img" tabindex="0" aria-label="112 different markup"></span></pv-tooltip-v2><pv-tooltip-v2 description="103 snippet uses code outside itself" position="top-center" disable-interactive="" style="width:11.444444444444445%;height:100%"><span slot="trigger" class="dist-hit" role="img" tabindex="0" aria-label="103 snippet uses code outside itself"></span></pv-tooltip-v2><pv-tooltip-v2 description="7 not in the package" position="top-center" disable-interactive="" style="width:0.7777777777777778%;height:100%"><span slot="trigger" class="dist-hit" role="img" tabindex="0" aria-label="7 not in the package"></span></pv-tooltip-v2><pv-tooltip-v2 description="3 empty in both" position="top-center" disable-interactive="" style="width:0.33333333333333337%;height:100%"><span slot="trigger" class="dist-hit" role="img" tabindex="0" aria-label="3 empty in both"></span></pv-tooltip-v2><pv-tooltip-v2 description="202 couldn't load from the live site" position="top-center" disable-interactive="" style="width:22.444444444444443%;height:100%"><span slot="trigger" class="dist-hit" role="img" tabindex="0" aria-label="202 couldn't load from the live site"></span></pv-tooltip-v2></div></div>
+<a class="strip-a" href="#breakdown">Breakdown explained →</a>
+</div>
+</section>
+<main>
+<div class="split intro">
+<div>
+<p class="big">I installed Pit Viper from npm, rebuilt all 900 public Storybook stories from their code snippets, and compared each one with the live site. You can browse the <a href="./storybook.html">rebuilt Storybook</a> or check any story in the <a href="./compare.html">side-by-side viewer</a>.</p>
+<p>The components are solid. Of the 698 stories I could compare, 446 render the same from the package as they do live. Where things broke, it was usually the docs around the components rather than the components themselves.</p>
+</div>
+<aside class="toc" data-wc=""><pv-widget class="pv-full-width">
+<span class="pv-heading-2">In this audit</span>
+<div class="pv-stack-8"><pv-table-of-contents data-items="[{&quot;id&quot;:&quot;wc&quot;,&quot;label&quot;:&quot;Web Component docs that work in plain HTML&quot;,&quot;href&quot;:&quot;#wc&quot;},{&quot;id&quot;:&quot;standards&quot;,&quot;label&quot;:&quot;Documentation standards for Storybook&quot;,&quot;href&quot;:&quot;#standards&quot;},{&quot;id&quot;:&quot;release&quot;,&quot;label&quot;:&quot;Catch it before release&quot;,&quot;href&quot;:&quot;#release&quot;},{&quot;id&quot;:&quot;appendix&quot;,&quot;label&quot;:&quot;Appendix: breakdown, links and method&quot;,&quot;href&quot;:&quot;#appendix&quot;}]"></pv-table-of-contents></div>
+</pv-widget></aside>
+</div>
+
+<section class="sec" data-pv-split="" id="wc">
+<div class="sec-side"><div class="pv-flex sec-head"><span class="num"><pv-counter-badge value="1" variant="primary" size="md" rounded=""></pv-counter-badge></span><h2>Web Component docs that work in plain HTML</h2></div>
+<p class="role">"Ensure components work naturally within Vue applications while remaining useful as native Web Components in HTML and other server-rendered product surfaces."</p>
+</div>
+<div class="sec-body">
+<p>I pasted every Web Component snippet into a plain HTML page, the way a team building a Django or HTMX screen would. Thirteen of them close their tags Vue-style, with <code>/&gt;</code>. Vue is happy with that. A browser isn't. On a custom element it ignores the slash, so the next element ends up nested inside the last one. In four snippets that breaks the layout, and nothing on the page tells you why.</p>
+<p class="lbl">pv-action-bar, code snippet today, and the fix</p>
+<pre><code>&lt;pv-button label="Button" variant="ghost" /&gt;
+&lt;pv-button label="Button" variant="ghost" /&gt;
+<span class="c">&lt;!-- in HTML the second button lands inside the first --&gt;</span>
+
+&lt;pv-button label="Button" variant="ghost"&gt;&lt;/pv-button&gt;</code></pre>
+<p>Setup has a couple of gaps as well. Web Components only get their styles from a <code>&lt;link&gt;</code> to the CSS, which the README never says, and the script path on the Introduction page 404s in 2.274.0. <a href="./compare.html#buttons-pv-action-bar--default">See the action bar side by side.</a></p><p>This page is built that way. Every component on it is a <code>&lt;pv-*&gt;</code> tag from that one script, plus the v2 tooltip through an import map, wired up with a few lines of plain JavaScript and no Vue code of my own.</p>
+<div class="acc"><pv-accordion header="The full Django and HTMX setup I tested">
+<p>Real paths from 2.274.0. I ran this in Chromium: the action bar arrives after the page has loaded, and all three buttons render with no extra code, because custom elements set themselves up when they're added to the page.</p>
+<pre class="scroll"><code><span class="c">{% comment %}
+  npm install @turquoisehealth/pit-viper@2.274.0 htmx.org@2.0.4, then copy once from node_modules/:
+  @turquoisehealth/pit-viper/_site/assets/css/pit-viper-v3.css             → static/pit-viper/
+  @turquoisehealth/pit-viper/pv-components/dist/web/pv-components.iife.js  → static/pit-viper/
+  @turquoisehealth/pit-viper/_src/assets/sprite-v2.svg                     → templates/pit-viper/
+  htmx.org/dist/htmx.min.js                                                → static/htmx/
+{% endcomment %}</span>
+
+<span class="c">{# templates/base.html #}</span>
+{% load static %}
+&lt;link rel="stylesheet" href="{% static 'pit-viper/pit-viper-v3.css' %}"&gt;
+&lt;script src="{% static 'pit-viper/pv-components.iife.js' %}"&gt;&lt;/script&gt;
+&lt;script src="{% static 'htmx/htmx.min.js' %}"&gt;&lt;/script&gt;
+&lt;body&gt;
+  {% include "pit-viper/sprite-v2.svg" %}
+  {% block content %}{% endblock %}
+&lt;/body&gt;
+
+<span class="c">{# a page #}</span>
+&lt;pv-button label="Load actions" hx-get="/claims/42/actions" hx-target="#actions"&gt;&lt;/pv-button&gt;
+&lt;div id="actions"&gt;&lt;/div&gt;
+
+<span class="c">{# templates/claims/actions.html, the partial HTMX swaps in #}</span>
+&lt;pv-action-bar&gt;
+  &lt;pv-button label="Approve" variant="ghost"&gt;&lt;/pv-button&gt;
+  &lt;pv-button label="Reject" variant="ghost"&gt;&lt;/pv-button&gt;
+  &lt;pv-button label="Escalate" variant="ghost"&gt;&lt;/pv-button&gt;
+&lt;/pv-action-bar&gt;</code></pre>
+</pv-accordion></div>
+<div class="acc"><pv-accordion header="Why the self-closing tags break, and where the script moved">
+<p>In HTML, only built-in empty elements like <code>&lt;img&gt;</code> and <code>&lt;br&gt;</code> can close themselves. Storybook runs every snippet through Vue, so the shorthand looks fine there. 209 snippets already use full closing tags. Of the 13 that don't, nine have a single element and get away with it. The four that break are pv-action-bar (twice), pv-selectable-card and pv-widget.</p>
+<p>The Introduction page points to <code>/dist/web/pv-button/pv-button.js</code>. In 2.274.0 that file is at <code>pv-components/dist/web/components/pv-button/pv-button.js</code>. Following the page leaves <code>&lt;pv-button&gt;</code> as an empty tag with no error. The package also ships <code>pv-components/dist/web/pv-components.iife.js</code>, one script that registers 86 of the 89 components, which is the simpler thing to document. The three it skips are the v2 ones (<code>pv-tooltip-v2</code>, <code>pv-popover-v2</code> and <code>pv-sidebar-v2</code>). They only ship as modules that import <code>vue</code> by name, so a plain HTML page needs an import map to load them.</p>
+</pv-accordion></div>
+<div class="sugg"><pv-banner label="What I'd suggest" description="Fix the 13 snippets and add a lint rule so self-closing pv- tags can't come back. Then add a short page on using Pit Viper in server-rendered HTML, built around the example above." variant="Universal" accent-color="Green" orientation="Vertical"></pv-banner></div>
+</div>
+</section>
+
+<section class="sec" data-pv-split="" id="standards">
+<div class="sec-side"><div class="pv-flex sec-head"><span class="num"><pv-counter-badge value="2" variant="primary" size="md" rounded=""></pv-counter-badge></span><h2>Documentation standards for Storybook</h2></div>
+<p class="role">"Product engineers can ship high-quality experiences more quickly because our design system gives them stronger defaults."</p>
+</div>
+<div class="sec-body">
+<p>Pit Viper has 18 color tokens and no page that shows them. I only found them by reading the CSS.</p>
+<div class="sw-widget" data-wc=""><pv-widget class="pv-full-width"><span class="pv-heading-2">Pit Viper color tokens</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">The 18 tokens defined in pit-viper-v3.css, grouped by role.</p>
+<p class="lbl">Text</p>
+<div class="sw"><div><pv-tooltip-v2 description="#121313" position="top-center" disable-interactive=""><span slot="trigger" class="sw-item" tabindex="0" aria-label="text-body, #121313"><i style="background:#121313"></i>text-body</span></pv-tooltip-v2></div><div><pv-tooltip-v2 description="#073A46" position="top-center" disable-interactive=""><span slot="trigger" class="sw-item" tabindex="0" aria-label="text-brand, #073A46"><i style="background:#073A46"></i>text-brand</span></pv-tooltip-v2></div><div><pv-tooltip-v2 description="#6E6962" position="top-center" disable-interactive=""><span slot="trigger" class="sw-item" tabindex="0" aria-label="text-tertiary, #6E6962"><i style="background:#6E6962"></i>text-tertiary</span></pv-tooltip-v2></div><div><pv-tooltip-v2 description="#928C84" position="top-center" disable-interactive=""><span slot="trigger" class="sw-item" tabindex="0" aria-label="text-quaternary, #928C84"><i style="background:#928C84"></i>text-quaternary</span></pv-tooltip-v2></div><div><pv-tooltip-v2 description="#36C5BA" position="top-center" disable-interactive=""><span slot="trigger" class="sw-item" tabindex="0" aria-label="text-teal, #36C5BA"><i style="background:#36C5BA"></i>text-teal</span></pv-tooltip-v2></div><div><pv-tooltip-v2 description="#FF7A4E" position="top-center" disable-interactive=""><span slot="trigger" class="sw-item" tabindex="0" aria-label="text-orange, #FF7A4E"><i style="background:#FF7A4E"></i>text-orange</span></pv-tooltip-v2></div><div><pv-tooltip-v2 description="#C97AEB" position="top-center" disable-interactive=""><span slot="trigger" class="sw-item" tabindex="0" aria-label="text-purple, #C97AEB"><i style="background:#C97AEB"></i>text-purple</span></pv-tooltip-v2></div><div><pv-tooltip-v2 description="#F2AD0D" position="top-center" disable-interactive=""><span slot="trigger" class="sw-item" tabindex="0" aria-label="text-gold, #F2AD0D"><i style="background:#F2AD0D"></i>text-gold</span></pv-tooltip-v2></div><div><pv-tooltip-v2 description="#7C8AF4" position="top-center" disable-interactive=""><span slot="trigger" class="sw-item" tabindex="0" aria-label="text-periwinkle, #7C8AF4"><i style="background:#7C8AF4"></i>text-periwinkle</span></pv-tooltip-v2></div><div><pv-tooltip-v2 description="#95C54C" position="top-center" disable-interactive=""><span slot="trigger" class="sw-item" tabindex="0" aria-label="text-green, #95C54C"><i style="background:#95C54C"></i>text-green</span></pv-tooltip-v2></div></div>
+<p class="lbl">Border and background</p>
+<div class="sw"><div><pv-tooltip-v2 description="#E7E7E7" position="top-center" disable-interactive=""><span slot="trigger" class="sw-item" tabindex="0" aria-label="border, #E7E7E7"><i style="background:#E7E7E7"></i>border</span></pv-tooltip-v2></div><div><pv-tooltip-v2 description="#073A46" position="top-center" disable-interactive=""><span slot="trigger" class="sw-item" tabindex="0" aria-label="border-brand, #073A46"><i style="background:#073A46"></i>border-brand</span></pv-tooltip-v2></div><div><pv-tooltip-v2 description="#FDFDFC" position="top-center" disable-interactive=""><span slot="trigger" class="sw-item" tabindex="0" aria-label="background-body, #FDFDFC"><i style="background:#FDFDFC"></i>background-body</span></pv-tooltip-v2></div><div><pv-tooltip-v2 description="#F9F8F6" position="top-center" disable-interactive=""><span slot="trigger" class="sw-item" tabindex="0" aria-label="background-accent, #F9F8F6"><i style="background:#F9F8F6"></i>background-accent</span></pv-tooltip-v2></div><div><pv-tooltip-v2 description="#F8F7F1" position="top-center" disable-interactive=""><span slot="trigger" class="sw-item" tabindex="0" aria-label="background-table-hover, #F8F7F1"><i style="background:#F8F7F1"></i>background-table-hover</span></pv-tooltip-v2></div><div><pv-tooltip-v2 description="#073A46" position="top-center" disable-interactive=""><span slot="trigger" class="sw-item" tabindex="0" aria-label="background-brand, #073A46"><i style="background:#073A46"></i>background-brand</span></pv-tooltip-v2></div><div><pv-tooltip-v2 description="#E4F8F6" position="top-center" disable-interactive=""><span slot="trigger" class="sw-item" tabindex="0" aria-label="background-highlight, #E4F8F6"><i style="background:#E4F8F6"></i>background-highlight</span></pv-tooltip-v2></div><div><pv-tooltip-v2 description="#EDEBE7" position="top-center" disable-interactive=""><span slot="trigger" class="sw-item" tabindex="0" aria-label="background-disabled, #EDEBE7"><i style="background:#EDEBE7"></i>background-disabled</span></pv-tooltip-v2></div></div>
+</pv-widget></div>
+<p>There are no status colors either. An error is one red on an input, another on a tag and a third on a destructive button. The stylesheet already reads tokens like <code>--color-text-success</code>, but nothing defines them, so each component falls back to its own hex.</p>
+<div class="acc"><pv-accordion header="The status tokens, using today's fallback values">
+<pre><code><span class="c">/* Already used in pit-viper-v3.css. These are today's fallback values. */</span>
+--color-text-success: #59762E;
+--color-background-success: #E0EECE;
+--color-text-warning: #A97909;
+--color-border-warning: #A97909;
+--color-background-warning: #FAEBC6;
+--color-border-critical: #E85E33;
+--color-background-critical: #FDEDE8;
+<span class="c">/* New: one red for error text, picked from the three in use (#FF471A, #E85E33, #801A00) */</span>
+--color-text-critical: #801A00;</code></pre>
+</pv-accordion></div>
+<div class="acc"><pv-accordion header="Other gaps on component pages, and how other teams handle colors">
+<ul>
+<li><b>Implementation notes.</b> PvRange's story sits in a 360px wrapper the snippet leaves out (<a href="./compare.html#display-pvrange--default">example</a>). 17 PvDataTable stories hide <code>createMockServerConfig()</code>, which is where the table gets its data, so a team can't see the response format their server needs to send.</li>
+<li><b>Size names.</b> PvButton's <code>md</code>, <code>lg</code> and <code>xl</code> render as the CSS sizes small, default and large. It looks deliberate, but the docs don't connect the two, or say that leaving <code>size</code> unset gives you lg.</li>
+<li><b>Unreleased components.</b> <code>AskTqChat</code>, <code>PvTableOverlayMenuItemRenderer</code> and <code>PvSelect</code> are in Storybook but not in the package. An Alpha folder, like <a href="./coinbase.html">Coinbase's</a>, would make that clear.</li>
+</ul>
+<div class="cards c3">
+<div class="pvc link" data-wc=""><pv-card class="pv-full-width" href="https://cds-storybook.coinbase.com/?path=/story/colors--default"><b>Coinbase</b><span>Colors is first in the sidebar, with every token grouped by role.</span></pv-card></div>
+<div class="pvc link" data-wc=""><pv-card class="pv-full-width" href="https://vibe.monday.com/?path=/docs/foundations-colors--colors"><b>monday.com Vibe</b><span>Every token gets a one-line rule for when to use it.</span></pv-card></div>
+<div class="pvc link" data-wc=""><pv-card class="pv-full-width" href="https://workday.github.io/canvas-tokens/?path=/docs/tokens-system-color-foreground--docs"><b>Workday Canvas</b><span>A page per role, with the code to use each token.</span></pv-card></div>
+</div>
+</pv-accordion></div>
+<div class="sugg"><pv-banner label="What I'd suggest" description="A Colors page near the top of Storybook with a line on when to use each token. Then define the missing status tokens, so the same meaning always gets the same color." variant="Universal" accent-color="Green" orientation="Vertical"></pv-banner></div>
+</div>
+</section>
+
+<section class="sec" data-pv-split="" id="release">
+<div class="sec-side"><div class="pv-flex sec-head"><span class="num"><pv-counter-badge value="3" variant="primary" size="md" rounded=""></pv-counter-badge></span><h2>Catch it before release</h2></div>
+<p class="role">"Accessibility, visual consistency, and interaction issues are caught and resolved before release."</p>
+</div>
+<div class="sec-body">
+<p>None of this needs someone to spot it in review. I'd run these checks on every release, since each one sees things the others miss.</p>
+<div class="cards c2">
+<div data-wc=""><pv-widget class="pv-full-width"><span class="pv-heading-2">Rebuild every story from npm</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">Compares markup and styles with the live story. It's what caught the self-closing tags and the components that aren't in the package yet.</p>
+</pv-widget></div>
+<div data-wc=""><pv-widget class="pv-full-width"><span class="pv-heading-2">Run the PVX rules against core</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">The 3.0 alpha already has naming and token rules for extensions. Core doesn't pass them yet. 139 component rules use a raw hex value, and most class names follow a different pattern.</p>
+</pv-widget></div>
+<div class="span-all" data-wc=""><pv-widget class="pv-full-width"><span class="pv-heading-2">Run axe on every story</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">I couldn't find an accessibility check, so I added axe to the rebuild. 717 of the 825 stories that render came back clean. Most of the rest are missing labels, unnamed buttons or low contrast. Some of that is the story rather than the component, so each one needs a look. axe can't test the keyboard, so I'd add a few keyboard tests too. This page runs the same rules and comes back clean, and its CSS uses Pit Viper tokens rather than hex.</p>
+</pv-widget></div>
+</div>
+<div class="acc"><pv-accordion header="The PVX results in detail">
+<ul>
+<li><b>Names.</b> Components should be <code>pv-name</code> / <code>PvName</code>. Most are, but AskTqBuddy, TqLoader and "AskTQ Chat" aren't.</li>
+<li><b>Classes.</b> PVX uses <code>name__part</code> and <code>name--variant</code>. Core uses plain hyphens (<code>pv-button-small</code>) for 612 of 621 classes, so an extension that graduates would have to rename its classes.</li>
+<li><b>Color.</b> PVX rejects hex in component CSS and any <code>var()</code> that isn't a real token. Core's 143 token definitions are fine. But 139 component rules use a raw hex value, 673 more use one as a <code>var()</code> fallback, and 27 tokens are read but never defined.</li>
+<li><b>axe.</b> Missing labels in 32 stories, buttons with no accessible name in 22, low contrast in 42. The full results are in the repo.</li>
+</ul>
+</pv-accordion></div>
+<div class="sugg"><pv-banner label="What I'd suggest" description="One CI job that runs all three over the rebuilt stories, plus keyboard tests for menus, modals and inputs." variant="Universal" accent-color="Green" orientation="Vertical"></pv-banner></div>
+</div>
+</section>
+
+<section class="why">
+<h2>Why this is the work I'd want to do</h2>
+<div class="close">
+<p>I treat a design system like a product whose users are the engineers building on it, so I tested Pit Viper the way one of them would. Nothing I found is a big deal on its own. But every snippet that breaks when you paste it, or token that isn't there, chips away at trust in the docs. Once that goes, teams start building their own workarounds.</p>
+<p>That's the part of this role I'd enjoy most. I want docs a team can copy from without guessing, and I'd rather build a check than rely on someone catching the same mistake in review. This audit is a glimpse of how I'd go about it.</p>
+</div>
+</section>
+
+</main>
+<section class="appendix" id="appendix">
+<div class="app-in">
+<span><pv-tag label="4 · Appendix" variant="secondary"></pv-tag></span>
+<h2 id="breakdown">4.1 Full breakdown: the 900 stories</h2>
+<p>How each of the 900 stories compared with the live Storybook. Open any of them in the <a href="./compare.html">side-by-side viewer</a>.</p>
+<div class="bd-widget" data-wc=""><pv-widget class="pv-full-width"><div class="scroll"><table class="pv-table bd bd-c">
+<thead><tr><th>Outcome</th><th class="n">Stories</th><th class="n">Share</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>Matches the live story</td><td class="n">366<span class="bar" style="--w:100.0%"></span></td><td class="n">41%</td><td>Same markup and computed styles. 15 of these rendered from the component's args because the snippet threw.</td></tr>
+<tr><td>Matches inside a padding wrapper</td><td class="n">80<span class="bar" style="--w:21.9%"></span></td><td class="n">9%</td><td>The live story wraps the component in a padding div. Inside it, markup and styles match. 3 rendered from args.</td></tr>
+<tr><td>Same markup, small style differences</td><td class="n">27<span class="bar" style="--w:7.4%"></span></td><td class="n">3%</td><td>Structure matches; a few computed styles differ.</td></tr>
+<tr><td>Different markup</td><td class="n">112<span class="bar" style="--w:30.6%"></span></td><td class="n">12%</td><td>Real documentation gaps mixed with chart and grid rendering noise. Not all reviewed by hand.</td></tr>
+<tr><td>Snippet uses code outside itself</td><td class="n">103<span class="bar" style="--w:28.1%"></span></td><td class="n">11%</td><td>The code snippet uses names defined elsewhere in the story file, so a copy doesn't run as written.</td></tr>
+<tr><td>Not in the package</td><td class="n">7<span class="bar" style="--w:1.9%"></span></td><td class="n">1%</td><td>Shown in Storybook, but not exported by 2.274.0.</td></tr>
+<tr><td>Empty in both</td><td class="n">3<span class="bar" style="--w:0.8%"></span></td><td class="n">&lt;1%</td><td>Nothing rendered in the live story or the rebuild.</td></tr>
+<tr><td>Couldn't load from the live site</td><td class="n">202<span class="bar" style="--w:55.2%"></span></td><td class="n">22%</td><td>The live site throttled repeated loads, so my snapshot didn't capture these and there was nothing to compare.</td></tr>
+<tr class="total"><td>Total</td><td class="n">900</td><td class="n">100%</td><td>446 of the 698 comparable stories (64%) match: 366 directly, 80 inside a wrapper.</td></tr>
+</tbody>
+</table></div></pv-widget></div>
+
+<h2 class="app-b">4.2 Links and method</h2>
+<div class="cards c4">
+<div class="pvc link" data-wc=""><pv-card class="pv-full-width" href="./storybook.html"><b>Rebuilt Storybook</b><span>Every story rendered from the npm package.</span></pv-card></div>
+<div class="pvc link" data-wc=""><pv-card class="pv-full-width" href="./compare.html"><b>Side-by-side viewer</b><span>Each story next to the live one, with its snippet and a highlighted diff.</span></pv-card></div>
+<div class="pvc link" data-wc=""><pv-card class="pv-full-width" href="./coinbase.html"><b>What Pit Viper could borrow from Coinbase</b><span>A companion note on Storybook structure.</span></pv-card></div>
+<div class="pvc link" data-wc=""><pv-card class="pv-full-width" href="https://github.com/darrenR89/pit-viper-rebuild"><b>Code and data on GitHub</b><span>The rebuild, the comparison scripts and the results.</span></pv-card></div>
+</div>
+<p class="method">Only public sources were used: the npm package, the public Storybook and the docs site. Each story was rebuilt from its code snippet; when a snippet threw (73 stories), the component was rendered from its args instead, and 18 of those still count as matches. The live site throttled repeated loads, which is why 202 stories have no snapshot. The Inter font and the logo and image hosts were blocked where I ran the comparison, so heights within 8px are ignored and logo images are removed before comparing. The counts and findings come from my own scripts, which are on GitHub to rerun.</p>
+</div>
+</section>
+
+<script>
+(function(){
+var hero=document.querySelector('.hero'),wins=[].slice.call(document.querySelectorAll('.win'));
+if(!hero||!wins.length)return;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function set(p,y){wins.forEach(function(w){
+var r=+w.dataset.r,d=+w.dataset.d,f=+w.dataset.f;
+/* f=0: sharp at the top, drifts out of focus as you scroll. f=1: starts soft, comes into focus mid-scroll. */
+var focus=f?Math.abs(p-0.45)/0.45:p;focus=Math.min(1,focus);
+var blur=(f?focus*4:focus*6)*d, op=f?0.45+0.5*(1-focus):0.95-0.75*p;
+var sc=1+p*0.18*d, ty=-y*0.25*d;
+w.style.transform='translate3d(0,'+ty.toFixed(1)+'px,0) rotate('+(r*(1+p)).toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
+w.style.opacity=(Math.max(0,op)*(window.innerWidth<700?0.35:1)).toFixed(3);
+w.style.filter='blur('+blur.toFixed(2)+'px)';});}
+if(reduce){set(0,0);return;}
+var tick=false;
+function run(){tick=false;var h=hero.offsetHeight,y=Math.max(0,Math.min(window.scrollY,h));set(y/h,y);}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(run);}},{passive:true});
+window.addEventListener('resize',run);run();
+})();
+</script>
+
+
+
+<script>// The only page script in the Web Component version: no Vue, no build step.
+// Sets the props that need JavaScript values (arrays), wires the copy button, and adds split panes on wide screens.
+(function () {
+  document.querySelectorAll('pv-distribution-bar[data-values]').forEach(function (b) {
+    b.values = b.dataset.values.split(',').map(Number);
+  });
+
+  document.querySelectorAll('pv-table-of-contents[data-items]').forEach(function (t) {
+    t.items = JSON.parse(t.dataset.items);
+    t.addEventListener('handle-select', function (e) {
+      var item = e.detail && e.detail[0]; if (!item) return;
+      var target = document.getElementById(item.id);
+      if (target) { target.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#' + item.id); }
+    });
+  });
+
+  // Copy email: a pv-button. On phones it's icon-only, with the label as its accessible name.
+  var phone = window.matchMedia('(max-width: 600px)').matches;
+  document.querySelectorAll('pv-button[data-copy]').forEach(function (b) {
+    var text = b.dataset.copy;
+    function set(label) {
+      if (phone) { b.removeAttribute('label'); b.setAttribute('aria-label', label); b.setAttribute('left-icon', label === 'Copied' ? 'check' : 'copy'); }
+      else b.setAttribute('label', label);
+    }
+    set('Copy email');
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(text).then(function () { set('Copied'); setTimeout(function () { set('Copy email'); }, 2000); },
+        function () { window.location.href = 'mailto:' + text; });
+    });
+  });
+
+  // Sections: pv-split-pane on wide screens (heading and quote | content). Narrow screens keep the stacked layout.
+  if (window.matchMedia('(min-width: 1025px)').matches) {
+    document.querySelectorAll('[data-pv-split]').forEach(function (sec) {
+      var side = sec.querySelector('.sec-side'), body = sec.querySelector('.sec-body');
+      var pane = document.createElement('pv-split-pane');
+      pane.setAttribute('default-size', '320'); pane.setAttribute('min-size', '240'); pane.setAttribute('max-size', '480');
+      pane.setAttribute('aria-label', 'Resize section heading');
+      var start = document.createElement('div'); start.slot = 'start'; start.appendChild(side);
+      var end = document.createElement('div'); end.slot = 'end'; end.appendChild(body);
+      pane.appendChild(start); pane.appendChild(end);
+      sec.classList.add('pv-split-host'); sec.appendChild(pane);
+    });
+  }
+})();
+</script></body></html>
