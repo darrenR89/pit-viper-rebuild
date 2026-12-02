@@ -3,5 +3,5 @@ import { build } from 'vite';
 await build({
   root: 'site', configFile: false, logLevel: 'warn', base: './',
   build: { outDir: '../.cover-dist', emptyOutDir: true, assetsDir: 'cover-assets', chunkSizeWarningLimit: 2000,
-    rollupOptions: { input: { index: 'site/index.html', short: 'site/short.html' } } },
+    rollupOptions: { input: { index: 'site/index.html', long: 'site/long.html' } } },
 });

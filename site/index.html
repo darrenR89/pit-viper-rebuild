@@ -72,7 +72,7 @@ li{margin-bottom:6px}
 .sec-head{--flex-gap:14px;--flex-align:flex-start;margin:0 0 16px}
 .sec-head .num{flex:none;margin-top:2px}
 .sec-side .sec-head h2{margin:0}
-.num{display:inline-flex;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;background:var(--color-background-brand,#073A46);color:#fff;font-weight:700;font-size:15px}
+.num{display:inline-flex}
 .sec-body>h3:first-child{margin-top:0}
 .ship{background:var(--color-background-highlight,#E4F8F6);border-left:4px solid var(--teal);border-radius:8px;padding:18px 22px;margin:24px 0 8px}
 .ship p:last-child,.ship pre{margin-bottom:0}
@@ -185,11 +185,12 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 .topbar-in{--flex-justify:space-between;--flex-gap:16px;max-width:1112px;margin:0 auto;padding:10px 16px;font-size:14px}
 .tb-who{color:var(--color-text-brand,#073A46);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-who span{color:var(--mute)}
-.tb-act{--flex-gap:14px}
+.tb-act{--flex-gap:14px}.tb-act>*+*{border-left:1px solid var(--color-border,#E7E7E7);padding-left:14px}@media(max-width:600px){.tb-act{--flex-gap:10px}.tb-act>*+*{padding-left:10px}}
 .tb-mail,.tb-link{white-space:nowrap}
 body{height:auto;min-height:100%}
 [id]{scroll-margin-top:64px}
 @media(max-width:1024px){.tb-who span,.tb-mail{display:none}}
+.acc{margin:12px 0;--accordion-summary-font-size:15px;--accordion-summary-line-height:1.5;--accordion-arrow-right-summary-padding:8px 32px 8px 8px;--accordion-content-padding:4px 8px 12px}.acc .cards{margin-top:12px}.acc pre{margin-bottom:0}.sugg{margin:24px 0 8px}.why .close{margin-top:0;border-top:0;padding-top:0}
 </style>
 </head>
 <body>
@@ -240,42 +241,30 @@ body{height:auto;min-height:100%}
 <main>
 <div class="split intro">
 <div>
-<p class="big">I installed the package from npm into a fresh Storybook, rebuilt all 900 public stories from their "Show code", and compared each with the live version. When a snippet threw an error, the rebuild rendered the component from its args instead (73 stories). The result is a <a href="./storybook.html">rebuilt Storybook</a> and a <a href="./compare.html">side-by-side viewer</a>.</p>
-<p>The components are in good shape. Of the 698 stories I could compare, 446 render the same from npm as they do live, and for 80 of those the only difference is a padding wrapper on the live story. Most of what I found was in the docs around the components: snippets that don't paste cleanly into HTML, setup steps that have moved, and pages that don't exist yet. I've tied each part back to a line from the job description.</p>
+<p class="big">I installed Pit Viper from npm, rebuilt all 900 public Storybook stories from their "Show code", and compared each one with the live site. You can browse the <a href="./storybook.html">rebuilt Storybook</a> or check any story in the <a href="./compare.html">side-by-side viewer</a>.</p>
+<p>The components are solid. Of the 698 stories I could compare, 446 render the same from the package as they do live. Where things broke, it was usually the docs around the components rather than the components themselves.</p>
 </div>
 <aside class="toc" data-pv-widget>
 <span class="pv-heading-2">In this audit</span>
-<ol class="pv-text-body-md pv-stack-8">
-<li><a href="#wc">Web Component docs that work in plain HTML</a></li>
-<li><a href="#standards">Documentation standards for Storybook</a></li>
-<li><a href="#release">Catch it before release, with the PVX rules</a></li>
-<li><a href="#appendix">Appendix: full breakdown, links and method</a></li>
-</ol>
+<div class="pv-stack-8" data-pv-toc='[{"id":"wc","label":"Web Component docs that work in plain HTML","href":"#wc"},{"id":"standards","label":"Documentation standards for Storybook","href":"#standards"},{"id":"release","label":"Catch it before release","href":"#release"},{"id":"appendix","label":"Appendix: breakdown, links and method","href":"#appendix"}]'></div>
 </aside>
 </div>
 
 <section class="sec" data-pv-split id="wc">
-<div class="sec-side"><div class="pv-flex sec-head"><span class="num">1</span><h2>Web Component docs that work in plain HTML</h2></div>
+<div class="sec-side"><div class="pv-flex sec-head"><span class="num" data-pv-num="1"></span><h2>Web Component docs that work in plain HTML</h2></div>
 <p class="role">"Ensure components work naturally within Vue applications while remaining useful as native Web Components in HTML and other server-rendered product surfaces."</p>
 </div>
 <div class="sec-body">
-<p>I copied every Web Component snippet from Storybook into a plain HTML page, the way a team building a server-rendered screen would. Almost all of them worked. Four didn't, because of one small thing.</p>
-<p>Most of those snippets (209) write each tag with an opening and a closing tag. Thirteen use a Vue shorthand instead, a tag that closes itself with <code>/&gt;</code>. Storybook runs every snippet through Vue, so they look fine there. A plain HTML page, such as one built with HTMX, doesn't. In HTML, only built-in empty elements like <code>&lt;img&gt;</code> and <code>&lt;br&gt;</code> can close themselves. On any other tag, including a custom element like <code>&lt;pv-button&gt;</code>, the browser ignores the <code>/</code>, so the tag stays open and the next element ends up inside it.</p>
-<p>For nine of the 13 that does no harm, because there's only one element. For the other four (pv-action-bar ×2, pv-selectable-card and pv-widget), a developer pastes the snippet and gets a broken layout, with nothing telling them why.</p>
-<p class="lbl">pv-action-bar, "Show code" today</p>
+<p>I pasted every Web Component snippet into a plain HTML page, the way a team building a Django or HTMX screen would. Thirteen of them close their tags Vue-style, with <code>/&gt;</code>. Vue is happy with that. A browser isn't. On a custom element it ignores the slash, so the next element ends up nested inside the last one. In four snippets that breaks the layout, and nothing on the page tells you why.</p>
+<p class="lbl">pv-action-bar, "Show code" today, and the fix</p>
 <pre><code>&lt;pv-button label="Button" variant="ghost" /&gt;
 &lt;pv-button label="Button" variant="ghost" /&gt;
-&lt;pv-button label="Button" variant="ghost" /&gt;
-<span class="c">&lt;!-- in HTML: button 2 inside button 1, button 3 inside button 2. Only the first shows. --&gt;</span></code></pre>
-<p class="lbl">Works in Vue and in HTML</p>
-<pre><code>&lt;pv-button label="Button" variant="ghost"&gt;&lt;/pv-button&gt;</code></pre>
-<p><a href="./compare.html#buttons-pv-action-bar--default">See it side by side.</a> Two more things trip up a server-rendered page:</p>
-<ul>
-<li>Web Components only get styles from a <code>&lt;link&gt;</code> to <code>pit-viper-v3.css</code>. The README shows a link, but doesn't say it's required. A CSS import from JavaScript styles Vue components and leaves Web Components bare.</li>
-<li>The script path on the Storybook Introduction page no longer exists. It points to <code>/dist/web/pv-button/pv-button.js</code>, but in 2.274.0 that file is at <code>pv-components/dist/web/components/pv-button/pv-button.js</code>. A team following the page gets a 404, and <code>&lt;pv-button&gt;</code> stays an empty, unstyled tag with no error on the page itself. The package also ships one script that registers every component, <code>pv-components/dist/web/pv-components.iife.js</code>, which is what my rebuild uses and the simplest thing to document.</li>
-</ul>
-<p class="lbl">The whole setup in a Django and HTMX page</p>
-<p>This is the full setup for a Django page using HTMX, with the real paths from 2.274.0. I tested it in a browser. The action bar loads after the page does, and all three buttons render without any extra code, because custom elements set themselves up when they're added to the page.</p>
+<span class="c">&lt;!-- in HTML the second button lands inside the first --&gt;</span>
+
+&lt;pv-button label="Button" variant="ghost"&gt;&lt;/pv-button&gt;</code></pre>
+<p>Setup has a couple of gaps as well. Web Components only get their styles from a <code>&lt;link&gt;</code> to the CSS, which the README never says, and the script path on the Introduction page 404s in 2.274.0. <a href="./compare.html#buttons-pv-action-bar--default">See the action bar side by side.</a></p>
+<div class="acc" data-pv-accordion data-header="The full Django and HTMX setup I tested">
+<p>Real paths from 2.274.0. I ran this in Chromium: the action bar arrives after the page has loaded, and all three buttons render with no extra code, because custom elements set themselves up when they're added to the page.</p>
 <pre class="scroll"><code><span class="c">{% comment %}
   npm install @turquoisehealth/pit-viper@2.274.0 htmx.org@2.0.4, then copy once from node_modules/:
   @turquoisehealth/pit-viper/_site/assets/css/pit-viper-v3.css             → static/pit-viper/
@@ -304,40 +293,29 @@ body{height:auto;min-height:100%}
   &lt;pv-button label="Reject" variant="ghost"&gt;&lt;/pv-button&gt;
   &lt;pv-button label="Escalate" variant="ghost"&gt;&lt;/pv-button&gt;
 &lt;/pv-action-bar&gt;</code></pre>
-<div class="ship"><p class="ship-h">What I'd suggest</p>
-<p>Closing tags in all 13 snippets, a lint rule that rejects <code>&lt;pv-… /&gt;</code> in Web Component stories, and a short "Using Pit Viper in server-rendered HTML" page built around an example like the one above: which files to copy, the link, the script and the sprite, and a partial that loads after the page.</p>
 </div>
+<div class="acc" data-pv-accordion data-header="Why the self-closing tags break, and where the script moved">
+<p>In HTML, only built-in empty elements like <code>&lt;img&gt;</code> and <code>&lt;br&gt;</code> can close themselves. Storybook runs every snippet through Vue, so the shorthand looks fine there. 209 snippets already use full closing tags. Of the 13 that don't, nine have a single element and get away with it. The four that break are pv-action-bar (twice), pv-selectable-card and pv-widget.</p>
+<p>The Introduction page points to <code>/dist/web/pv-button/pv-button.js</code>. In 2.274.0 that file is at <code>pv-components/dist/web/components/pv-button/pv-button.js</code>. Following the page leaves <code>&lt;pv-button&gt;</code> as an empty tag with no error. The package also ships <code>pv-components/dist/web/pv-components.iife.js</code>, one script that registers every component, which is the simpler thing to document.</p>
+</div>
+<div class="sugg" data-pv-banner data-label="What I'd suggest" data-description="Fix the 13 snippets and add a lint rule so self-closing pv- tags can't come back. Then add a short page on using Pit Viper in server-rendered HTML, built around the example above."></div>
 </div>
 </section>
 
 <section class="sec" data-pv-split id="standards">
-<div class="sec-side"><div class="pv-flex sec-head"><span class="num">2</span><h2>Documentation standards for Storybook</h2></div>
-<p class="role">"Improve the documentation…" · "Product engineers can ship high-quality experiences more quickly because our design system gives them stronger defaults."</p>
+<div class="sec-side"><div class="pv-flex sec-head"><span class="num" data-pv-num="2"></span><h2>Documentation standards for Storybook</h2></div>
+<p class="role">"Product engineers can ship high-quality experiences more quickly because our design system gives them stronger defaults."</p>
 </div>
 <div class="sec-body">
-<h3>2.1 A Colors page</h3>
-<p>Pit Viper already has 18 color tokens, but Storybook has no page that shows them, so the only way to find them is to read the CSS.</p>
+<p>Pit Viper has 18 color tokens and no page that shows them. I only found them by reading the CSS.</p>
 <div data-pv-widget class="sw-widget"><span class="pv-heading-2">Pit Viper color tokens</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">The 18 tokens defined in pit-viper-v3.css, grouped by role.</p>
 <p class="lbl">Text</p>
 <div class="sw"><div><i style="background:#121313"></i>text-body</div><div><i style="background:#073A46"></i>text-brand</div><div><i style="background:#6E6962"></i>text-tertiary</div><div><i style="background:#928C84"></i>text-quaternary</div><div><i style="background:#36C5BA"></i>text-teal</div><div><i style="background:#FF7A4E"></i>text-orange</div><div><i style="background:#C97AEB"></i>text-purple</div><div><i style="background:#F2AD0D"></i>text-gold</div><div><i style="background:#7C8AF4"></i>text-periwinkle</div><div><i style="background:#95C54C"></i>text-green</div></div>
 <p class="lbl">Border and background</p>
 <div class="sw"><div><i style="background:#E7E7E7"></i>border</div><div><i style="background:#073A46"></i>border-brand</div><div><i style="background:#FDFDFC"></i>background-body</div><div><i style="background:#F9F8F6"></i>background-accent</div><div><i style="background:#F8F7F1"></i>background-table-hover</div><div><i style="background:#073A46"></i>background-brand</div><div><i style="background:#E4F8F6"></i>background-highlight</div><div><i style="background:#EDEBE7"></i>background-disabled</div></div>
 </div>
-<p>There are no status colors, so the same meaning ends up in different colors:</p>
-<ul>
-<li>An error is a different red on an input, an error tag and a destructive button (<code>#FF471A</code>, <code>#E85E33</code>, <code>#801A00</code>).</li>
-<li>The pale red behind an error toast isn't the one behind a destructive button.</li>
-<li>Success green on a tag is slightly different from success green on the stepper.</li>
-</ul>
-<p>The stylesheet already uses names like <code>--color-text-success</code> and <code>--color-border-critical</code>. They just aren't defined, so every component falls back to its own hex.</p>
-<p class="lbl">Others put this page first</p>
-<div class="cards c3">
-<div class="pvc link" data-pv-card data-href="https://cds-storybook.coinbase.com/?path=/story/colors--default"><b>Coinbase</b><span>Colors is first in the sidebar, with every token grouped by role.</span></div>
-<div class="pvc link" data-pv-card data-href="https://vibe.monday.com/?path=/docs/foundations-colors--colors"><b>monday.com Vibe</b><span>Every token gets a one-line rule for when to use it.</span></div>
-<div class="pvc link" data-pv-card data-href="https://workday.github.io/canvas-tokens/?path=/docs/tokens-system-color-foreground--docs"><b>Workday Canvas</b><span>A page per role, with the code to use each token.</span></div>
-</div>
-<div class="ship"><p class="ship-h">What I'd suggest</p>
-<p>A Colors page at the top of Storybook, grouped by role, with a one-line rule per token. Then define the status tokens the stylesheet already asks for, so every component gets the same color for the same meaning:</p>
+<p>There are no status colors either. An error is one red on an input, another on a tag and a third on a destructive button. The stylesheet already reads tokens like <code>--color-text-success</code>, but nothing defines them, so each component falls back to its own hex.</p>
+<div class="acc" data-pv-accordion data-header="The status tokens, using today's fallback values">
 <pre><code><span class="c">/* Already used in pit-viper-v3.css. These are today's fallback values. */</span>
 --color-text-success: #59762E;
 --color-background-success: #E0EECE;
@@ -346,53 +324,56 @@ body{height:auto;min-height:100%}
 --color-background-warning: #FAEBC6;
 --color-border-critical: #E85E33;
 --color-background-critical: #FDEDE8;
-<span class="c">/* New: one red for error text, picked from the three in use */</span>
+<span class="c">/* New: one red for error text, picked from the three in use (#FF471A, #E85E33, #801A00) */</span>
 --color-text-critical: #801A00;</code></pre>
 </div>
-<h3>2.2 Component pages that show what you need to build</h3>
+<div class="acc" data-pv-accordion data-header="Other gaps on component pages, and how other teams handle colors">
 <ul>
-<li><b>Implementation notes.</b> A short block for what the snippet can't show. PvRange's story sits in a 360px wrapper the snippet leaves out, so nothing says the slider fills its container (<a href="./compare.html#display-pvrange--default">example</a>). 17 PvDataTable stories hide <code>createMockServerConfig()</code>, which is where the table gets its data. Without it, a team can't see what their server needs to send back (the response format).</li>
-<li><b>Show how sizes map.</b> Vue components share one size scale (xs to 2x), and PvButton uses md, lg and xl from it. Those render as the CSS sizes small, default and large. That looks deliberate, but nothing in the docs connects the two sets of names or says what you get if you leave <code>size</code> unset (lg, 24px).</li>
-<li><b>Mark what isn't released.</b> <code>AskTqChat</code>, <code>PvTableOverlayMenuItemRenderer</code> and <code>PvSelect</code> are in Storybook but not in the package. An Alpha folder, as <a href="./coinbase.html">Coinbase uses</a>, and the package version on each page would make that clear.</li>
+<li><b>Implementation notes.</b> PvRange's story sits in a 360px wrapper the snippet leaves out (<a href="./compare.html#display-pvrange--default">example</a>). 17 PvDataTable stories hide <code>createMockServerConfig()</code>, which is where the table gets its data, so a team can't see the response format their server needs to send.</li>
+<li><b>Size names.</b> PvButton's <code>md</code>, <code>lg</code> and <code>xl</code> render as the CSS sizes small, default and large. It looks deliberate, but the docs don't connect the two, or say that leaving <code>size</code> unset gives you lg.</li>
+<li><b>Unreleased components.</b> <code>AskTqChat</code>, <code>PvTableOverlayMenuItemRenderer</code> and <code>PvSelect</code> are in Storybook but not in the package. An Alpha folder, like <a href="./coinbase.html">Coinbase's</a>, would make that clear.</li>
 </ul>
+<div class="cards c3">
+<div class="pvc link" data-pv-card data-href="https://cds-storybook.coinbase.com/?path=/story/colors--default"><b>Coinbase</b><span>Colors is first in the sidebar, with every token grouped by role.</span></div>
+<div class="pvc link" data-pv-card data-href="https://vibe.monday.com/?path=/docs/foundations-colors--colors"><b>monday.com Vibe</b><span>Every token gets a one-line rule for when to use it.</span></div>
+<div class="pvc link" data-pv-card data-href="https://workday.github.io/canvas-tokens/?path=/docs/tokens-system-color-foreground--docs"><b>Workday Canvas</b><span>A page per role, with the code to use each token.</span></div>
+</div>
+</div>
+<div class="sugg" data-pv-banner data-label="What I'd suggest" data-description="A Colors page near the top of Storybook with a line on when to use each token. Then define the missing status tokens, so the same meaning always gets the same color."></div>
 </div>
 </section>
 
 <section class="sec" data-pv-split id="release">
-<div class="sec-side"><div class="pv-flex sec-head"><span class="num">3</span><h2>Catch it before release, with the PVX rules</h2></div>
+<div class="sec-side"><div class="pv-flex sec-head"><span class="num" data-pv-num="3"></span><h2>Catch it before release</h2></div>
 <p class="role">"Accessibility, visual consistency, and interaction issues are caught and resolved before release."</p>
 </div>
 <div class="sec-body">
-<p>I'd catch most of this with three checks. They each look at something different, and all three can run in one CI job over the same rebuilt stories.</p>
+<p>None of this needs someone to spot it in review. I'd run these checks on every release, since each one sees things the others miss.</p>
 <div class="cards c2">
-<div data-pv-widget><span class="pv-heading-2">Rebuild every story from npm</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">This is the rebuild I made for this audit, run on every release instead of once (<a href="./compare.html">side-by-side viewer</a>). It checks rendering: markup and styles against the live story. It's how I found the self-closing tags, the unreleased components, and snippets that can't run as written. For example, PvQuestion's multi-question story uses <code>options</code> without defining it, so a copy renders nothing (<a href="./compare.html#ai-pvquestion--multi-question-flow">example</a>).</p>
+<div data-pv-widget><span class="pv-heading-2">Rebuild every story from npm</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">Compares markup and styles with the live story. It's what caught the self-closing tags and the components that aren't in the package yet.</p>
 </div>
-<div data-pv-widget><span class="pv-heading-2">Run the PVX rules against core</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">The 3.0 alpha's PVX checker covers naming and tokens, for extensions that product teams build. Core doesn't meet those rules yet:</p>
+<div data-pv-widget><span class="pv-heading-2">Run the PVX rules against core</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">The 3.0 alpha already has naming and token rules for extensions. Core doesn't pass them yet. 139 component rules use a raw hex value, and most class names follow a different pattern.</p>
+</div>
+<div data-pv-widget class="span-all"><span class="pv-heading-2">Run axe on every story</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">I couldn't find an accessibility check, so I added axe to the rebuild. 717 of the 825 stories that render came back clean. Most of the rest are missing labels, unnamed buttons or low contrast. Some of that is the story rather than the component, so each one needs a look. axe can't test the keyboard, so I'd add a few keyboard tests too.</p>
+</div>
+</div>
+<div class="acc" data-pv-accordion data-header="The PVX results in detail">
 <ul>
 <li><b>Names.</b> Components should be <code>pv-name</code> / <code>PvName</code>. Most are, but AskTqBuddy, TqLoader and "AskTQ Chat" aren't.</li>
-<li><b>Classes.</b> PVX uses <code>name__part</code> and <code>name--variant</code>, while core uses plain hyphens (<code>pv-button-small</code>) for 612 of 621 classes. An extension that graduates would have to rename its classes, or core would end up with two styles.</li>
-<li><b>Color.</b> PVX rejects hex values in component CSS and any <code>var()</code> that isn't a real token. Core's 143 token definitions are fine, since that's where hex belongs. But 139 component rules use a raw hex value, 673 more use one as a <code>var()</code> fallback where PVX expects another token, and 27 tokens are read but never defined.</li>
+<li><b>Classes.</b> PVX uses <code>name__part</code> and <code>name--variant</code>. Core uses plain hyphens (<code>pv-button-small</code>) for 612 of 621 classes, so an extension that graduates would have to rename its classes.</li>
+<li><b>Color.</b> PVX rejects hex in component CSS and any <code>var()</code> that isn't a real token. Core's 143 token definitions are fine. But 139 component rules use a raw hex value, 673 more use one as a <code>var()</code> fallback, and 27 tokens are read but never defined.</li>
+<li><b>axe.</b> Missing labels in 32 stories, buttons with no accessible name in 22, low contrast in 42. The full results are in the repo.</li>
 </ul>
 </div>
-<div data-pv-widget class="span-all"><span class="pv-heading-2">Run axe on every story</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">Neither check above looks at accessibility, and I couldn't find an accessibility check in the public Storybook. So I added one to the rebuild: axe-core's WCAG 2.1 A and AA rules, run inside each of the 825 stories that render. 717 had no issues. The rest were mostly missing labels (32 stories), buttons with no accessible name (22) and low color contrast (42). Some of that is the story, like an icon-only button with no <code>aria-label</code>, and some is the component. Each one needs a look before calling it a bug. axe also can't test keyboard use or focus order, so I'd pair it with a few keyboard tests for the interactive components.</p>
-</div>
-</div>
-<div class="ship"><p class="ship-h">What I'd suggest</p>
-<p>One CI job that runs all three over the rebuilt stories on every release, plus keyboard and focus tests for menus, modals and inputs, and a short naming page that makes the PVX conventions the rule for core too.</p>
-</div>
+<div class="sugg" data-pv-banner data-label="What I'd suggest" data-description="One CI job that runs all three over the rebuilt stories, plus keyboard tests for menus, modals and inputs."></div>
 </div>
 </section>
 
 <section class="why">
 <h2>Why this is the work I'd want to do</h2>
-<div class="cards c3">
-<div data-pv-widget><span class="pv-heading-2">I start from the consumer</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">Every finding here is something a product engineer would run into in their first week with the package.</p></div>
-<div data-pv-widget><span class="pv-heading-2">I build tools that keep standards in place</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">For this audit I made the rebuild and the <a href="./compare.html">side-by-side viewer</a> (<a href="https://github.com/darrenR89/pit-viper-rebuild">code on GitHub</a>). In the role I'd keep going: checks that run on every change, like the closing-tag lint rule and a token check, so the standards hold without someone having to catch them in review.</p></div>
-<div data-pv-widget><span class="pv-heading-2">I fix things at the right level</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">I'd rather fix the cause than patch each case: a lint rule instead of editing 13 snippets by hand, and tokens instead of a hex value in every component. For core, I'd use the PVX rules the team already wrote rather than invent new ones.</p></div>
-</div>
 <div class="close">
-<p>I think of a design system as a product, and its users are the engineers building on it. So I tested Pit Viper the way they would. None of what I found is a big deal by itself. But when a pasted example breaks or a token isn't there, people stop trusting the docs and start building their own workarounds.</p>
-<p>That's the job as I read it. Keep Vue and the Web Components working from one source, write docs a team can copy from without guessing, and hold the standards the team already has, so product engineers get stronger defaults and ship faster. This audit is a glimpse of that approach.</p>
+<p>I treat a design system like a product whose users are the engineers building on it, so I tested Pit Viper the way one of them would. Nothing I found is a big deal on its own. But every snippet that breaks when you paste it, or token that isn't there, chips away at trust in the docs. Once that goes, teams start building their own workarounds.</p>
+<p>That's the part of this role I'd enjoy most. I want docs a team can copy from without guessing, and I'd rather build a check than rely on someone catching the same mistake in review. This audit is a glimpse of how I'd go about it.</p>
 </div>
 </section>
 

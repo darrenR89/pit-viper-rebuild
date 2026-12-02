@@ -1,6 +1,6 @@
 // Mounts Pit Viper Vue components (from the npm package) into the static audit page.
 import { createApp, h } from 'vue';
-import { PvDistributionBar, PvCard, PvSplitPane, PvTag, PvWidget, PvTooltipV2, PvButton } from '@turquoisehealth/pit-viper/components';
+import { PvDistributionBar, PvCard, PvSplitPane, PvTag, PvWidget, PvTooltipV2, PvButton, PvAccordion, PvBanner, PvTableOfContents, PvCounterBadge } from '@turquoisehealth/pit-viper/components';
 
 const html = (markup) => () => h('div', { innerHTML: markup });
 
@@ -53,7 +53,8 @@ document.querySelectorAll('[data-pv-copy]').forEach((el) => {
   createApp({
     data: () => ({ label: 'Copy email' }),
     render() {
-      return h(PvButton, { label: this.label, variant: 'secondary', leftIcon: 'copy', onClick: async () => {
+      const phone = window.matchMedia('(max-width: 600px)').matches;
+      return h(PvButton, { ...(phone ? { ariaLabel: this.label } : { label: this.label }), variant: 'secondary', leftIcon: phone && this.label === 'Copied' ? 'check' : 'copy', onClick: async () => {
         try { await navigator.clipboard.writeText(text); this.label = 'Copied'; } catch { window.location.href = `mailto:${text}`; }
         setTimeout(() => { this.label = 'Copy email'; }, 2000);
       } });
@@ -73,4 +74,27 @@ document.querySelectorAll('.sw > div').forEach((el) => {
   createApp({ render: () => h(PvTooltipV2, { description: hex, position: 'top-center', useTeleport: true, disableInteractive: true }, {
     trigger: () => h('span', { class: 'sw-item', tabindex: 0, 'aria-label': `${name}, ${hex}` }, [h('i', { style: { background: hex } }), name]),
   }) }).mount(el);
+});
+
+// Section numbers: PvCounterBadge. Runs after PvSplitPane so the badge mounts in the live DOM.
+document.querySelectorAll('[data-pv-num]').forEach((el) => {
+  createApp({ render: () => h(PvCounterBadge, { value: Number(el.dataset.pvNum), variant: 'primary', size: 'md', rounded: true }) }).mount(el); });
+
+// Collapsed detail: PvAccordion, header text from data-header, content from the markup.
+document.querySelectorAll('[data-pv-accordion]').forEach((el) => {
+  const markup = el.innerHTML;
+  createApp({ render: () => h(PvAccordion, { header: el.dataset.header }, { default: html(markup) }) }).mount(el); });
+
+// Suggestions: PvBanner.
+document.querySelectorAll('[data-pv-banner]').forEach((el) => {
+  createApp({ render: () => h(PvBanner, { label: el.dataset.label, description: el.dataset.description, variant: 'Universal', accentColor: 'Green', orientation: 'Vertical' }) }).mount(el); });
+
+// Contents list: PvTableOfContents, inside the PvWidget mounted above.
+document.querySelectorAll('[data-pv-toc]').forEach((el) => {
+  const items = JSON.parse(el.dataset.pvToc);
+  createApp({
+    data: () => ({ active: '' }),
+    render() { return h(PvTableOfContents, { items, modelValue: this.active, 'onUpdate:modelValue': (v) => { this.active = v; },
+      onHandleSelect: (item) => { document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#' + item.id); } }); },
+  }).mount(el);
 });
