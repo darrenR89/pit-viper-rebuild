@@ -256,7 +256,7 @@ body{height:auto;min-height:100%}
 <span class="c">&lt;!-- in HTML the second button lands inside the first --&gt;</span>
 
 &lt;pv-button label="Button" variant="ghost"&gt;&lt;/pv-button&gt;</code></pre>
-<p>Setup has a couple of gaps as well. Web Components only get their styles from a <code>&lt;link&gt;</code> to the CSS, which the README never says, and the script path on the Introduction page 404s in 2.274.0. <a href="./compare.html#buttons-pv-action-bar--default">See the action bar side by side.</a></p>
+<p>Setup has a couple of gaps as well. The README shows a <code>&lt;link&gt;</code> to the CSS, but doesn't say Web Components need it. Importing the CSS from JavaScript instead leaves them unstyled. And the script path on the Introduction page 404s in 2.274.0. <a href="./compare.html#buttons-pv-action-bar--default">See the action bar side by side.</a></p>
 <div class="acc" data-pv-accordion data-header="The full Django and HTMX setup I tested">
 <p>Real paths from 2.274.0. I ran this in Chromium: the action bar arrives after the page has loaded, and all three buttons render with no extra code, because custom elements set themselves up when they're added to the page.</p>
 <pre class="scroll"><code><span class="c">{% comment %}
