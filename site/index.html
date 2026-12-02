@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .hero{color:#fff;padding:0 16px}
-.hero-in{max-width:1080px;margin:0 auto;padding:120px 0 88px}
+.hero-in{max-width:1080px;margin:0 auto;padding:120px 0 104px}
 .hero nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;font-size:14px;font-weight:500;margin-bottom:88px}
 .hero nav b{margin-right:auto;font-weight:700;letter-spacing:.02em}
 .hero nav a{color:#fff;opacity:.85;text-decoration:none}
@@ -162,6 +162,16 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 .c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1000px){.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.c4{grid-template-columns:minmax(0,1fr)}.appendix{padding:56px 0 64px}}
+
+.strip{background:var(--color-background-body,#FDFDFC);border-bottom:1px solid var(--rule)}
+.strip-in{max-width:1112px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:12px 24px;font-size:14px}
+.strip-in p{margin:0;white-space:nowrap}
+.strip-t b,.strip-k b{font-weight:700;color:var(--color-text-brand,#073A46)}
+.strip .ver{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--color-text-brand,#073A46);background:var(--color-background-highlight,#E4F8F6);padding:2px 6px;border-radius:4px;margin-left:4px}
+.strip-bar{flex:1;min-width:160px}
+.strip-k .sw-dot{margin-right:6px}
+.strip-a{font-weight:600;white-space:nowrap}
+@media(max-width:860px){.strip-in{flex-wrap:wrap}.strip-t{flex-basis:100%;white-space:normal!important}.strip-bar{flex-basis:100%}.strip-a{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -189,9 +199,16 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <p class="eyebrow">Design system audit · Senior Design Engineer role</p>
 <h1>Pit Viper, from the outside in</h1>
 <p class="lede">A first look at how Pit Viper's components, tokens and docs fit together, built and tested from the public package the way a product team would use it.</p>
-<div class="stats"><div class="nums"><div><b>900</b>Storybook stories rebuilt from npm, <code class="ver">@turquoisehealth/pit-viper@2.274.0</code></div></div><div class="hero-dist"><div id="pv-dist" class="dist hero-dist" data-values="446,27,112,103,7,3,202" role="img" aria-label="900 Storybook stories: 446 identical, 27 style differences, 112 different markup, 103 snippet uses code outside itself, 7 not in the package, 3 empty in both, 202 not loaded"></div><ul class="legend" aria-label="How the 900 stories rendered"><li><i class="sw-dot pv-data-surface-visualization-1"></i><b>446</b> identical to the live story</li><li><i class="sw-dot pv-data-surface-visualization-2"></i><b>27</b> small style differences</li><li><i class="sw-dot pv-data-surface-visualization-3"></i><b>112</b> different markup</li><li><i class="sw-dot pv-data-surface-visualization-4"></i><b>103</b> snippet uses code outside itself</li><li><i class="sw-dot pv-data-surface-visualization-5"></i><b>7</b> not in the package</li><li><i class="sw-dot pv-data-surface-visualization-6"></i><b>3</b> empty in both</li><li><i class="sw-dot pv-data-surface-visualization-7"></i><b>202</b> couldn't load from the live site</li></ul><p class="cta hero-cta"><a href="#breakdown">Breakdown explained →</a></p></div></div>
 </div>
 </div></header>
+<section class="strip" aria-label="Rebuild summary">
+<div class="strip-in">
+<p class="strip-t"><b>900</b> Storybook stories rebuilt from npm <code class="ver">@turquoisehealth/pit-viper@2.274.0</code></p>
+<div id="pv-dist" class="strip-bar" data-values="446,27,112,103,7,3,202" data-size="xs" role="img" aria-label="900 Storybook stories: 446 identical, 27 style differences, 112 different markup, 103 snippet uses code outside itself, 7 not in the package, 3 empty in both, 202 not loaded"></div>
+<p class="strip-k"><i class="sw-dot pv-data-surface-visualization-1"></i><b>446</b> identical</p>
+<a class="strip-a" href="#breakdown">Breakdown explained →</a>
+</div>
+</section>
 <main>
 <div class="split intro">
 <div>

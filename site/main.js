@@ -8,7 +8,7 @@ const html = (markup) => () => h('div', { innerHTML: markup });
 const dist = document.getElementById('pv-dist');
 if (dist) {
   const values = dist.dataset.values.split(',').map(Number);
-  createApp({ render: () => h(PvDistributionBar, { values }) }).mount(dist);
+  createApp({ render: () => h(PvDistributionBar, { values, ...(dist.dataset.size ? { size: dist.dataset.size } : {}) }) }).mount(dist);
 }
 
 // Cards: PvCard, as a link when data-href is set.
