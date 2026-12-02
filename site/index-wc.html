@@ -86,7 +86,9 @@ a.card span{font-size:15px;color:var(--mute)}
 .close{font-size:19px;line-height:1.55;max-width:none;margin:40px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
 .close p:last-child{margin-bottom:0}
 .breakdown{margin-top:72px;padding:64px 0 72px;border-top:0;background:var(--color-background-accent);box-shadow:0 0 0 100vmax var(--color-background-accent);clip-path:inset(0 -100vmax)}
-.cards>[data-pv-card],.cards>[data-pv-widget]{display:flex}
+.cards>[data-pv-card],.cards>[data-pv-widget],.cards>[data-wc]{display:flex}
+/* pv-card and pv-widget are custom elements: as flex boxes their inner card stretches to the row height. */
+.cards pv-card,.cards pv-widget{display:flex}
 .breakdown .pv-tag,.breakdown [data-pv-tag]{margin-bottom:12px}
 .breakdown h2{margin-top:12px}
 .bd-widget{margin-top:20px}
@@ -375,7 +377,7 @@ body{height:auto;min-height:100%}
 <div class="app-in">
 <span><pv-tag label="4 · Appendix" variant="secondary"></pv-tag></span>
 <h2 id="breakdown">4.1 Full breakdown: the 900 stories</h2>
-<p>How each of the 900 stories compared with the live Storybook. Open any of them in the <a href="./compare.html">side-by-side viewer</a>.</p>
+<p>How each of the 900 stories compared with the live Storybook. Open any of them in the <a href="./compare.html" target="_blank" rel="noopener">side-by-side viewer</a>.</p>
 <div class="bd-widget" data-wc=""><pv-widget class="pv-full-width"><div class="scroll"><table class="pv-table bd bd-c">
 <thead><tr><th>Outcome</th><th class="n">Stories</th><th class="n">Share</th><th>What it means</th></tr></thead>
 <tbody>
@@ -393,10 +395,10 @@ body{height:auto;min-height:100%}
 
 <h2 class="app-b">4.2 Links and method</h2>
 <div class="cards c4">
-<div class="pvc link" data-wc=""><pv-card class="pv-full-width" href="./storybook.html"><b>Rebuilt Storybook</b><span>Every story rendered from the npm package.</span></pv-card></div>
-<div class="pvc link" data-wc=""><pv-card class="pv-full-width" href="./compare.html"><b>Side-by-side viewer</b><span>Each story next to the live one, with its snippet and a highlighted diff.</span></pv-card></div>
-<div class="pvc link" data-wc=""><pv-card class="pv-full-width" href="./coinbase.html"><b>What Pit Viper could borrow from Coinbase</b><span>A companion note on Storybook structure.</span></pv-card></div>
-<div class="pvc link" data-wc=""><pv-card class="pv-full-width" href="https://github.com/darrenR89/pit-viper-rebuild"><b>Code and data on GitHub</b><span>The rebuild, the comparison scripts and the results.</span></pv-card></div>
+<div class="pvc link" data-wc=""><pv-card class="pv-full-width" href="./storybook.html" target="_blank" rel="noopener"><b>Rebuilt Storybook</b><span>Every story rendered from the npm package.</span></pv-card></div>
+<div class="pvc link" data-wc=""><pv-card class="pv-full-width" href="./compare.html" target="_blank" rel="noopener"><b>Side-by-side viewer</b><span>Each story next to the live one, with its snippet and a highlighted diff.</span></pv-card></div>
+<div class="pvc link" data-wc=""><pv-card class="pv-full-width" href="./coinbase.html" target="_blank" rel="noopener"><b>What Pit Viper could borrow from Coinbase</b><span>A companion note on Storybook structure.</span></pv-card></div>
+<div class="pvc link" data-wc=""><pv-card class="pv-full-width" href="https://github.com/darrenR89/pit-viper-rebuild" target="_blank" rel="noopener"><b>Code and data on GitHub</b><span>The rebuild, the comparison scripts and the results.</span></pv-card></div>
 </div>
 <p class="method">Only public sources were used: the npm package, the public Storybook and the docs site. Each story was rebuilt from its code snippet; when a snippet threw (73 stories), the component was rendered from its args instead, and 18 of those still count as matches. The live site throttled repeated loads, which is why 202 stories have no snapshot. The Inter font and the logo and image hosts were blocked where I ran the comparison, so heights within 8px are ignored and logo images are removed before comparing. The counts and findings come from my own scripts, which are on GitHub to rerun.</p>
 </div>
