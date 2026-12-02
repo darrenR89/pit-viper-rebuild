@@ -249,7 +249,7 @@ body{height:auto;min-height:100%}
 <p class="role">"Ensure components work naturally within Vue applications while remaining useful as native Web Components in HTML and other server-rendered product surfaces."</p>
 </div>
 <div class="sec-body">
-<p>I pasted every Web Component snippet into a plain HTML page, the way a team building a Django or HTMX screen would. Thirteen of them close their tags Vue-style, with <code>/&gt;</code>. Vue is happy with that. A browser isn't. On a custom element it ignores the slash, so the next element ends up nested inside the last one. In four snippets that breaks the layout, and nothing on the page tells you why.</p>
+<p>I pasted every Web Component snippet into a plain HTML page, the way a team building a Django or HTMX screen would. Thirteen of them close their tags Vue-style, with <code>/&gt;</code>. Vue is happy with that, but a browser isn't. On a custom element it ignores the slash, so the next element ends up nested inside the last one. In four snippets that breaks the layout, and nothing on the page tells you why.</p>
 <p class="lbl">pv-action-bar, code snippet today, and the fix</p>
 <pre><code>&lt;pv-button label="Button" variant="ghost" /&gt;
 &lt;pv-button label="Button" variant="ghost" /&gt;
