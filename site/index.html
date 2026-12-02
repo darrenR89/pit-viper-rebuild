@@ -276,15 +276,19 @@ body{height:auto;min-height:100%}
 </ul>
 <p class="lbl">The whole setup in a Django and HTMX page</p>
 <p>This is the full setup for a Django page using HTMX, with the real paths from 2.274.0. I tested it in a browser. The action bar loads after the page does, and all three buttons render without any extra code, because custom elements set themselves up when they're added to the page.</p>
-<pre class="scroll"><code><span class="c">{# Copy once from node_modules/@turquoisehealth/pit-viper/:
-   _site/assets/css/pit-viper-v3.css             → static/pit-viper/
-   pv-components/dist/web/pv-components.iife.js  → static/pit-viper/
-   _src/assets/sprite-v2.svg                     → templates/pit-viper/ #}</span>
+<pre class="scroll"><code><span class="c">{% comment %}
+  npm install @turquoisehealth/pit-viper@2.274.0 htmx.org@2.0.4, then copy once from node_modules/:
+  @turquoisehealth/pit-viper/_site/assets/css/pit-viper-v3.css             → static/pit-viper/
+  @turquoisehealth/pit-viper/pv-components/dist/web/pv-components.iife.js  → static/pit-viper/
+  @turquoisehealth/pit-viper/_src/assets/sprite-v2.svg                     → templates/pit-viper/
+  htmx.org/dist/htmx.min.js                                                → static/htmx/
+{% endcomment %}</span>
 
 <span class="c">{# templates/base.html #}</span>
 {% load static %}
 &lt;link rel="stylesheet" href="{% static 'pit-viper/pit-viper-v3.css' %}"&gt;
 &lt;script src="{% static 'pit-viper/pv-components.iife.js' %}"&gt;&lt;/script&gt;
+&lt;script src="{% static 'htmx/htmx.min.js' %}"&gt;&lt;/script&gt;
 &lt;body&gt;
   {% include "pit-viper/sprite-v2.svg" %}
   {% block content %}{% endblock %}
