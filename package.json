@@ -11,7 +11,8 @@
     "compare": "node scripts/compare.mjs",
     "generate": "node scripts/generate-stories.mjs",
     "snapshot": "node scripts/snapshot-rebuild.mjs",
-    "compare-all": "node scripts/compare-all.mjs"
+    "compare-all": "node scripts/compare-all.mjs",
+    "axe-all": "node scripts/axe-all.mjs"
   },
   "dependencies": {
     "@turquoisehealth/pit-viper": "2.274.0",
@@ -25,6 +26,7 @@
   "devDependencies": {
     "@storybook/vue3-vite": "^10.0.8",
     "@vitejs/plugin-vue": "^6.0.11",
+    "axe-core": "^4.11.0",
     "storybook": "^10.0.8",
     "vite": "^7.3.8"
   }

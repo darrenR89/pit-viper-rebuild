@@ -29,6 +29,7 @@ npm run generate           # writes src/stories/ from reference/live-stories-all
 npm run build-storybook
 npm run snapshot           # renders every story: out/rebuild-snapshot.json
 npm run compare-all        # out/report-all.md and out/report-all.json
+npm run axe-all            # axe-core WCAG 2.1 A/AA on every rebuilt story: out/axe-all.json
 ```
 
 `generate` copies each live story's "Show code" source into a story file and imports every component from the npm package. If a snippet throws because it uses something it doesn't define, the story falls back to the component with its args. The reason is recorded in `parameters.rebuild.fallback`.
@@ -50,7 +51,7 @@ It checks both against `reference/live-storybook.json`, which holds the same mea
 | `.storybook/` | Storybook 10 (Vue 3 + Vite), configured as the README describes |
 | `src/stories/` | The generated stories, one file per live title. Each story notes the live id it copies |
 | `src/rebuild-helpers.js` | Stand-ins for `WebComponentStory` and `VueComponentStory`, which the package doesn't export |
-| `scripts/generate-stories.mjs`, `snapshot-rebuild.mjs`, `compare-all.mjs` | The full-rebuild pipeline |
+| `scripts/generate-stories.mjs`, `snapshot-rebuild.mjs`, `compare-all.mjs`, `axe-all.mjs` | The full-rebuild pipeline, plus an axe pass over the same stories |
 | `reference/` | The live Storybook measurements and story args used for comparison |
 | `scripts/compare.mjs` | Renders the rebuild and diffs it against `reference/` |
 | `scripts/check-docs-instructions.mjs` | Tries the documented import and asset paths |
