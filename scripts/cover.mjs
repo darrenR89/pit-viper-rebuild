@@ -5,5 +5,6 @@ const out = 'storybook-static';
 if (readFileSync(`${out}/index.html`, 'utf8').includes('sb-manager')) renameSync(`${out}/index.html`, `${out}/storybook.html`);
 copyFileSync('.cover-dist/index.html', `${out}/index.html`);
 cpSync('.cover-dist/cover-assets', `${out}/cover-assets`, { recursive: true });
+copyFileSync('.cover-dist/short.html', `${out}/short.html`);
 copyFileSync('site/coinbase.html', `${out}/coinbase.html`);
 console.log('cover: audit at /, Storybook at /storybook.html');
