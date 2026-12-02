@@ -56,3 +56,4 @@ It checks both against `reference/live-storybook.json`, which holds the same mea
 | `scripts/compare.mjs` | Renders the rebuild and diffs it against `reference/` |
 | `scripts/check-docs-instructions.mjs` | Tries the documented import and asset paths |
 | `docs/FINDINGS.md` | What differed, and what's worth raising |
+| `scripts/build-cover.mjs`, `build-wc.mjs`, `cover.mjs` | Build the audit page (Vue and Web Component versions) and add Vercel Web Analytics (anonymous page views) to each page |
