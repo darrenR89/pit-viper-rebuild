@@ -241,7 +241,7 @@ body{height:auto;min-height:100%}
 <div class="split intro">
 <div>
 <p class="big">I installed the package from npm into a fresh Storybook, rebuilt all 900 public stories from their "Show code", and compared each with the live version. When a snippet threw an error, the rebuild rendered the component from its args instead (73 stories). The result is a <a href="./storybook.html">rebuilt Storybook</a> and a <a href="./compare.html">side-by-side viewer</a>.</p>
-<p>The components hold up well. 446 of the 698 stories I could compare match the live story: 366 directly, and 80 once the live story's padding wrapper is set aside. Where they differ, it's almost always the documentation around the component, so that's what this audit covers. Each section starts from a line in the job description and ends with what I'd suggest.</p>
+<p>The components are in good shape. Of the 698 stories I could compare, 446 render the same from npm as they do live, and for 80 of those the only difference is a padding wrapper on the live story. Most of what I found was in the docs around the components: snippets that don't paste cleanly into HTML, setup steps that have moved, and pages that don't exist yet. I've tied each part back to a line from the job description.</p>
 </div>
 <aside class="toc" data-pv-widget>
 <span class="pv-heading-2">In this audit</span>
@@ -259,7 +259,7 @@ body{height:auto;min-height:100%}
 <p class="role">"Ensure components work naturally within Vue applications while remaining useful as native Web Components in HTML and other server-rendered product surfaces."</p>
 </div>
 <div class="sec-body">
-<p>I copied every Web Component snippet from Storybook into a plain HTML page, the way a team building a server-rendered screen would. Almost all of them worked. Four didn't, and the reason is small.</p>
+<p>I copied every Web Component snippet from Storybook into a plain HTML page, the way a team building a server-rendered screen would. Almost all of them worked. Four didn't, because of one small thing.</p>
 <p>Most of those snippets (209) write each tag with an opening and a closing tag. Thirteen use a Vue shorthand instead, a tag that closes itself with <code>/&gt;</code>. Storybook runs every snippet through Vue, so they look fine there. A plain HTML page, such as one built with HTMX, doesn't. In HTML, only built-in empty elements like <code>&lt;img&gt;</code> and <code>&lt;br&gt;</code> can close themselves. On any other tag, including a custom element like <code>&lt;pv-button&gt;</code>, the browser ignores the <code>/</code>, so the tag stays open and the next element ends up inside it.</p>
 <p>For nine of the 13 that does no harm, because there's only one element. For the other four (pv-action-bar ×2, pv-selectable-card and pv-widget), a developer pastes the snippet and gets a broken layout, with nothing telling them why.</p>
 <p class="lbl">pv-action-bar, "Show code" today</p>
@@ -275,7 +275,7 @@ body{height:auto;min-height:100%}
 <li>The script path on the Storybook Introduction page no longer exists. It points to <code>/dist/web/pv-button/pv-button.js</code>, but in 2.274.0 that file is at <code>pv-components/dist/web/components/pv-button/pv-button.js</code>. A team following the page gets a 404, and <code>&lt;pv-button&gt;</code> stays an empty, unstyled tag with no error on the page itself. The package also ships one script that registers every component, <code>pv-components/dist/web/pv-components.iife.js</code>, which is what my rebuild uses and the simplest thing to document.</li>
 </ul>
 <p class="lbl">The whole setup in a Django and HTMX page</p>
-<p>Putting it together, here's what a server-rendered page needs, using the real paths in 2.274.0. I ran this in a browser: the partial arrives after the page has loaded, and all three buttons render with no extra code, because custom elements upgrade themselves when they're added to the page.</p>
+<p>This is the full setup for a Django page using HTMX, with the real paths from 2.274.0. I tested it in a browser. The action bar loads after the page does, and all three buttons render without any extra code, because custom elements set themselves up when they're added to the page.</p>
 <pre class="scroll"><code><span class="c">{# Copy once from node_modules/@turquoisehealth/pit-viper/:
    _site/assets/css/pit-viper-v3.css             → static/pit-viper/
    pv-components/dist/web/pv-components.iife.js  → static/pit-viper/
@@ -359,7 +359,7 @@ body{height:auto;min-height:100%}
 <p class="role">"Accessibility, visual consistency, and interaction issues are caught and resolved before release."</p>
 </div>
 <div class="sec-body">
-<p>Three checks would catch most of this automatically. Each covers something different, and they can all run in the same CI job, over the same rebuilt stories.</p>
+<p>I'd catch most of this with three checks. They each look at something different, and all three can run in one CI job over the same rebuilt stories.</p>
 <div class="cards c2">
 <div data-pv-widget><span class="pv-heading-2">Rebuild every story from npm</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">This is the rebuild I made for this audit, run on every release instead of once (<a href="./compare.html">side-by-side viewer</a>). It checks rendering: markup and styles against the live story. It's how I found the self-closing tags, the unreleased components, and snippets that can't run as written. For example, PvQuestion's multi-question story uses <code>options</code> without defining it, so a copy renders nothing (<a href="./compare.html#ai-pvquestion--multi-question-flow">example</a>).</p>
 </div>
@@ -384,7 +384,7 @@ body{height:auto;min-height:100%}
 <div class="cards c3">
 <div data-pv-widget><span class="pv-heading-2">I start from the consumer</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">Every finding here is something a product engineer would run into in their first week with the package.</p></div>
 <div data-pv-widget><span class="pv-heading-2">I build tools that keep standards in place</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">For this audit I made the rebuild and the <a href="./compare.html">side-by-side viewer</a> (<a href="https://github.com/darrenR89/pit-viper-rebuild">code on GitHub</a>). In the role I'd keep going: checks that run on every change, like the closing-tag lint rule and a token check, so the standards hold without someone having to catch them in review.</p></div>
-<div data-pv-widget><span class="pv-heading-2">I fix things at the right level</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">A lint rule instead of 13 hand edits. Tokens instead of a hex per component. The team's own PVX rules applied to core, instead of new rules.</p></div>
+<div data-pv-widget><span class="pv-heading-2">I fix things at the right level</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">I'd rather fix the cause than patch each case: a lint rule instead of editing 13 snippets by hand, and tokens instead of a hex value in every component. For core, I'd use the PVX rules the team already wrote rather than invent new ones.</p></div>
 </div>
 <div class="close">
 <p>I think of a design system as a product, and its users are the engineers building on it. So I tested Pit Viper the way they would. None of what I found is a big deal by itself. But when a pasted example breaks or a token isn't there, people stop trusting the docs and start building their own workarounds.</p>
