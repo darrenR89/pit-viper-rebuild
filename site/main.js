@@ -45,4 +45,4 @@ if (window.matchMedia('(min-width: 861px)').matches) {
 document.querySelectorAll('[data-pv-tag]').forEach((el) => {
   createApp({ render: () => h(PvTag, { label: el.dataset.pvTag, variant: 'secondary' }) }).mount(el); });
 document.querySelectorAll('[data-pv-widget]').forEach((el) => { const markup = el.innerHTML;
-  createApp({ render: () => h(PvWidget, null, { default: html(markup) }) }).mount(el); });
+  createApp({ render: () => h(PvWidget, { class: 'pv-full-width' }, { default: html(markup) }) }).mount(el); });

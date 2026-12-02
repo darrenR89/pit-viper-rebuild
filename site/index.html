@@ -89,7 +89,7 @@ a.card span{font-size:15px;color:var(--mute)}
 .close{font-size:19px;line-height:1.55;max-width:66ch;margin:40px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
 .close p:last-child{margin-bottom:0}
 .breakdown{margin-top:72px;padding:64px 0 72px;border-top:0;background:var(--color-background-accent,#F9F8F6);box-shadow:0 0 0 100vmax var(--color-background-accent,#F9F8F6);clip-path:inset(0 -100vmax)}
-.cards>[data-pv-card]{display:flex}
+.cards>[data-pv-card],.cards>[data-pv-widget]{display:flex}
 .breakdown .pv-tag,.breakdown [data-pv-tag]{margin-bottom:12px}
 .breakdown h2{margin-top:12px}
 .bd-widget{margin-top:20px}
@@ -221,9 +221,9 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <p class="big">I installed the package from npm into a fresh Storybook, rebuilt all 900 public stories from their "Show code", and compared each with the live version. The result is a <a href="./storybook.html">rebuilt Storybook</a> and a <a href="./compare.html">side-by-side viewer</a>.</p>
 <p>The components hold up well. 446 of the 698 stories I could compare render identically from the published package. Where they differ, it's almost always the documentation around the component, so that's what this audit covers. Each section starts from a line in the job description and ends with what I'd suggest.</p>
 </div>
-<aside class="toc pvc" data-pv-card>
-<p class="ship-h">In this audit</p>
-<ol>
+<aside class="toc" data-pv-widget>
+<span class="pv-heading-2">In this audit</span>
+<ol class="pv-text-body-md pv-stack-8">
 <li><a href="#wc">Web Component docs that work in plain HTML</a></li>
 <li><a href="#standards">Documentation standards for Storybook</a></li>
 <li><a href="#release">Catch it before release, with the PVX rules</a></li>
@@ -305,11 +305,9 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <div class="sec-body">
 <p>Two checks would catch most of this automatically.</p>
 <div class="cards c2">
-<div class="pvc" data-pv-card><h4>Rebuild every story from npm</h4>
-<p>This is the rebuild I made for this audit, run on every release instead of once (<a href="./compare.html">side-by-side viewer</a>). It's how I found the self-closing tags, the unreleased components, and snippets that can't run as written. For example, PvQuestion's multi-question story uses <code>options</code> without defining it, so a copy renders nothing (<a href="./compare.html#ai-pvquestion--multi-question-flow">example</a>).</p>
+<div data-pv-widget><span class="pv-heading-2">Rebuild every story from npm</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">This is the rebuild I made for this audit, run on every release instead of once (<a href="./compare.html">side-by-side viewer</a>). It's how I found the self-closing tags, the unreleased components, and snippets that can't run as written. For example, PvQuestion's multi-question story uses <code>options</code> without defining it, so a copy renders nothing (<a href="./compare.html#ai-pvquestion--multi-question-flow">example</a>).</p>
 </div>
-<div class="pvc" data-pv-card><h4>Run the PVX rules against core</h4>
-<p>The 3.0 alpha's PVX checker already sets rules for extensions that product teams build. Core doesn't meet them yet:</p>
+<div data-pv-widget><span class="pv-heading-2">Run the PVX rules against core</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">The 3.0 alpha's PVX checker already sets rules for extensions that product teams build. Core doesn't meet them yet:</p>
 <ul>
 <li><b>Names.</b> Components should be <code>pv-name</code> / <code>PvName</code>. Most are, but AskTqBuddy, TqLoader and "AskTQ Chat" aren't.</li>
 <li><b>Classes.</b> PVX uses <code>name__part</code> and <code>name--variant</code>, while core uses plain hyphens (<code>pv-button-small</code>) for 612 of 621 classes. An extension that graduates would have to rename its classes, or core would end up with two styles.</li>
@@ -326,9 +324,9 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <section class="why">
 <h2>Why this is the work I'd want to do</h2>
 <div class="cards c3">
-<div class="pvc" data-pv-card><h4>I start from the consumer</h4><p>Every finding here is something a product engineer would run into in their first week with the package.</p></div>
-<div class="pvc" data-pv-card><h4>I build tools that keep standards in place</h4><p>For this audit I made the rebuild and the <a href="./compare.html">side-by-side viewer</a> (<a href="https://github.com/darrenR89/pit-viper-rebuild">code on GitHub</a>). In the role I'd keep going: checks that run on every change, like the closing-tag lint rule and a token check, so the standards hold without someone having to catch them in review.</p></div>
-<div class="pvc" data-pv-card><h4>I fix things at the right level</h4><p>A lint rule instead of 13 hand edits. Tokens instead of a hex per component. The team's own PVX rules applied to core, instead of new rules.</p></div>
+<div data-pv-widget><span class="pv-heading-2">I start from the consumer</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">Every finding here is something a product engineer would run into in their first week with the package.</p></div>
+<div data-pv-widget><span class="pv-heading-2">I build tools that keep standards in place</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">For this audit I made the rebuild and the <a href="./compare.html">side-by-side viewer</a> (<a href="https://github.com/darrenR89/pit-viper-rebuild">code on GitHub</a>). In the role I'd keep going: checks that run on every change, like the closing-tag lint rule and a token check, so the standards hold without someone having to catch them in review.</p></div>
+<div data-pv-widget><span class="pv-heading-2">I fix things at the right level</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">A lint rule instead of 13 hand edits. Tokens instead of a hex per component. The team's own PVX rules applied to core, instead of new rules.</p></div>
 </div>
 <div class="close">
 <p>I think of a design system as a product, and its users are the engineers building on it. So I tested Pit Viper the way they would. None of what I found is a big deal by itself. But when a pasted example breaks or a token isn't there, people stop trusting the docs and start building their own workarounds.</p>
