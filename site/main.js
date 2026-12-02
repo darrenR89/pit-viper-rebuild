@@ -60,3 +60,17 @@ document.querySelectorAll('[data-pv-copy]').forEach((el) => {
     },
   }).mount(el);
 });
+
+// Color swatches: each one is a PvTooltipV2 trigger that shows the token's hex value.
+document.querySelectorAll('.sw > div').forEach((el) => {
+  const swatch = el.querySelector('i');
+  if (!swatch) return;
+  const hex = swatch.style.background.startsWith('rgb')
+    ? '#' + swatch.style.background.match(/\d+/g).slice(0, 3).map((n) => Number(n).toString(16).padStart(2, '0')).join('').toUpperCase()
+    : swatch.style.background;
+  const name = el.textContent.trim();
+  el.textContent = '';
+  createApp({ render: () => h(PvTooltipV2, { description: hex, position: 'top-center', useTeleport: true, disableInteractive: true }, {
+    trigger: () => h('span', { class: 'sw-item', tabindex: 0, 'aria-label': `${name}, ${hex}` }, [h('i', { style: { background: hex } }), name]),
+  }) }).mount(el);
+});
