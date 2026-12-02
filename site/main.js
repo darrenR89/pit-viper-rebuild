@@ -1,14 +1,23 @@
 // Mounts Pit Viper Vue components (from the npm package) into the static audit page.
 import { createApp, h } from 'vue';
-import { PvDistributionBar, PvCard, PvSplitPane, PvTag, PvWidget } from '@turquoisehealth/pit-viper/components';
+import { PvDistributionBar, PvCard, PvSplitPane, PvTag, PvWidget, PvTooltipV2 } from '@turquoisehealth/pit-viper/components';
 
 const html = (markup) => () => h('div', { innerHTML: markup });
 
-// Breakdown: one PvDistributionBar for all 900 stories.
+// Breakdown: one PvDistributionBar for all 900 stories. With data-labels, a row of
+// PvTooltipV2 triggers sits over the bar, one per segment, at the same widths and gap.
 const dist = document.getElementById('pv-dist');
 if (dist) {
   const values = dist.dataset.values.split(',').map(Number);
-  createApp({ render: () => h(PvDistributionBar, { values, ...(dist.dataset.size ? { size: dist.dataset.size } : {}) }) }).mount(dist);
+  const labels = dist.dataset.labels ? dist.dataset.labels.split('|') : null;
+  const total = values.reduce((a, b) => a + b, 0);
+  const bar = () => h(PvDistributionBar, { values, ...(dist.dataset.size ? { size: dist.dataset.size } : {}) });
+  const tips = () => h('div', { class: 'pv-flex dist-tips', style: { '--flex-gap': '4px' } },
+    values.map((v, i) => h(PvTooltipV2, {
+      description: `${v} ${labels[i]}`, position: 'top-center', useTeleport: true, disableInteractive: true,
+      style: { width: `${(v / total) * 100}%`, height: '100%' },
+    }, { trigger: () => h('span', { class: 'dist-hit', tabindex: 0, 'aria-label': `${v} ${labels[i]}` }) })));
+  createApp({ render: () => (labels ? [bar(), tips()] : bar()) }).mount(dist);
 }
 
 // Cards: PvCard, as a link when data-href is set.
