@@ -215,7 +215,7 @@ body{height:auto;min-height:100%}
 <span class="x">var(--color-border-critical, #E85E33)</span></pre></div>
 <div class="win w3" data-r="2" data-d="1.3" data-f="1"><div class="bar"><i></i><i></i><i></i><span>rebuild</span></div><pre><span class="m">$</span> npm i @turquoisehealth/pit-viper
 <span class="m">$</span> node scripts/compare-all.mjs
-<span class="ok">✓</span> 446 identical
+<span class="ok">✓</span> 446 match
 <span class="s">~</span> 27 style · 112 markup
 <span class="x">✕</span> 103 snippet uses code outside</pre></div>
 <div class="win w4" data-r="-2" data-d="0.9" data-f="1"><div class="bar"><i></i><i></i><i></i><span>pvx check</span></div><pre><span class="x">✕</span> colour literal  <span class="s">#FF471A</span>
@@ -233,15 +233,15 @@ body{height:auto;min-height:100%}
 <section class="strip" aria-label="Rebuild summary">
 <div class="strip-in">
 <p class="strip-t"><b>900</b> Storybook stories rebuilt from npm <code class="ver">@turquoisehealth/pit-viper@2.274.0</code></p>
-<div id="pv-dist" class="strip-bar" data-values="446,27,112,103,7,3,202" data-size="xs" data-labels="identical to the live story|small style differences|different markup|snippet uses code outside itself|not in the package|empty in both|couldn't load from the live site" role="group" aria-label="900 Storybook stories: 446 identical, 27 style differences, 112 different markup, 103 snippet uses code outside itself, 7 not in the package, 3 empty in both, 202 not loaded"></div>
+<div id="pv-dist" class="strip-bar" data-values="366,80,27,112,103,7,3,202" data-size="xs" data-labels="match the live story|match inside the live story's padding wrapper|small style differences|different markup|snippet uses code outside itself|not in the package|empty in both|couldn't load from the live site" role="group" aria-label="900 Storybook stories: 366 match, 80 match inside a padding wrapper, 27 style differences, 112 different markup, 103 snippet uses code outside itself, 7 not in the package, 3 empty in both, 202 couldn't load"></div>
 <a class="strip-a" href="#breakdown">Breakdown explained →</a>
 </div>
 </section>
 <main>
 <div class="split intro">
 <div>
-<p class="big">I installed the package from npm into a fresh Storybook, rebuilt all 900 public stories from their "Show code", and compared each with the live version. The result is a <a href="./storybook.html">rebuilt Storybook</a> and a <a href="./compare.html">side-by-side viewer</a>.</p>
-<p>The components hold up well. 446 of the 698 stories I could compare render identically from the published package. Where they differ, it's almost always the documentation around the component, so that's what this audit covers. Each section starts from a line in the job description and ends with what I'd suggest.</p>
+<p class="big">I installed the package from npm into a fresh Storybook, rebuilt all 900 public stories from their "Show code", and compared each with the live version. When a snippet threw an error, the rebuild rendered the component from its args instead (73 stories). The result is a <a href="./storybook.html">rebuilt Storybook</a> and a <a href="./compare.html">side-by-side viewer</a>.</p>
+<p>The components hold up well. 446 of the 698 stories I could compare match the live story: 366 directly, and 80 once the live story's padding wrapper is set aside. Where they differ, it's almost always the documentation around the component, so that's what this audit covers. Each section starts from a line in the job description and ends with what I'd suggest.</p>
 </div>
 <aside class="toc" data-pv-widget>
 <span class="pv-heading-2">In this audit</span>
@@ -367,14 +367,15 @@ body{height:auto;min-height:100%}
 <div data-pv-widget class="bd-widget"><div class="scroll"><table class="bd bd-a bd-c">
 <thead><tr><th>Outcome</th><th class="n">Stories</th><th class="n">Share</th><th>What it means</th></tr></thead>
 <tbody>
-<tr><td>Identical to the live story</td><td class="n">446<span class="bar" style="--w:100.0%"></span></td><td class="n">50%</td><td>Same markup and computed styles, from the npm package and the story's own snippet.</td></tr>
-<tr><td>Same markup, small style differences</td><td class="n">27<span class="bar" style="--w:6.1%"></span></td><td class="n">3%</td><td>Structure matches; a few computed styles differ.</td></tr>
-<tr><td>Different markup</td><td class="n">112<span class="bar" style="--w:25.1%"></span></td><td class="n">12%</td><td>Real documentation gaps mixed with chart and grid rendering noise. Not all reviewed by hand.</td></tr>
-<tr><td>Snippet uses code outside itself</td><td class="n">103<span class="bar" style="--w:23.1%"></span></td><td class="n">11%</td><td>The "Show code" uses names defined elsewhere in the story file, so a copy doesn't run as written.</td></tr>
-<tr><td>Not in the package</td><td class="n">7<span class="bar" style="--w:1.6%"></span></td><td class="n">1%</td><td>Shown in Storybook, but not exported by 2.274.0.</td></tr>
-<tr><td>Empty in both</td><td class="n">3<span class="bar" style="--w:0.7%"></span></td><td class="n">&lt;1%</td><td>Nothing rendered in the live story or the rebuild.</td></tr>
-<tr><td>Couldn't load from the live site</td><td class="n">202<span class="bar" style="--w:45.3%"></span></td><td class="n">22%</td><td>My snapshot of the live site didn't capture these stories, so there was nothing to compare.</td></tr>
-<tr class="total"><td>Total</td><td class="n">900</td><td class="n">100%</td><td>446 of the 698 comparable stories (64%) are identical.</td></tr>
+<tr><td>Matches the live story</td><td class="n">366<span class="bar" style="--w:100.0%"></span></td><td class="n">41%</td><td>Same markup and computed styles. 15 of these rendered from the component's args because the snippet threw.</td></tr>
+<tr><td>Matches inside a padding wrapper</td><td class="n">80<span class="bar" style="--w:21.9%"></span></td><td class="n">9%</td><td>The live story wraps the component in a padding div. Inside it, markup and styles match. 3 rendered from args.</td></tr>
+<tr><td>Same markup, small style differences</td><td class="n">27<span class="bar" style="--w:7.4%"></span></td><td class="n">3%</td><td>Structure matches; a few computed styles differ.</td></tr>
+<tr><td>Different markup</td><td class="n">112<span class="bar" style="--w:30.6%"></span></td><td class="n">12%</td><td>Real documentation gaps mixed with chart and grid rendering noise. Not all reviewed by hand.</td></tr>
+<tr><td>Snippet uses code outside itself</td><td class="n">103<span class="bar" style="--w:28.1%"></span></td><td class="n">11%</td><td>The "Show code" uses names defined elsewhere in the story file, so a copy doesn't run as written.</td></tr>
+<tr><td>Not in the package</td><td class="n">7<span class="bar" style="--w:1.9%"></span></td><td class="n">1%</td><td>Shown in Storybook, but not exported by 2.274.0.</td></tr>
+<tr><td>Empty in both</td><td class="n">3<span class="bar" style="--w:0.8%"></span></td><td class="n">&lt;1%</td><td>Nothing rendered in the live story or the rebuild.</td></tr>
+<tr><td>Couldn't load from the live site</td><td class="n">202<span class="bar" style="--w:55.2%"></span></td><td class="n">22%</td><td>The live site throttled repeated loads, so my snapshot didn't capture these and there was nothing to compare.</td></tr>
+<tr class="total"><td>Total</td><td class="n">900</td><td class="n">100%</td><td>446 of the 698 comparable stories (64%) match: 366 directly, 80 inside a wrapper.</td></tr>
 </tbody>
 </table></div></div>
 
@@ -385,7 +386,7 @@ body{height:auto;min-height:100%}
 <div class="pvc link" data-pv-card data-href="./coinbase.html"><b>What Pit Viper could borrow from Coinbase</b><span>A companion note on Storybook structure.</span></div>
 <div class="pvc link" data-pv-card data-href="https://github.com/darrenR89/pit-viper-rebuild"><b>Code and data on GitHub</b><span>The rebuild, the comparison scripts and the results.</span></div>
 </div>
-<p class="method">Only public sources were used: the npm package, the public Storybook and the docs site. The Inter font and logo images were blocked where I ran the comparison, so small height differences are ignored.</p>
+<p class="method">Only public sources were used: the npm package, the public Storybook and the docs site. Each story was rebuilt from its "Show code"; when a snippet threw (73 stories), the component was rendered from its args instead, and 18 of those still count as matches. The live site throttled repeated loads, which is why 202 stories have no snapshot. The Inter font and the logo and image hosts were blocked where I ran the comparison, so heights within 8px are ignored and logo images are removed before comparing. The counts and findings come from my own scripts, which are on GitHub to rerun.</p>
 </div>
 </section>
 
