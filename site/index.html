@@ -292,7 +292,7 @@ body{height:auto;min-height:100%}
 <p>In HTML, only built-in empty elements like <code>&lt;img&gt;</code> and <code>&lt;br&gt;</code> can close themselves. Storybook runs every snippet through Vue, so the shorthand looks fine there. 209 snippets already use full closing tags. Of the 13 that don't, nine have a single element and get away with it. The four that break are pv-action-bar (twice), pv-selectable-card and pv-widget.</p>
 <p>The Introduction page points to <code>/dist/web/pv-button/pv-button.js</code>. In 2.274.0 that file is at <code>pv-components/dist/web/components/pv-button/pv-button.js</code>. Following the page leaves <code>&lt;pv-button&gt;</code> as an empty tag with no error. The package also ships <code>pv-components/dist/web/pv-components.iife.js</code>, one script that registers 86 of the 89 components, which is the simpler thing to document. The three it skips are the v2 ones (<code>pv-tooltip-v2</code>, <code>pv-popover-v2</code> and <code>pv-sidebar-v2</code>). They only ship as modules that import <code>vue</code> by name, so a plain HTML page needs an import map to load them.</p>
 </div>
-<div class="sugg" data-pv-banner data-label="What I'd suggest" data-description="Fix the 13 snippets and add a lint rule so self-closing pv- tags can't come back. Then add a short page on using Pit Viper in server-rendered HTML, built around the example above."></div>
+<div class="sugg pv-banner-universal pv-banner-accent-green"><div class="pv-flex"><div><p class="pv-text-title-md pv-stack-4" style="font-weight:500">What I'd suggest</p><p class="pv-text-body-sm">Fix the 13 snippets and add a lint rule so self-closing pv- tags can't come back. Then add a short page on using Pit Viper in server-rendered HTML, built around the example above.</p></div></div></div>
 </div>
 </section>
 
@@ -333,7 +333,7 @@ body{height:auto;min-height:100%}
 <div class="pvc link" data-pv-card data-href="https://workday.github.io/canvas-tokens/?path=/docs/tokens-system-color-foreground--docs"><b>Workday Canvas</b><span>A page per role, with the code to use each token.</span></div>
 </div>
 </div>
-<div class="sugg" data-pv-banner data-label="What I'd suggest" data-description="A Colors page near the top of Storybook with a line on when to use each token. Then define the missing status tokens, so the same meaning always gets the same color."></div>
+<div class="sugg pv-banner-universal pv-banner-accent-green"><div class="pv-flex"><div><p class="pv-text-title-md pv-stack-4" style="font-weight:500">What I'd suggest</p><p class="pv-text-body-sm">A Colors page near the top of Storybook with a line on when to use each token. Then define the missing status tokens, so the same meaning always gets the same color.</p></div></div></div>
 </div>
 </section>
 
@@ -359,7 +359,7 @@ body{height:auto;min-height:100%}
 <li><b>axe.</b> Missing labels in 32 stories, buttons with no accessible name in 22, low contrast in 42. The full results are in the repo.</li>
 </ul>
 </div>
-<div class="sugg" data-pv-banner data-label="What I'd suggest" data-description="One CI job that runs all three over the rebuilt stories, plus keyboard tests for menus, modals and inputs."></div>
+<div class="sugg pv-banner-universal pv-banner-accent-green"><div class="pv-flex"><div><p class="pv-text-title-md pv-stack-4" style="font-weight:500">What I'd suggest</p><p class="pv-text-body-sm">One CI job that runs all three over the rebuilt stories, plus keyboard tests for menus, modals and inputs.</p></div></div></div>
 </div>
 </section>
 
