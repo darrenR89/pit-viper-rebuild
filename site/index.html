@@ -93,6 +93,7 @@ a.card span{font-size:15px;color:var(--mute)}
 .breakdown .pv-tag,.breakdown [data-pv-tag]{margin-bottom:12px}
 .breakdown h2{margin-top:12px}
 .bd-widget{margin-top:20px}
+.sw-widget{margin:16px 0 20px}
 @media(max-width:600px){.bd-widget>.pv-card{padding:0;border:0;background:none}}
 .bd{border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff}
 .bd th,.bd td{padding:12px 16px}
@@ -286,10 +287,12 @@ body{height:auto;min-height:100%}
 <div class="sec-body">
 <h3>2.1 A Colors page</h3>
 <p>Pit Viper already has 18 color tokens, but Storybook has no page that shows them, so the only way to find them is to read the CSS.</p>
+<div data-pv-widget class="sw-widget"><span class="pv-heading-2">Pit Viper color tokens</span><p class="pv-text-body-md pv-text-subdued pv-stack-8">The 18 tokens defined in pit-viper-v3.css, grouped by role.</p>
 <p class="lbl">Text</p>
 <div class="sw"><div><i style="background:#121313"></i>text-body</div><div><i style="background:#073A46"></i>text-brand</div><div><i style="background:#6E6962"></i>text-tertiary</div><div><i style="background:#928C84"></i>text-quaternary</div><div><i style="background:#36C5BA"></i>text-teal</div><div><i style="background:#FF7A4E"></i>text-orange</div><div><i style="background:#C97AEB"></i>text-purple</div><div><i style="background:#F2AD0D"></i>text-gold</div><div><i style="background:#7C8AF4"></i>text-periwinkle</div><div><i style="background:#95C54C"></i>text-green</div></div>
 <p class="lbl">Border and background</p>
 <div class="sw"><div><i style="background:#E7E7E7"></i>border</div><div><i style="background:#073A46"></i>border-brand</div><div><i style="background:#FDFDFC"></i>background-body</div><div><i style="background:#F9F8F6"></i>background-accent</div><div><i style="background:#F8F7F1"></i>background-table-hover</div><div><i style="background:#073A46"></i>background-brand</div><div><i style="background:#E4F8F6"></i>background-highlight</div><div><i style="background:#EDEBE7"></i>background-disabled</div></div>
+</div>
 <p>There are no status colors, so the same meaning ends up in different colors:</p>
 <ul>
 <li>An error is a different red on an input, an error tag and a destructive button (<code>#FF471A</code>, <code>#E85E33</code>, <code>#801A00</code>).</li>
