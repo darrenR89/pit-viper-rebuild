@@ -16,7 +16,7 @@ if (dist) {
     values.map((v, i) => h(PvTooltipV2, {
       description: `${v} ${labels[i]}`, position: 'top-center', useTeleport: true, disableInteractive: true,
       style: { width: `${(v / total) * 100}%`, height: '100%' },
-    }, { trigger: () => h('span', { class: 'dist-hit', tabindex: 0, 'aria-label': `${v} ${labels[i]}` }) })));
+    }, { trigger: () => h('span', { class: 'dist-hit', role: 'img', tabindex: 0, 'aria-label': `${v} ${labels[i]}` }) })));
   createApp({ render: () => (labels ? [bar(), tips()] : bar()) }).mount(dist);
 }
 
