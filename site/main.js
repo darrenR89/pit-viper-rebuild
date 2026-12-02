@@ -1,6 +1,6 @@
 // Mounts Pit Viper Vue components (from the npm package) into the static audit page.
 import { createApp, h } from 'vue';
-import { PvDistributionBar, PvCard, PvSplitPane, PvTag, PvWidget, PvTooltipV2 } from '@turquoisehealth/pit-viper/components';
+import { PvDistributionBar, PvCard, PvSplitPane, PvTag, PvWidget, PvTooltipV2, PvButton } from '@turquoisehealth/pit-viper/components';
 
 const html = (markup) => () => h('div', { innerHTML: markup });
 
@@ -46,3 +46,17 @@ document.querySelectorAll('[data-pv-tag]').forEach((el) => {
   createApp({ render: () => h(PvTag, { label: el.dataset.pvTag, variant: 'secondary' }) }).mount(el); });
 document.querySelectorAll('[data-pv-widget]').forEach((el) => { const markup = el.innerHTML;
   createApp({ render: () => h(PvWidget, { class: 'pv-full-width' }, { default: html(markup) }) }).mount(el); });
+
+// Sticky header: a PvButton that copies the email address.
+document.querySelectorAll('[data-pv-copy]').forEach((el) => {
+  const text = el.dataset.pvCopy;
+  createApp({
+    data: () => ({ label: 'Copy email' }),
+    render() {
+      return h(PvButton, { label: this.label, variant: 'secondary', leftIcon: 'copy', onClick: async () => {
+        try { await navigator.clipboard.writeText(text); this.label = 'Copied'; } catch { window.location.href = `mailto:${text}`; }
+        setTimeout(() => { this.label = 'Copy email'; }, 2000);
+      } });
+    },
+  }).mount(el);
+});

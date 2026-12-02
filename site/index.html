@@ -179,9 +179,26 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 .hero{min-height:max(92vh,760px);display:flex;align-items:center}
 .hero>.hero-in{flex:1;padding:96px 0}
 @media(max-width:700px){.hero{min-height:max(86vh,620px)}.hero>.hero-in{padding:72px 0}}
+
+.topbar{position:sticky;top:0;z-index:50;background:var(--color-background-body,#FDFDFC);border-bottom:1px solid var(--rule)}
+.topbar-in{--flex-justify:space-between;--flex-gap:16px;max-width:1112px;margin:0 auto;padding:10px 16px;font-size:14px}
+.tb-who{color:var(--color-text-brand,#073A46);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-who span{color:var(--mute)}
+.tb-act{--flex-gap:14px}
+.tb-mail{white-space:nowrap}
+@media(max-width:700px){.tb-who span,.tb-mail{display:none}}
 </style>
 </head>
 <body>
+<div class="topbar" role="banner">
+<div class="topbar-in pv-flex">
+<a class="tb-who" href="https://darren-russell.com"><b>Darren Russell</b><span> · Product Designer &amp; Design Engineer</span></a>
+<div class="pv-flex tb-act">
+<a class="tb-mail" href="mailto:darren@darren-russell.com">darren@darren-russell.com</a>
+<span data-pv-copy="darren@darren-russell.com"></span>
+</div>
+</div>
+</div>
 <header class="hero pv-surface-brand-gradient">
 <div class="hero-bg" aria-hidden="true">
 <div class="win w1" data-r="-3" data-d="1.0" data-f="0"><div class="bar"><i></i><i></i><i></i><span>pv-action-bar.html</span></div><pre><span class="del">&lt;<span class="t">pv-button</span> <span class="a">label</span>=<span class="s">"Button"</span> <span class="x">/&gt;</span></span><span class="del">&lt;<span class="t">pv-button</span> <span class="a">label</span>=<span class="s">"Button"</span> <span class="x">/&gt;</span></span><span class="ins">&lt;<span class="t">pv-button</span> <span class="a">label</span>=<span class="s">"Button"</span>&gt;&lt;/<span class="t">pv-button</span>&gt;</span><span class="ins">&lt;<span class="t">pv-button</span> <span class="a">label</span>=<span class="s">"Button"</span>&gt;&lt;/<span class="t">pv-button</span>&gt;</span></pre></div>
