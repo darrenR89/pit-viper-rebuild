@@ -184,7 +184,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-si
 body{height:auto;min-height:100%}
 [id]{scroll-margin-top:64px}
 @media(max-width:1024px){.tb-who span,.tb-mail{display:none}}
-.acc{margin:12px 0;--accordion-summary-font-size:15px;--accordion-summary-line-height:1.5;--accordion-arrow-right-summary-padding:8px 32px 8px 8px;--accordion-content-padding:4px 8px 12px}.acc .cards{margin-top:12px}.acc pre{margin-bottom:0}.sugg{margin:24px 0 8px}.sugg>.pv-flex>div{min-width:0;flex:1}.sugg-code{margin:10px 0 0;font-size:12.5px;background:var(--color-background-body)}.why .close{margin-top:0;border-top:0;padding-top:0}
+.acc{margin:12px 0;--accordion-summary-font-size:15px;--accordion-summary-line-height:1.5;--accordion-arrow-right-summary-padding:8px 32px 8px 8px;--accordion-content-padding:4px 8px 12px}.acc .cards{margin-top:12px}.acc pre{margin-bottom:0}.sugg{margin:24px 0 8px}.why .close{margin-top:0;border-top:0;padding-top:0}
 </style>
 </head>
 <body>
@@ -309,6 +309,18 @@ body{height:auto;min-height:100%}
 <div class="sw"><div><i style="background:#E7E7E7"></i>border</div><div><i style="background:#073A46"></i>border-brand</div><div><i style="background:#FDFDFC"></i>background-body</div><div><i style="background:#F9F8F6"></i>background-accent</div><div><i style="background:#F8F7F1"></i>background-table-hover</div><div><i style="background:#073A46"></i>background-brand</div><div><i style="background:#E4F8F6"></i>background-highlight</div><div><i style="background:#EDEBE7"></i>background-disabled</div></div>
 </div>
 <p>There are no status colors either. An error is one red on an input, another on a tag and a third on a destructive button. The stylesheet already reads tokens like <code>--color-text-success</code>, but nothing defines them, so each component falls back to its own hex.</p>
+<div class="acc" data-pv-accordion data-header="The status tokens, using today's fallback values">
+<pre><code><span class="c">/* Already used in pit-viper-v3.css. These are today's fallback values. */</span>
+--color-text-success: #59762E;
+--color-background-success: #E0EECE;
+--color-text-warning: #A97909;
+--color-border-warning: #A97909;
+--color-background-warning: #FAEBC6;
+--color-border-critical: #E85E33;
+--color-background-critical: #FDEDE8;
+<span class="c">/* New: one red for error text, picked from the three in use (#FF471A, #E85E33, #801A00) */</span>
+--color-text-critical: #801A00;</code></pre>
+</div>
 <div class="acc" data-pv-accordion data-header="Other gaps on component pages, and how other teams handle colors">
 <ul>
 <li><b>Implementation notes.</b> PvRange's story sits in a 360px wrapper the snippet leaves out (<a href="./compare.html#display-pvrange--default">example</a>). 17 PvDataTable stories hide <code>createMockServerConfig()</code>, which is where the table gets its data, so a team can't see the response format their server needs to send.</li>
@@ -321,16 +333,7 @@ body{height:auto;min-height:100%}
 <div class="pvc link" data-pv-card data-href="https://workday.github.io/canvas-tokens/?path=/docs/tokens-system-color-foreground--docs"><b>Workday Canvas</b><span>A page per role, with the code to use each token.</span></div>
 </div>
 </div>
-<div class="sugg pv-banner-universal pv-banner-accent-green"><div class="pv-flex"><div><p class="pv-text-title-md pv-stack-4" style="font-weight:500">What I'd suggest</p><p class="pv-text-body-sm">A Colors page near the top of Storybook with a line on when to use each token. Then define the status tokens the stylesheet already asks for, so the same meaning always gets the same color:</p><pre class="sugg-code"><code><span class="c">/* Already used in pit-viper-v3.css. These are today's fallback values. */</span>
---color-text-success: #59762E;
---color-background-success: #E0EECE;
---color-text-warning: #A97909;
---color-border-warning: #A97909;
---color-background-warning: #FAEBC6;
---color-border-critical: #E85E33;
---color-background-critical: #FDEDE8;
-<span class="c">/* New: one red for error text, picked from the three in use (#FF471A, #E85E33, #801A00) */</span>
---color-text-critical: #801A00;</code></pre></div></div></div>
+<div class="sugg pv-banner-universal pv-banner-accent-green"><div class="pv-flex"><div><p class="pv-text-title-md pv-stack-4" style="font-weight:500">What I'd suggest</p><p class="pv-text-body-sm">A Colors page near the top of Storybook with a line on when to use each token. Then define the missing status tokens, so the same meaning always gets the same color.</p></div></div></div>
 </div>
 </section>
 
