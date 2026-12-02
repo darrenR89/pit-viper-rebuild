@@ -28,7 +28,7 @@ document.querySelectorAll('[data-pv-card]').forEach((el) => {
 });
 
 // Sections: PvSplitPane on wide screens (heading and quote | content). Narrow screens keep the stacked layout.
-if (window.matchMedia('(min-width: 861px)').matches) {
+if (window.matchMedia('(min-width: 1025px)').matches) {
   document.querySelectorAll('[data-pv-split]').forEach((el) => {
     const start = el.querySelector('.sec-side').innerHTML;
     const end = el.querySelector('.sec-body').innerHTML;
