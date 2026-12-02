@@ -332,9 +332,9 @@ body{height:auto;min-height:100%}
 <p>The stylesheet reads tokens like <code>--color-text-success</code> and <code>--color-border-critical</code>, but nothing in the package defines them, so each component falls back to the hex written next to it.</p>
 <p class="lbl">Others put this page first</p>
 <div class="cards c3">
-<div class="pvc link" data-pv-card data-href="https://cds-storybook.coinbase.com/?path=/story/colors--default"><b>Coinbase</b><span>Colors is first in the sidebar, with every token grouped by role.</span></div>
-<div class="pvc link" data-pv-card data-href="https://vibe.monday.com/?path=/docs/foundations-colors--colors"><b>monday.com Vibe</b><span>Every token gets a one-line rule for when to use it.</span></div>
-<div class="pvc link" data-pv-card data-href="https://workday.github.io/canvas-tokens/?path=/docs/tokens-system-color-foreground--docs"><b>Workday Canvas</b><span>A page per role, with the code to use each token.</span></div>
+<div class="pvc link" data-pv-card data-target="_blank" data-href="https://cds-storybook.coinbase.com/?path=/story/colors--default"><b>Coinbase</b><span>Colors is first in the sidebar, with every token grouped by role.</span></div>
+<div class="pvc link" data-pv-card data-target="_blank" data-href="https://vibe.monday.com/?path=/docs/foundations-colors--colors"><b>monday.com Vibe</b><span>Every token gets a one-line rule for when to use it.</span></div>
+<div class="pvc link" data-pv-card data-target="_blank" data-href="https://workday.github.io/canvas-tokens/?path=/docs/tokens-system-color-foreground--docs"><b>Workday Canvas</b><span>A page per role, with the code to use each token.</span></div>
 </div>
 <div class="ship"><p class="ship-h">What I'd suggest</p>
 <p>A Colors page at the top of Storybook, grouped by role, with a one-line rule per token. Then define the status tokens the stylesheet already asks for, so every component gets the same color for the same meaning:</p>
@@ -351,9 +351,9 @@ body{height:auto;min-height:100%}
 </div>
 <h3>2.2 Component pages that show what you need to build</h3>
 <ul>
-<li><b>Implementation notes.</b> A short block for what the snippet can't show. PvRange's story sits in a 360px wrapper the snippet leaves out, so nothing says the slider fills its container (<a href="./compare.html#display-pvrange--default">example</a>). 17 PvDataTable stories hide <code>createMockServerConfig()</code>, which is where the table gets its data. Without it, a team can't see what their server needs to send back (the response format).</li>
+<li><b>Implementation notes.</b> A short block for what the snippet can't show. PvRange's story sits in a 360px wrapper the snippet leaves out, so nothing says the slider fills its container (<a href="./compare.html#display-pvrange--default" target="_blank" rel="noopener">example</a>). 17 PvDataTable stories hide <code>createMockServerConfig()</code>, which is where the table gets its data. Without it, a team can't see what their server needs to send back (the response format).</li>
 <li><b>Show how sizes map.</b> Vue components share one size scale (xs to 2x), and PvButton uses md, lg and xl from it. Those render as the CSS sizes small, default and large. Nothing in the docs connects the two sets of names or says what you get if you leave <code>size</code> unset (lg, 24px).</li>
-<li><b>Mark what isn't released.</b> <code>AskTqChat</code>, <code>PvTableOverlayMenuItemRenderer</code> and <code>PvSelect</code> are in Storybook but not in the package. An Alpha folder, as <a href="./coinbase.html">Coinbase uses</a>, and the package version on each page would make that clear.</li>
+<li><b>Mark what isn't released.</b> <code>AskTqChat</code>, <code>PvTableOverlayMenuItemRenderer</code> and <code>PvSelect</code> are in Storybook but not in the package. An Alpha folder, as <a href="./coinbase.html#alpha" target="_blank" rel="noopener">Coinbase uses</a>, and the package version on each page would make that clear.</li>
 </ul>
 </div>
 </section>

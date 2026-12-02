@@ -17,7 +17,7 @@ const out = await page.evaluate((wcJs) => {
   const wrapChildren = (host, tag, attrs) => { const c = el(tag, attrs); while (host.firstChild) c.appendChild(host.firstChild); host.appendChild(c); return c; };
 
   document.querySelectorAll('[data-pv-widget]').forEach((h) => { wrapChildren(h, 'pv-widget', { class: 'pv-full-width' }); h.removeAttribute('data-pv-widget'); h.setAttribute('data-wc', ''); });
-  document.querySelectorAll('[data-pv-card]').forEach((h) => { wrapChildren(h, 'pv-card', { class: 'pv-full-width', href: h.dataset.href }); h.removeAttribute('data-pv-card'); h.removeAttribute('data-href'); h.setAttribute('data-wc', ''); });
+  document.querySelectorAll('[data-pv-card]').forEach((h) => { wrapChildren(h, 'pv-card', { class: 'pv-full-width', href: h.dataset.href, target: h.dataset.target, rel: h.dataset.target ? 'noopener' : null }); h.removeAttribute('data-pv-card'); h.removeAttribute('data-href'); h.removeAttribute('data-target'); h.setAttribute('data-wc', ''); });
   document.querySelectorAll('[data-pv-accordion]').forEach((h) => { wrapChildren(h, 'pv-accordion', { header: h.dataset.header }); h.removeAttribute('data-pv-accordion'); h.removeAttribute('data-header'); });
   document.querySelectorAll('[data-pv-tag]').forEach((h) => { h.appendChild(el('pv-tag', { label: h.dataset.pvTag, variant: 'secondary' })); h.removeAttribute('data-pv-tag'); });
   document.querySelectorAll('[data-pv-num]').forEach((h) => { h.appendChild(el('pv-counter-badge', { value: h.dataset.pvNum, variant: 'primary', size: 'md', rounded: true })); h.removeAttribute('data-pv-num'); });

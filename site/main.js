@@ -23,7 +23,7 @@ if (dist) {
 // Cards: PvCard, as a link when data-href is set.
 document.querySelectorAll('[data-pv-card]').forEach((el) => {
   const markup = el.innerHTML;
-  const props = { class: 'pv-full-width', ...(el.dataset.href ? { href: el.dataset.href } : {}) };
+  const props = { class: 'pv-full-width', ...(el.dataset.href ? { href: el.dataset.href } : {}), ...(el.dataset.target ? { target: el.dataset.target, rel: 'noopener' } : {}) };
   createApp({ render: () => h(PvCard, props, { default: html(markup) }) }).mount(el);
 });
 
