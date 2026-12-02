@@ -308,9 +308,9 @@ body{height:auto;min-height:100%}
 <p class="lbl">Border and background</p>
 <div class="sw"><div><i style="background:#E7E7E7"></i>border</div><div><i style="background:#073A46"></i>border-brand</div><div><i style="background:#FDFDFC"></i>background-body</div><div><i style="background:#F9F8F6"></i>background-accent</div><div><i style="background:#F8F7F1"></i>background-table-hover</div><div><i style="background:#073A46"></i>background-brand</div><div><i style="background:#E4F8F6"></i>background-highlight</div><div><i style="background:#EDEBE7"></i>background-disabled</div></div>
 </div>
-<p>There are no status colors either. An error is one red on an input, another on a tag and a third on a destructive button. The stylesheet already reads tokens like <code>--color-text-success</code>, but nothing defines them, so each component falls back to its own hex.</p>
+<p>Pit Viper has no status color tokens yet, so the same meaning ends up in different colors. An error is one red on an input, another on a tag and a third on a destructive button. The stylesheet reads tokens like <code>--color-text-success</code>, but nothing in the package defines them, so each component falls back to the hex written next to it.</p>
 <div class="acc" data-pv-accordion data-header="The status tokens, using today's fallback values">
-<pre><code><span class="c">/* Already used in pit-viper-v3.css. These are today's fallback values. */</span>
+<pre><code><span class="c">/* Read by pit-viper-v3.css but never defined, so these hex fallbacks are what renders today. */</span>
 --color-text-success: #59762E;
 --color-background-success: #E0EECE;
 --color-text-warning: #A97909;
